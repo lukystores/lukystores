@@ -142,7 +142,7 @@
                         src="./LukyStore - Logo, banners/Logo 2.png"
                         alt="Logo LukyStore"
                         class="w-full h-full object-contain p-1"
-                        onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/Logo 2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/Logo 2.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./Logo 2.png';}else{this.style.display='none'; document.getElementById('logo-svg-fallback').classList.remove('hidden');}"
+                        onerror="loadBrandAsset(this, ['Logo 2', 'Logo', 'logo 2', 'logo'], () => { this.style.display='none'; document.getElementById('logo-svg-fallback').classList.remove('hidden'); })"
                     >
                     <!-- Fallback SVG exclusivo caso a logo não carregue -->
                     <svg id="logo-svg-fallback" class="hidden w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -224,7 +224,7 @@
                     src="./LukyStore - Logo, banners/IMG_1036.png"
                     alt="BEM-VINDO À LUKYSTORE - UMA LOJA INDEPENDENTE"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/IMG_1036.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/IMG_1036.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./IMG_1036.png';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=BEM-VINDO+A+LUKYSTORE+-+UMA+LOJA+INDEPENDENTE';}"
+                    onerror="loadBrandAsset(this, ['IMG_1036', 'img_1036', 'Banner 0', 'Banner Bem Vindo'], () => { this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=BEM-VINDO+A+LUKYSTORE+-+UMA+LOJA+INDEPENDENTE'; })"
                 >
             </div>
 
@@ -234,7 +234,7 @@
                     src="./LukyStore - Logo, banners/IMG_1033.png"
                     alt="AS 4 PRIMEIRAS COMPRAS FINALIZADAS GANHAM BRINDE: PERFUME"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/IMG_1033.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/IMG_1033.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./IMG_1033.png';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=AS+4+PRIMEIRAS+COMPRAS+FINALIZADAS+GANHAM+BRINDE:+PERFUME';}"
+                    onerror="loadBrandAsset(this, ['IMG_1033', 'img_1033', 'Banner Perfume', 'Perfume'], () => { this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=AS+4+PRIMEIRAS+COMPRAS+FINALIZADAS+GANHAM+BRINDE:+PERFUME'; })"
                 >
             </div>
 
@@ -244,7 +244,7 @@
                     src="./LukyStore - Logo, banners/Banner 1.jpeg"
                     alt="Coleção LukyStore"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/Banner 1.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/Banner 1.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./Banner 1.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/141414/00E676?text=COLECAO+LUKYSTORE';}"
+                    onerror="loadBrandAsset(this, ['Banner 1', 'banner 1', 'Banner1'], () => { this.src='https://placehold.co/1280x720/141414/00E676?text=COLECAO+LUKYSTORE'; })"
                 >
                 <div class="absolute inset-0 bg-gradient-to-t from-luky-bg/90 via-luky-bg/30 to-transparent flex flex-col justify-end p-5 sm:p-10">
                     <span class="inline-flex items-center gap-1.5 bg-luky-neon text-black text-[10px] sm:text-xs font-extrabold uppercase px-3 py-1 rounded-full w-fit mb-2">
@@ -265,7 +265,7 @@
                     src="./LukyStore - Logo, banners/Banner 2.jpeg"
                     alt="Compra Segura LukyStore"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/Banner 2.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/Banner 2.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./Banner 2.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=COMPRA+SEGURA+LUKYSTORE';}"
+                    onerror="loadBrandAsset(this, ['Banner 2', 'banner 2', 'Banner2'], () => { this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=COMPRA+SEGURA+LUKYSTORE'; })"
                 >
                 <div class="absolute inset-0 bg-gradient-to-t from-luky-bg/90 via-luky-bg/30 to-transparent flex flex-col justify-end p-5 sm:p-10">
                     <span class="inline-flex items-center gap-1.5 bg-white text-black text-[10px] sm:text-xs font-extrabold uppercase px-3 py-1 rounded-full w-fit mb-2">
@@ -549,7 +549,7 @@
                             src="./LukyStore - Logo, banners/Logo 2.png"
                             alt="Logo LukyStore"
                             class="w-full h-full object-contain p-1"
-                            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./Logo 2.png';}else{this.style.display='none';}"
+                            onerror="loadBrandAsset(this, ['Logo 2', 'Logo', 'logo 2', 'logo'], () => { this.style.display='none'; })"
                         >
                     </div>
                     <div>
@@ -1700,6 +1700,44 @@
         // Formata valores em Real (BRL)
         function formatMoney(value) {
             return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // Carregamento inteligente para Logo e Banners na pasta "LukyStore - Logo, banners"
+        function loadBrandAsset(img, baseNames, onFinalFail) {
+            if (!img._brandCandidates) {
+                const folders = [
+                    "./LukyStore - Logo, banners",
+                    "./LukyStore%20-%20Logo%2C%20banners",
+                    "LukyStore - Logo, banners",
+                    "."
+                ];
+                const exts = [".png", ".jpeg", ".jpg", ".PNG", ".JPEG", ".JPG", ".webp"];
+                const list = [];
+
+                folders.forEach(folder => {
+                    baseNames.forEach(name => {
+                        exts.forEach(ext => {
+                            const url = `${folder}/${name}${ext}`;
+                            if (!img.src.endsWith(encodeURI(`${name}${ext}`)) && !list.includes(url)) {
+                                list.push(url);
+                            }
+                        });
+                    });
+                });
+                img._brandCandidates = list;
+                img._brandStep = 0;
+            }
+
+            if (img._brandStep < img._brandCandidates.length) {
+                const nextSrc = img._brandCandidates[img._brandStep];
+                img._brandStep += 1;
+                img.src = nextSrc;
+            } else {
+                img.onerror = null;
+                if (typeof onFinalFail === "function") {
+                    onFinalFail();
+                }
+            }
         }
 
         // Fallback inteligente entre as 4 pastas do GitHub e extensões (.jpeg, .jpg, .png)
