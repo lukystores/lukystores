@@ -8,7 +8,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Three.js r128 para o mini-game LukyRun 3D -->
+    <!-- Three.js r128 para o mini-game LukySurf 3D -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -135,14 +135,14 @@
     <header class="sticky top-0 z-40 bg-luky-bg/95 backdrop-blur-md border-b border-luky-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-3">
 
-            <!-- Logo 2.png + Título LUKYSTORE -->
+            <!-- Logo 2.png + Título LUKYSTORE (Pasta LukyStore_personalizacao) -->
             <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0">
                 <div class="relative w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-luky-card border border-luky-border group-hover:border-luky-neon overflow-hidden flex items-center justify-center transition-colors shrink-0">
                     <img
-                        src="./LukyStore - Logo, banners/Logo 2.png"
+                        src="./LukyStore_personalizacao/Logo 2.png"
                         alt="Logo LukyStore"
                         class="w-full h-full object-contain p-1"
-                        onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/Logo 2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/Logo 2.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./Logo 2.png';}else{this.style.display='none'; document.getElementById('logo-svg-fallback').classList.remove('hidden');}"
+                        onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Logo 2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Logo 2.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/Logo 2.PNG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/logo 2.png';}else{this.style.display='none'; document.getElementById('logo-svg-fallback').classList.remove('hidden');}"
                     >
                     <!-- Fallback SVG exclusivo caso a logo não carregue -->
                     <svg id="logo-svg-fallback" class="hidden w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -174,7 +174,7 @@
 
             <!-- Botões: Jogos (LukyArcade), Informações & Sacola -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
-                <!-- Nova Aba / Botão Jogos (LukyArcade) -->
+                <!-- Botão Jogos (LukyArcade) -->
                 <button
                     type="button"
                     onclick="openGamesHubModal()"
@@ -214,37 +214,37 @@
         </div>
     </header>
 
-    <!-- ==================== CARROSSEL HERO (4 SLIDES) ==================== -->
+    <!-- ==================== CARROSSEL HERO (4 SLIDES - LukyStore_personalizacao) ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
         <div id="hero-carousel" class="relative w-full aspect-[16/9] max-h-[540px] rounded-3xl overflow-hidden border border-luky-border bg-luky-card shadow-2xl">
 
-            <!-- Slide 1: IMG_1036.png -> IMG_1036.jpeg -> IMG_1036.jpg -->
+            <!-- Slide 1: IMG_1036 -->
             <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10" data-slide="0">
                 <img
-                    src="./LukyStore - Logo, banners/IMG_1036.png"
+                    src="./LukyStore_personalizacao/IMG_1036.png"
                     alt="BEM-VINDO À LUKYSTORE - UMA LOJA INDEPENDENTE"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/IMG_1036.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/IMG_1036.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./IMG_1036.png';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=BEM-VINDO+A+LUKYSTORE+-+UMA+LOJA+INDEPENDENTE';}"
+                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/IMG_1036.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/IMG_1036.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/IMG_1036.PNG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/IMG_1036.JPEG';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=BEM-VINDO+A+LUKYSTORE+-+UMA+LOJA+INDEPENDENTE';}"
                 >
             </div>
 
-            <!-- Slide 2: IMG_1033.png -> IMG_1033.jpeg -> IMG_1033.jpg -->
+            <!-- Slide 2: IMG_1033 -->
             <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0 pointer-events-none" data-slide="1">
                 <img
-                    src="./LukyStore - Logo, banners/IMG_1033.png"
+                    src="./LukyStore_personalizacao/IMG_1033.png"
                     alt="AS 4 PRIMEIRAS COMPRAS FINALIZADAS GANHAM BRINDE: PERFUME"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/IMG_1033.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/IMG_1033.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./IMG_1033.png';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=AS+4+PRIMEIRAS+COMPRAS+FINALIZADAS+GANHAM+BRINDE:+PERFUME';}"
+                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/IMG_1033.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/IMG_1033.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/IMG_1033.PNG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/IMG_1033.JPEG';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=AS+4+PRIMEIRAS+COMPRAS+FINALIZADAS+GANHAM+BRINDE:+PERFUME';}"
                 >
             </div>
 
-            <!-- Slide 3: Banner 1.jpeg -> Banner 1.jpg -> Banner 1.png -->
+            <!-- Slide 3: Banner 1 -->
             <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0 pointer-events-none" data-slide="2">
                 <img
-                    src="./LukyStore - Logo, banners/Banner 1.jpeg"
+                    src="./LukyStore_personalizacao/Banner 1.jpeg"
                     alt="Coleção LukyStore"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/Banner 1.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/Banner 1.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./Banner 1.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/141414/00E676?text=COLECAO+LUKYSTORE';}"
+                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Banner 1.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Banner 1.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/Banner 1.JPEG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/banner 1.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/141414/00E676?text=COLECAO+LUKYSTORE';}"
                 >
                 <div class="absolute inset-0 bg-gradient-to-t from-luky-bg/90 via-luky-bg/30 to-transparent flex flex-col justify-end p-5 sm:p-10">
                     <span class="inline-flex items-center gap-1.5 bg-luky-neon text-black text-[10px] sm:text-xs font-extrabold uppercase px-3 py-1 rounded-full w-fit mb-2">
@@ -259,13 +259,13 @@
                 </div>
             </div>
 
-            <!-- Slide 4: Banner 2.jpeg -> Banner 2.jpg -> Banner 2.png -->
+            <!-- Slide 4: Banner 2 -->
             <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0 pointer-events-none" data-slide="3">
                 <img
-                    src="./LukyStore - Logo, banners/Banner 2.jpeg"
+                    src="./LukyStore_personalizacao/Banner 2.jpeg"
                     alt="Compra Segura LukyStore"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore - Logo, banners/Banner 2.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore - Logo, banners/Banner 2.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./Banner 2.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=COMPRA+SEGURA+LUKYSTORE';}"
+                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Banner 2.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Banner 2.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/Banner 2.JPEG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/banner 2.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=COMPRA+SEGURA+LUKYSTORE';}"
                 >
                 <div class="absolute inset-0 bg-gradient-to-t from-luky-bg/90 via-luky-bg/30 to-transparent flex flex-col justify-end p-5 sm:p-10">
                     <span class="inline-flex items-center gap-1.5 bg-white text-black text-[10px] sm:text-xs font-extrabold uppercase px-3 py-1 rounded-full w-fit mb-2">
@@ -542,14 +542,14 @@
         <div class="max-w-7xl mx-auto space-y-8">
             <div class="flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
 
-                <!-- Identidade & Localização -->
+                <!-- Identidade & Localização (Pasta LukyStore_personalizacao) -->
                 <div class="flex flex-col sm:flex-row items-center gap-3.5">
                     <div class="w-12 h-12 rounded-2xl bg-luky-bg border border-luky-border flex items-center justify-center overflow-hidden shrink-0">
                         <img
-                            src="./LukyStore - Logo, banners/Logo 2.png"
+                            src="./LukyStore_personalizacao/Logo 2.png"
                             alt="Logo LukyStore"
                             class="w-full h-full object-contain p-1"
-                            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./Logo 2.png';}else{this.style.display='none';}"
+                            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Logo 2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Logo 2.jpg';}else{this.style.display='none';}"
                         >
                     </div>
                     <div>
@@ -1606,7 +1606,7 @@
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT COMPLETO DA LUKYSTORE & LUKYRUN 3D ==================== -->
+    <!-- ==================== JAVASCRIPT COMPLETO DA LUKYSTORE & LUKYARCADE ==================== -->
     <script>
         // WhatsApp Oficial LukyStore (19 99448-7330)
         const STORE_WHATSAPP_PHONE = "5519994487330";
@@ -1630,52 +1630,52 @@
             "BEMVINDO10": 0.10
         };
 
-        // Catálogo Completo Auditado (39 Peças Únicas)
+        // Catálogo Completo Auditado (39 Peças Únicas - Pastas LukyStore_camisetas_1, 2 e 3)
         const CATALOG = [
             // Blusas/Moletons (R$ 39,90)
-            { code: "01", name: "Blusa Moletom Lacoste Preto e Branco", brand: "Lacoste", category: "Blusas", size: "M", price: 39.90, image: "./LukyStore - camisetas 1/IMG_0934.jpeg" },
-            { code: "02", name: "Blusa Moletom Lacoste Verde Água", brand: "Lacoste", category: "Blusas", size: "G", price: 39.90, image: "./LukyStore - camisetas 1/IMG_0937.jpeg" },
-            { code: "03", name: "Blusa Moletom Prada Milano Preta", brand: "Prada", category: "Blusas", size: "G", price: 39.90, image: "./LukyStore - camisetas 1/IMG_0938.jpeg" },
-            { code: "04", name: "Blusa Moletom Lacoste Cinza Mescla", brand: "Lacoste", category: "Blusas", size: "G", price: 39.90, image: "./LukyStore - camisetas 1/IMG_0936.jpeg" },
+            { code: "01", name: "Blusa Moletom Lacoste Preto e Branco", brand: "Lacoste", category: "Blusas", size: "M", price: 39.90, image: "./LukyStore_camisetas_1/IMG_0934.jpeg" },
+            { code: "02", name: "Blusa Moletom Lacoste Verde Água", brand: "Lacoste", category: "Blusas", size: "G", price: 39.90, image: "./LukyStore_camisetas_1/IMG_0937.jpeg" },
+            { code: "03", name: "Blusa Moletom Prada Milano Preta", brand: "Prada", category: "Blusas", size: "G", price: 39.90, image: "./LukyStore_camisetas_1/IMG_0938.jpeg" },
+            { code: "04", name: "Blusa Moletom Lacoste Cinza Mescla", brand: "Lacoste", category: "Blusas", size: "G", price: 39.90, image: "./LukyStore_camisetas_1/IMG_0936.jpeg" },
 
             // Camisetas & Polo (R$ 34,90)
-            { code: "05", name: "Camiseta Nike Sport Marrom", brand: "Nike", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0943.jpeg" },
-            { code: "06", name: "Camiseta Nike Swoosh Preta", brand: "Nike", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0944.jpeg" },
-            { code: "07", name: "Camiseta Versace Azul Marinho", brand: "Versace", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0945.jpeg" },
-            { code: "08", name: "Camiseta Armani Exchange Preta", brand: "Armani Exchange", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0946.jpeg" },
-            { code: "09", name: "Camiseta Gucci Urso Preta", brand: "Gucci", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0948.jpeg" },
-            { code: "10", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0949.jpeg" },
-            { code: "11", name: "Camiseta Balmain Paris Branca", brand: "Balmain", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0950.jpeg" },
-            { code: "12", name: "Camiseta Hugo Boss Branca", brand: "Hugo Boss", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0951.jpeg" },
-            { code: "13", name: "Camiseta ASSC Preta", brand: "ASSC", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0953.jpeg" },
-            { code: "14", name: "Camiseta High Preta", brand: "High", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 1/IMG_0960.jpeg" },
-            { code: "15", name: "Camiseta Chronic Rosa Branca", brand: "Chronic", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0961.jpeg" },
-            { code: "16", name: "Camiseta Off-White Pernalonga Branca", brand: "Off-White", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0962.jpeg" },
-            { code: "17", name: "Camiseta High Marrom Branca", brand: "High", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0963.jpeg" },
-            { code: "18", name: "Camiseta Chronic Rosa Preta", brand: "Chronic", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0964.jpeg" },
-            { code: "19", name: "Camiseta Off-White Tom e Jerry Preta", brand: "Off-White", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0965.jpeg" },
-            { code: "20", name: "Camiseta High Lâmpada Branca", brand: "High", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0967.jpeg" },
-            { code: "21", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0968.jpeg" },
-            { code: "22", name: "Camiseta Sufgang Balaclava Branca", brand: "Sufgang", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0969.jpeg" },
-            { code: "23", name: "Camiseta Lacoste Gola Verde Preta", brand: "Lacoste", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0970.jpeg" },
-            { code: "24", name: "Camiseta Nike Astronauta Branca", brand: "Nike", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0977.jpeg" },
-            { code: "25", name: "Camiseta Versace Preta", brand: "Versace", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0978.jpeg" },
-            { code: "26", name: "Camiseta Armani Exchange Preta", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0979.jpeg" },
-            { code: "27", name: "Camiseta Balmain Paris Branca", brand: "Balmain", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 2/IMG_0981.jpeg" },
-            { code: "28", name: "Camiseta Lacoste Gola Verde Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0982.jpeg" },
-            { code: "29", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0983.jpeg" },
-            { code: "30", name: "Camiseta Armani Exchange Branca", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0984.jpeg" },
-            { code: "31", name: "Camiseta Dior Paris Preta", brand: "Dior", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0985.jpeg" },
-            { code: "32", name: "Camisa Polo Lacoste Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0986.jpeg" },
-            { code: "33", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0993.jpeg" },
-            { code: "34", name: "Camiseta ASSC Roxa Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0994.jpeg" },
-            { code: "35", name: "Camiseta Off-White Urso Happy Roxa", brand: "Off-White", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0995.jpeg" },
-            { code: "36", name: "Camiseta High Fundo do Mar Branca", brand: "High", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore - camisetas 3/IMG_0996.jpeg" },
+            { code: "05", name: "Camiseta Nike Sport Marrom", brand: "Nike", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0943.jpeg" },
+            { code: "06", name: "Camiseta Nike Swoosh Preta", brand: "Nike", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0944.jpeg" },
+            { code: "07", name: "Camiseta Versace Azul Marinho", brand: "Versace", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0945.jpeg" },
+            { code: "08", name: "Camiseta Armani Exchange Preta", brand: "Armani Exchange", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0946.jpeg" },
+            { code: "09", name: "Camiseta Gucci Urso Preta", brand: "Gucci", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0948.jpeg" },
+            { code: "10", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0949.jpeg" },
+            { code: "11", name: "Camiseta Balmain Paris Branca", brand: "Balmain", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0950.jpeg" },
+            { code: "12", name: "Camiseta Hugo Boss Branca", brand: "Hugo Boss", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0951.jpeg" },
+            { code: "13", name: "Camiseta ASSC Preta", brand: "ASSC", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0953.jpeg" },
+            { code: "14", name: "Camiseta High Preta", brand: "High", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_1/IMG_0960.jpeg" },
+            { code: "15", name: "Camiseta Chronic Rosa Branca", brand: "Chronic", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0961.jpeg" },
+            { code: "16", name: "Camiseta Off-White Pernalonga Branca", brand: "Off-White", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0962.jpeg" },
+            { code: "17", name: "Camiseta High Marrom Branca", brand: "High", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0963.jpeg" },
+            { code: "18", name: "Camiseta Chronic Rosa Preta", brand: "Chronic", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0964.jpeg" },
+            { code: "19", name: "Camiseta Off-White Tom e Jerry Preta", brand: "Off-White", category: "Camisetas", size: "M", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0965.jpeg" },
+            { code: "20", name: "Camiseta High Lâmpada Branca", brand: "High", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0967.jpeg" },
+            { code: "21", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0968.jpeg" },
+            { code: "22", name: "Camiseta Sufgang Balaclava Branca", brand: "Sufgang", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0969.jpeg" },
+            { code: "23", name: "Camiseta Lacoste Gola Verde Preta", brand: "Lacoste", category: "Camisetas", size: "G", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0970.jpeg" },
+            { code: "24", name: "Camiseta Nike Astronauta Branca", brand: "Nike", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0977.jpeg" },
+            { code: "25", name: "Camiseta Versace Preta", brand: "Versace", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0978.jpeg" },
+            { code: "26", name: "Camiseta Armani Exchange Preta", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0979.jpeg" },
+            { code: "27", name: "Camiseta Balmain Paris Branca", brand: "Balmain", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0981.jpeg" },
+            { code: "28", name: "Camiseta Lacoste Gola Verde Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0982.jpeg" },
+            { code: "29", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0983.jpeg" },
+            { code: "30", name: "Camiseta Armani Exchange Branca", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0984.jpeg" },
+            { code: "31", name: "Camiseta Dior Paris Preta", brand: "Dior", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0985.jpeg" },
+            { code: "32", name: "Camisa Polo Lacoste Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0986.jpeg" },
+            { code: "33", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0993.jpeg" },
+            { code: "34", name: "Camiseta ASSC Roxa Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0994.jpeg" },
+            { code: "35", name: "Camiseta Off-White Urso Happy Roxa", brand: "Off-White", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0995.jpeg" },
+            { code: "36", name: "Camiseta High Fundo do Mar Branca", brand: "High", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0996.jpeg" },
 
             // Shorts (R$ 25,90)
-            { code: "37", name: "Short Hugo Boss Bolso Cinza", brand: "Hugo Boss", category: "Shorts", size: "G", price: 25.90, image: "./LukyStore - camisetas 3/IMG_1006.jpeg" },
-            { code: "38", name: "Short Diesel Industry Bege", brand: "Diesel", category: "Shorts", size: "GG", price: 25.90, image: "./LukyStore - camisetas 3/IMG_1007.jpeg" },
-            { code: "39", name: "Short Boss Preto", brand: "Hugo Boss", category: "Shorts", size: "M", price: 25.90, image: "./LukyStore - camisetas 3/IMG_1005.jpeg" }
+            { code: "37", name: "Short Hugo Boss Bolso Cinza", brand: "Hugo Boss", category: "Shorts", size: "G", price: 25.90, image: "./LukyStore_camisetas_3/IMG_1006.jpeg" },
+            { code: "38", name: "Short Diesel Industry Bege", brand: "Diesel", category: "Shorts", size: "GG", price: 25.90, image: "./LukyStore_camisetas_3/IMG_1007.jpeg" },
+            { code: "39", name: "Short Boss Preto", brand: "Hugo Boss", category: "Shorts", size: "M", price: 25.90, image: "./LukyStore_camisetas_3/IMG_1005.jpeg" }
         ];
 
         // Estado Global
@@ -1711,10 +1711,10 @@
 
             if (!img._candidates && fileStem) {
                 const folders = [
-                    "./LukyStore - camisetas 1",
-                    "./LukyStore - camisetas 2",
-                    "./LukyStore - camisetas 3",
-                    "./LukyStore - Logo, banners",
+                    "./LukyStore_camisetas_1",
+                    "./LukyStore_camisetas_2",
+                    "./LukyStore_camisetas_3",
+                    "./LukyStore_personalizacao",
                     "."
                 ];
                 const exts = [".jpeg", ".jpg", ".png", ".JPEG", ".JPG", ".PNG"];
@@ -2695,11 +2695,8 @@
             openVelhaModal();
         }
 
-        // ==================== MOTOR LUKYSURF 3D (4 CENÁRIOS + VAGÕES MAIS ALTOS + BARREIRAS ALTAS) ====================
+        // ==================== MOTOR LUKYSURF 3D ====================
         const LukyGame = (function () {
-        // =========================================================================
-        // 1. SINTETIZADOR DE ÁUDIO PROCEDURAL (WEB AUDIO API)
-        // =========================================================================
         const SoundFX = {
             ctx: null,
             muted: false,
@@ -2789,14 +2786,11 @@
             pad.classList.toggle("hidden");
         }
 
-        // =========================================================================
-        // 2. CONFIGURAÇÕES DA PISTA, ALTURA DOS VAGÕES (3.35m) E FÍSICA DO 2º ANDAR
-        // =========================================================================
         const CFG = {
-            lanes: [-2.6, 0, 2.6],         // 3 faixas da esteira
-            trackWidth: 8.4,               // Largura total do chão contínuo
-            curbX: 4.45,                   // Posição X das muretas elevadas laterais
-            containerTopY: 3.35,           // Vagões mais altos (3.35m) - acima das barreiras altas (2.9m)
+            lanes: [-2.6, 0, 2.6],
+            trackWidth: 8.4,
+            curbX: 4.45,
+            containerTopY: 3.35,
             gravity: -46.0,
             jumpVel: 16.8,
             superJumpVel: 25.5,
@@ -2812,10 +2806,8 @@
             renderer: null,
             clock: null,
 
-            // Cenário ativo: "night" | "day" | "galaxy" | "cyber"
             scenario: "night",
 
-            // Estado do jogo
             phase: "START",
             speed: CFG.baseSpeed,
             score: 0,
@@ -2823,7 +2815,6 @@
             bestScore: Number(localStorage.getItem("lukysurf_best") || 0),
             trackScroll: 0,
 
-            // Jogador
             playerGroup: null,
             leftArm: null,
             rightArm: null,
@@ -2842,11 +2833,9 @@
             stumbleTimer: 0,
             shakeTimer: 0,
 
-            // Drone Perseguidor
             droneGroup: null,
             droneDistanceZ: 3.2,
 
-            // Iluminação e Cenários
             hemiLight: null,
             dirLight: null,
             neonGlowLight: null,
@@ -2855,7 +2844,6 @@
             neonStripMeshes: [],
             sidePosts: [],
 
-            // Grupos visuais de cada cenário
             nightGroup: null,
             moonGroup: null,
             starLayers: [],
@@ -2873,13 +2861,11 @@
             cyberGroup: null,
             cyberBuildings: [],
 
-            // Entidades Dinâmicas
             obstacles: [],
             collectibles: [],
             particles: [],
             nextSpawnZ: -38,
 
-            // Power-ups ativos
             powerups: {
                 sneakers: 0,
                 magnet: 0,
@@ -2887,9 +2873,6 @@
             }
         };
 
-        // =========================================================================
-        // 3. TEXTURAS PROCEDURAIS
-        // =========================================================================
         function createConveyorTexture() {
             const canvas = document.createElement("canvas");
             canvas.width = 512;
@@ -2965,11 +2948,7 @@
             return new THREE.CanvasTexture(canvas);
         }
 
-        // =========================================================================
-        // 4. CONSTRUÇÃO DOS 4 CENÁRIOS (NOITE, DIA + REFLEXO SOL, GALÁXIA SATURNO, CYBER)
-        // =========================================================================
         function buildEnvironment() {
-            // 1. Pista Principal
             state.trackTexture = createConveyorTexture();
             const trackGeo = new THREE.PlaneGeometry(CFG.trackWidth, 240);
             const trackMat = new THREE.MeshStandardMaterial({
@@ -2984,7 +2963,6 @@
             state.scene.add(trackMesh);
             state.trackMesh = trackMesh;
 
-            // Divisórias neon
             [-1.3, 1.3].forEach(divX => {
                 const stripGeo = new THREE.BoxGeometry(0.08, 0.03, 240);
                 const stripMat = new THREE.MeshBasicMaterial({ color: 0x22c55e });
@@ -2994,7 +2972,6 @@
                 state.neonStripMeshes.push(strip);
             });
 
-            // 2. Muretas Laterais
             const curbMat = new THREE.MeshStandardMaterial({
                 color: 0x18181b,
                 roughness: 0.45,
@@ -3022,7 +2999,6 @@
                 state.scene.add(bottomTrim);
             });
 
-            // Postes laterais
             const postGeo = new THREE.BoxGeometry(0.24, 1.55, 0.24);
             const postMat = new THREE.MeshStandardMaterial({ color: 0x09090b, metalness: 0.6, roughness: 0.3 });
             const beaconGeo = new THREE.BoxGeometry(0.28, 0.26, 0.28);
@@ -3042,7 +3018,6 @@
                 });
             }
 
-            // Construir os 4 Cenários
             buildNightSkyMoonAndStars();
             buildDaySkyWithSun();
             buildGalaxyWithSaturn();
@@ -3149,7 +3124,6 @@
         function buildDaySkyWithSun() {
             const dayGroup = new THREE.Group();
 
-            // Sol brilhante no céu azul
             const sunGroup = new THREE.Group();
             sunGroup.position.set(-22, 34, -145);
 
@@ -3173,7 +3147,6 @@
             dayGroup.add(sunGroup);
             state.sunGroup = sunGroup;
 
-            // Nuvens brancas flutuantes
             const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, fog: false });
             for (let i = 0; i < 14; i++) {
                 const cloud = new THREE.Group();
@@ -3192,7 +3165,6 @@
                 state.clouds.push({ mesh: cloud, speed: 1.5 + Math.random() * 2.0 });
             }
 
-            // Gramado verde nas laterais fora da pista
             const grassMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.9 });
             [-1, 1].forEach(side => {
                 const grass = new THREE.Mesh(new THREE.PlaneGeometry(90, 240), grassMat);
@@ -3209,7 +3181,6 @@
         function buildGalaxyWithSaturn() {
             const galaxyGroup = new THREE.Group();
 
-            // Estrelas multicoloridas da galáxia
             const count = 900;
             const positions = new Float32Array(count * 3);
             const colors = new Float32Array(count * 3);
@@ -3244,7 +3215,6 @@
             galaxyGroup.add(nebulaStars);
             state.nebulaStars = nebulaStars;
 
-            // SATURNO GIGANTE COM ANÉIS EM DESTAQUE
             const saturnGroup = new THREE.Group();
             saturnGroup.position.set(22, 30, -135);
             saturnGroup.rotation.z = 0.32;
@@ -3262,7 +3232,6 @@
             );
             saturnGroup.add(saturnBody);
 
-            // Faixas atmosféricas de Saturno
             const bandMat = new THREE.MeshBasicMaterial({ color: 0xb45309, transparent: true, opacity: 0.45, fog: false });
             const band1 = new THREE.Mesh(new THREE.CylinderGeometry(11.08, 11.08, 1.8, 36, 1, true), bandMat);
             band1.position.y = 2.2;
@@ -3270,7 +3239,6 @@
             band2.position.y = -2.4;
             saturnGroup.add(band1, band2);
 
-            // Anéis concêntricos de Saturno
             const ring1 = new THREE.Mesh(
                 new THREE.RingGeometry(14, 18.5, 64),
                 new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.8, side: THREE.DoubleSide, fog: false })
@@ -3287,11 +3255,10 @@
             galaxyGroup.add(saturnGroup);
             state.saturnGroup = saturnGroup;
 
-            // Outros Planetas ao redor
             const otherPlanets = [
-                { x: -34, y: 26, z: -125, r: 5.2, color: 0x38bdf8, emissive: 0x0284c7, speed: 0.25 }, // Planeta Azul Netuno/Urano
-                { x: -16, y: 44, z: -155, r: 3.8, color: 0xf87171, emissive: 0xb91c1c, speed: 0.35 }, // Planeta Vermelho Marte
-                { x: 42, y: 18, z: -115, r: 4.4, color: 0xc084fc, emissive: 0x7e22ce, speed: 0.2 }   // Planeta Roxo Exótico
+                { x: -34, y: 26, z: -125, r: 5.2, color: 0x38bdf8, emissive: 0x0284c7, speed: 0.25 },
+                { x: -16, y: 44, z: -155, r: 3.8, color: 0xf87171, emissive: 0xb91c1c, speed: 0.35 },
+                { x: 42, y: 18, z: -115, r: 4.4, color: 0xc084fc, emissive: 0x7e22ce, speed: 0.2 }
             ];
 
             otherPlanets.forEach(p => {
@@ -3316,7 +3283,6 @@
         }
 
         function buildCyberMetropolis() {
-            // 3º Cenário Criativo: Metrópole Cyber LukyStore (Prédios futuristas com letreiros verde neon e grade laser)
             const cyberGroup = new THREE.Group();
 
             const bldgMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.3, metalness: 0.7 });
@@ -3334,7 +3300,6 @@
                     box.position.y = h / 2;
                     tower.add(box);
 
-                    // Faixas verticais neon nos prédios
                     const strip = new THREE.Mesh(
                         new THREE.BoxGeometry(0.25, h - 1, 0.25),
                         (Math.abs(z) % 36 === 0) ? cyanTrimMat : neonTrimMat
@@ -3342,7 +3307,6 @@
                     strip.position.set(-side * (w / 2 + 0.05), h / 2, d / 2 - 0.5);
                     tower.add(strip);
 
-                    // Topo iluminado
                     const roofFrame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.3, d + 0.2), neonTrimMat);
                     roofFrame.position.y = h;
                     tower.add(roofFrame);
@@ -3428,7 +3392,6 @@
                     state.dirLight.intensity = 1.2;
                 }
             } else {
-                // Night
                 state.scene.background = new THREE.Color(0x05080f);
                 state.scene.fog = new THREE.FogExp2(0x05080f, 0.0085);
                 if (state.hemiLight) {
@@ -3443,9 +3406,6 @@
             }
         }
 
-        // =========================================================================
-        // 5. PERSONAGEM 3D LUKYSTORE RUNNER + DRONE PERSEGUIDOR
-        // =========================================================================
         function buildRunnerCharacter() {
             const group = new THREE.Group();
 
@@ -3546,9 +3506,6 @@
             state.droneGroup = drone;
         }
 
-        // =========================================================================
-        // 6. SPAWN DE OBSTÁCULOS, VAGÕES ALTOS (3.35m) E BARREIRAS ALTAS INTRANSPONÍVEIS POR CIMA
-        // =========================================================================
         let sharedContainerTex = null;
 
         function clearAllEntities() {
@@ -3800,7 +3757,6 @@
         }
 
         function spawnHighGate(laneIdx, z) {
-            // Barreira grande mais alta (topY = 3.15m, vão inferior = 1.05m) para impedir pular por cima e forçar abaixar!
             const x = CFG.lanes[laneIdx];
             const group = new THREE.Group();
 
@@ -3838,7 +3794,7 @@
                 zStart: z - 0.38,
                 zEnd: z + 0.38,
                 bottomClearanceY: 1.05,
-                topY: 4.5, // Bloqueia qualquer salto por cima, forçando deslizar/abaixar
+                topY: 4.5,
                 speedOffset: 0
             });
         }
@@ -3847,7 +3803,7 @@
             if (!sharedContainerTex) sharedContainerTex = createContainerSideTexture();
 
             const x = CFG.lanes[laneIdx];
-            const H = CFG.containerTopY; // 3.35m (mais alto que as barreiras grandes!)
+            const H = CFG.containerTopY;
             const W = 2.15;
             const zCenter = zFront - length / 2;
 
@@ -3965,7 +3921,6 @@
                 spawnHighGate(lanes[1], zBase - 2);
                 spawnCoinLine(lanes[1], zBase, 3, 2.0, 0.55);
 
-                // Vagão em movimento mantém distância segura para não atravessar barreiras
                 spawnContainerWithOptionalRamp(lanes[2], zBase - 6, 12, false, state.score > 400);
                 state.nextSpawnZ -= 24;
             } else if (pattern === 3) {
@@ -3994,9 +3949,6 @@
             }
         }
 
-        // =========================================================================
-        // 7. PARTÍCULAS VISUAIS
-        // =========================================================================
         function spawnBurst(x, y, z, colorHex, count = 10) {
             const geo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
             const mat = new THREE.MeshBasicMaterial({ color: colorHex });
@@ -4014,9 +3966,6 @@
             }
         }
 
-        // =========================================================================
-        // 8. FÍSICA CONTÍNUA DO 2º ANDAR
-        // =========================================================================
         function getGroundHeightAt(laneIdx, playerZ, prevY) {
             let supportY = 0;
 
@@ -4055,13 +4004,9 @@
             return false;
         }
 
-        // =========================================================================
-        // 9. LOOP PRINCIPAL E ATUALIZAÇÃO DE JOGO
-        // =========================================================================
         function updateSimulation(dt) {
             const elapsed = state.clock.elapsedTime;
 
-            // Animações de fundo conforme cenário
             if (state.scenario === "night") {
                 if (state.moonGroup) {
                     state.moonGroup.position.x = -18 + Math.sin(elapsed * 0.08) * 6;
@@ -4118,7 +4063,6 @@
                 });
             }
 
-            // Scroll da pista e postes
             const activeSpeed = state.phase === "PLAYING" ? state.speed : 11.0;
             state.trackScroll += activeSpeed * dt;
             if (state.trackTexture) {
@@ -4261,7 +4205,6 @@
                 state.droneDistanceZ
             );
 
-            // Colisões (com proteção extra na rampa e barreiras altas que exigem abaixar)
             const playerHeightNow = state.slideTimer > 0 ? 0.82 : 1.72;
             const playerTopY = state.playerY + playerHeightNow;
             const isSwitchingLane = Math.abs(state.playerX - CFG.lanes[state.currentLane]) > 0.42;
@@ -4276,7 +4219,6 @@
                             return;
                         }
                     } else if (obs.type === "high") {
-                        // Barreira alta: não dá para pular por cima, tem que deslizar (playerTopY <= bottomClearanceY)
                         if (playerTopY > obs.bottomClearanceY) {
                             triggerStumbleOrGameOver(isSwitchingLane, obs);
                             return;
@@ -4382,9 +4324,6 @@
             });
         }
 
-        // =========================================================================
-        // 10. FLUXO DE PARTIDA
-        // =========================================================================
         function startNewRun() {
             SoundFX.init();
             clearAllEntities();
@@ -4418,76 +4357,72 @@
             document.getElementById("gameover-overlay").classList.remove("flex");
             document.getElementById("hud-layer").classList.remove("hidden");
             document.getElementById("powerups-hud").classList.remove("hidden");
+            document.getElementById("hud-best").textContent = state.bestScore;
         }
 
         function pauseGame() {
             if (state.phase !== "PLAYING") return;
             state.phase = "PAUSED";
-            const ov = document.getElementById("pause-overlay");
-            ov.classList.remove("hidden");
-            ov.classList.add("flex");
+            const pauseOv = document.getElementById("pause-overlay");
+            pauseOv.classList.remove("hidden");
+            pauseOv.classList.add("flex");
         }
 
         function resumeGame() {
             if (state.phase !== "PAUSED") return;
-            if (state.clock) state.clock.getDelta();
             state.phase = "PLAYING";
-            const ov = document.getElementById("pause-overlay");
-            ov.classList.add("hidden");
-            ov.classList.remove("flex");
+            const pauseOv = document.getElementById("pause-overlay");
+            pauseOv.classList.add("hidden");
+            pauseOv.classList.remove("flex");
+            if (state.clock) state.clock.getDelta();
         }
 
         function triggerStumbleOrGameOver(isSideHit, obs) {
-            if (state.stumbleTimer > 0 || !isSideHit) {
-                triggerGameOver();
+            if (isSideHit && state.stumbleTimer <= 0) {
+                SoundFX.stumble();
+                state.stumbleTimer = 4.2;
+                state.shakeTimer = 0.25;
+                document.getElementById("stumble-alert").classList.remove("hidden");
+                spawnBurst(state.playerX, state.playerY + 1.0, 0, 0xf59e0b, 12);
+
+                const safeLane = [0, 1, 2].find(l => l !== obs.lane);
+                if (safeLane !== undefined) {
+                    state.currentLane = safeLane;
+                    state.playerX = CFG.lanes[safeLane];
+                }
                 return;
             }
-
-            state.currentLane = state.previousLane;
-            state.stumbleTimer = 3.6;
-            state.shakeTimer = 0.35;
-            state.squashScale = 0.72;
-            SoundFX.stumble();
-            spawnBurst(state.playerX, state.playerY + 1.0, 0, 0xf59e0b, 14);
-
-            if (obs && (obs.type === "low" || obs.type === "high")) {
-                state.scene.remove(obs.mesh);
-                const idx = state.obstacles.indexOf(obs);
-                if (idx !== -1) state.obstacles.splice(idx, 1);
-            }
-
-            const alertEl = document.getElementById("stumble-alert");
-            alertEl.innerHTML = `<span class="px-4 py-1.5 rounded-full bg-amber-500 text-black font-black text-xs uppercase tracking-wider shadow-lg animate-pulse">💫 Atordoado! Outro golpe e você é pego!</span>`;
-            alertEl.classList.remove("hidden");
+            triggerGameOver();
         }
 
         function triggerGameOver() {
             state.phase = "GAMEOVER";
-            state.stumbleTimer = 0;
             if (state.playerGroup) state.playerGroup.visible = true;
-            document.getElementById("stumble-alert").classList.add("hidden");
             SoundFX.crash();
-            spawnBurst(state.playerX, state.playerY + 1.0, 0, 0xef4444, 22);
+            spawnBurst(state.playerX, state.playerY + 1.0, 0, 0xef4444, 24);
 
             const finalScore = Math.floor(state.score);
-            const isNewRecord = finalScore > state.bestScore;
-            if (isNewRecord) {
+            const isNewBest = finalScore > state.bestScore;
+            if (isNewBest) {
                 state.bestScore = finalScore;
                 localStorage.setItem("lukysurf_best", String(state.bestScore));
             }
 
-            document.getElementById("go-badge").textContent = isNewRecord ? "🔥 NOVO RECORDE!" : "Fim de Corrida";
+            document.getElementById("stumble-alert").classList.add("hidden");
+            document.getElementById("hud-layer").classList.add("hidden");
+            document.getElementById("powerups-hud").classList.add("hidden");
+
             document.getElementById("go-score").textContent = finalScore;
             document.getElementById("go-coins").textContent = state.coins;
             document.getElementById("go-best").textContent = state.bestScore;
-            document.getElementById("hud-best").textContent = state.bestScore;
+            document.getElementById("go-badge").textContent = isNewBest ? "🏆 NOVO RECORDE!" : "Fim de Corrida";
 
-            const ov = document.getElementById("gameover-overlay");
-            ov.classList.remove("hidden");
-            ov.classList.add("flex");
+            const goOverlay = document.getElementById("gameover-overlay");
+            goOverlay.classList.remove("hidden");
+            goOverlay.classList.add("flex");
         }
 
-        function inputMoveLeft() {
+        function moveLeft() {
             if (state.phase !== "PLAYING") return;
             if (state.currentLane > 0) {
                 state.previousLane = state.currentLane;
@@ -4496,7 +4431,7 @@
             }
         }
 
-        function inputMoveRight() {
+        function moveRight() {
             if (state.phase !== "PLAYING") return;
             if (state.currentLane < 2) {
                 state.previousLane = state.currentLane;
@@ -4505,255 +4440,193 @@
             }
         }
 
-        function inputJump() {
+        function triggerJump() {
             if (state.phase !== "PLAYING") return;
-            if (state.isGrounded) {
-                const superActive = state.powerups.sneakers > 0;
-                state.velY = superActive ? CFG.superJumpVel : CFG.jumpVel;
+            const onRamp = isPlayerOnRampInLane(state.currentLane, CFG.playerZ);
+            if (state.isGrounded || onRamp) {
+                const hasSuper = state.powerups.sneakers > 0;
+                state.velY = hasSuper ? CFG.superJumpVel : CFG.jumpVel;
                 state.isGrounded = false;
                 state.slideTimer = 0;
                 state.squashScale = 1.28;
-                SoundFX.jump(superActive);
+                SoundFX.jump(hasSuper);
+                spawnBurst(state.playerX, state.playerY + 0.1, 0, 0x10b981, 6);
             }
         }
 
-        function inputSlide() {
+        function triggerSlide() {
             if (state.phase !== "PLAYING") return;
             if (!state.isGrounded) {
                 state.velY = -36.0;
             }
-            state.slideTimer = 0.62;
+            state.slideTimer = 0.65;
             SoundFX.slide();
         }
 
-        function setupInputs() {
+        function bindControls() {
             window.addEventListener("keydown", (e) => {
-                if (!isModalOpen) return;
-                if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+                if (e.key === "Escape") {
+                    if (state.phase === "PLAYING") {
+                        e.preventDefault();
+                        pauseGame();
+                        return;
+                    } else if (state.phase === "PAUSED") {
+                        e.preventDefault();
+                        resumeGame();
+                        return;
+                    }
+                }
+                if (state.phase !== "PLAYING") return;
+                if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
                     e.preventDefault();
+                    moveLeft();
+                } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+                    e.preventDefault();
+                    moveRight();
+                } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
+                    e.preventDefault();
+                    triggerJump();
+                } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+                    e.preventDefault();
+                    triggerSlide();
                 }
-                if (e.code === "Escape" || e.code === "KeyP") {
-                    if (state.phase === "PLAYING") pauseGame();
-                    else if (state.phase === "PAUSED") resumeGame();
-                    return;
-                }
-                if (state.phase === "PAUSED") return;
-                if (state.phase !== "PLAYING") {
-                    if (e.code === "Space" || e.code === "Enter") startNewRun();
-                    return;
-                }
-                if (e.code === "ArrowLeft" || e.code === "KeyA") inputMoveLeft();
-                else if (e.code === "ArrowRight" || e.code === "KeyD") inputMoveRight();
-                else if (e.code === "ArrowUp" || e.code === "KeyW" || e.code === "Space") inputJump();
-                else if (e.code === "ArrowDown" || e.code === "KeyS") inputSlide();
             });
 
+            const container = document.getElementById("canvas-container");
             let touchStartX = 0;
             let touchStartY = 0;
-            let swiped = false;
 
-            const holder = document.getElementById("webgl-holder");
-            holder.addEventListener("touchstart", (e) => {
+            container.addEventListener("touchstart", (e) => {
                 if (e.touches.length > 0) {
                     touchStartX = e.touches[0].clientX;
                     touchStartY = e.touches[0].clientY;
-                    swiped = false;
                 }
             }, { passive: true });
 
-            holder.addEventListener("touchmove", (e) => {
-                if (swiped || state.phase !== "PLAYING" || e.touches.length === 0) return;
-                const dx = e.touches[0].clientX - touchStartX;
-                const dy = e.touches[0].clientY - touchStartY;
-                if (Math.hypot(dx, dy) > 26) {
-                    swiped = true;
-                    if (Math.abs(dx) > Math.abs(dy)) {
-                        if (dx < 0) inputMoveLeft();
-                        else inputMoveRight();
-                    } else {
-                        if (dy < 0) inputJump();
-                        else inputSlide();
-                    }
+            container.addEventListener("touchend", (e) => {
+                if (state.phase !== "PLAYING" || e.changedTouches.length === 0) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+
+                if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    if (dx > 0) moveRight();
+                    else moveLeft();
+                } else {
+                    if (dy < 0) triggerJump();
+                    else triggerSlide();
                 }
             }, { passive: true });
         }
 
-        // =========================================================================
-        // 11. INICIALIZAÇÃO THREE.JS
-        // =========================================================================
-        let isInitialized = false;
-        let isModalOpen = false;
+        let initialized = false;
         let rafId = null;
 
-        function resizeRenderer() {
-            if (!isInitialized || !state.renderer || !state.camera) return;
+        function init() {
+            if (initialized) return;
+            initialized = true;
+
             const holder = document.getElementById("webgl-holder");
-            const w = Math.max(holder.clientWidth, window.innerWidth);
-            const h = Math.max(holder.clientHeight, window.innerHeight);
-            state.camera.aspect = w / h;
-            state.camera.updateProjectionMatrix();
+            const width = holder.clientWidth || window.innerWidth;
+            const height = holder.clientHeight || window.innerHeight;
+
+            state.scene = new THREE.Scene();
+            state.scene.background = new THREE.Color(0x05080f);
+            state.scene.fog = new THREE.FogExp2(0x05080f, 0.0085);
+
+            state.camera = new THREE.PerspectiveCamera(62, width / height, 0.1, 240);
+            state.camera.position.set(0, 4.8, 7.6);
+            state.camera.lookAt(0, 1.4, -14);
+
+            state.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+            state.renderer.setSize(width, height);
             state.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-            state.renderer.setSize(w, h);
-        }
+            state.renderer.shadowMap.enabled = true;
+            state.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            holder.appendChild(state.renderer.domElement);
 
-        function initThree() {
-            if (isInitialized) return true;
-            if (typeof window.THREE === "undefined") {
-                showToast("Sem conexão para carregar o motor 3D (Three.js).");
-                return false;
-            }
-            const holder = document.getElementById("webgl-holder");
-            const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x05080f);
-            scene.fog = new THREE.FogExp2(0x05080f, 0.0085);
-            state.scene = scene;
-
-            const camera = new THREE.PerspectiveCamera(62, holder.clientWidth / Math.max(1, holder.clientHeight), 0.1, 220);
-            camera.position.set(0, 4.8, 7.2);
-            camera.lookAt(0, 1.4, -14);
-            state.camera = camera;
-
-            const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-            renderer.setSize(holder.clientWidth, holder.clientHeight);
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            holder.appendChild(renderer.domElement);
-            state.renderer = renderer;
-
-            const hemi = new THREE.HemisphereLight(0xd1fae5, 0x09090b, 0.9);
-            scene.add(hemi);
-            state.hemiLight = hemi;
+            const hemiLight = new THREE.HemisphereLight(0xd1fae5, 0x09090b, 0.9);
+            state.scene.add(hemiLight);
+            state.hemiLight = hemiLight;
 
             const dirLight = new THREE.DirectionalLight(0xf8fafc, 1.1);
-            dirLight.position.set(-14, 26, 16);
+            dirLight.position.set(14, 26, 16);
             dirLight.castShadow = true;
             dirLight.shadow.mapSize.width = 1024;
             dirLight.shadow.mapSize.height = 1024;
-            const d = 22;
-            dirLight.shadow.camera.left = -d;
-            dirLight.shadow.camera.right = d;
-            dirLight.shadow.camera.top = d;
-            dirLight.shadow.camera.bottom = -d;
-            scene.add(dirLight);
+            state.scene.add(dirLight);
             state.dirLight = dirLight;
 
-            const neonGlowLight = new THREE.PointLight(0x10b981, 1.2, 26);
-            neonGlowLight.position.set(0, 3.5, -6);
-            scene.add(neonGlowLight);
-            state.neonGlowLight = neonGlowLight;
+            const neonGlow = new THREE.PointLight(0x10b981, 1.8, 34);
+            neonGlow.position.set(0, 3.5, -2);
+            state.scene.add(neonGlow);
+            state.neonGlowLight = neonGlow;
 
             buildEnvironment();
             buildRunnerCharacter();
-            setupInputs();
+            bindControls();
 
             document.getElementById("start-best-score").textContent = state.bestScore;
-            document.getElementById("hud-best").textContent = state.bestScore;
-
             if (window.innerWidth < 768) {
                 document.getElementById("onscreen-pad").classList.remove("hidden");
             }
 
-            window.addEventListener("resize", () => {
-                const w = holder.clientWidth;
-                const h = Math.max(1, holder.clientHeight);
-                camera.aspect = w / h;
-                camera.updateProjectionMatrix();
-                renderer.setSize(w, h);
-            });
+            window.addEventListener("resize", onResize);
 
             state.clock = new THREE.Clock();
-            isInitialized = true;
-            return true;
+            function loop() {
+                rafId = requestAnimationFrame(loop);
+                const modal = document.getElementById("game-modal");
+                if (!modal || modal.classList.contains("hidden")) return;
+                const dt = Math.min(0.05, state.clock.getDelta());
+                updateSimulation(dt);
+                state.renderer.render(state.scene, state.camera);
+            }
+            loop();
         }
 
-        function animate() {
-            if (!isModalOpen || !isInitialized) {
-                rafId = null;
-                return;
-            }
-            rafId = requestAnimationFrame(animate);
-            const dt = Math.min(state.clock.getDelta(), 0.05);
-            updateSimulation(dt);
-            state.renderer.render(state.scene, state.camera);
+        function onResize() {
+            const holder = document.getElementById("webgl-holder");
+            if (!holder || !state.camera || !state.renderer) return;
+            const w = holder.clientWidth || window.innerWidth;
+            const h = holder.clientHeight || window.innerHeight;
+            if (w <= 0 || h <= 0) return;
+            state.camera.aspect = w / h;
+            state.camera.updateProjectionMatrix();
+            state.renderer.setSize(w, h);
         }
 
-            function getBestScore() {
-                return state.bestScore || 0;
-            }
+        function stopToMenu() {
+            state.phase = "START";
+            clearAllEntities();
+            document.getElementById("stumble-alert").classList.add("hidden");
+            document.getElementById("hud-layer").classList.add("hidden");
+            document.getElementById("powerups-hud").classList.add("hidden");
+            document.getElementById("pause-overlay").classList.add("hidden");
+            document.getElementById("pause-overlay").classList.remove("flex");
+            document.getElementById("gameover-overlay").classList.add("hidden");
+            document.getElementById("gameover-overlay").classList.remove("flex");
+            document.getElementById("start-overlay").classList.remove("hidden");
+            document.getElementById("start-best-score").textContent = state.bestScore;
+        }
 
-            function setScenario(mode) {
-                state.scenario = mode;
-                if (isInitialized) {
-                    applyScenario(mode);
-                } else {
-                    const labels = {
-                        night: "🌙 Cenário: Noite Lunar",
-                        day: "☀️ Cenário: Dia & Reflexo Solar",
-                        galaxy: "🪐 Cenário: Galáxia & Saturno",
-                        cyber: "🌆 Cenário: Metrópole Cyber"
-                    };
-                    const badgeEl = document.getElementById("start-scene-badge");
-                    if (badgeEl) badgeEl.textContent = labels[mode] || labels.night;
-                    document.querySelectorAll(".surf-scene-btn").forEach(btn => {
-                        if (btn.dataset.scene === mode) {
-                            btn.className = "surf-scene-btn px-3 py-2.5 rounded-xl bg-emerald-500 text-black border border-emerald-400 font-black text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer";
-                        } else {
-                            btn.className = "surf-scene-btn px-3 py-2.5 rounded-xl bg-[#121216] text-zinc-300 hover:text-white border border-white/15 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer";
-                        }
-                    });
-                }
-            }
-
-            function onOpen() {
-                isModalOpen = true;
-                const ok = initThree();
-                document.getElementById("start-best-score").textContent = getBestScore();
-                document.getElementById("hud-best").textContent = getBestScore();
-                if (ok) {
-                    applyScenario(state.scenario);
-                    requestAnimationFrame(() => {
-                        resizeRenderer();
-                        state.clock.getDelta();
-                        if (!rafId) animate();
-                    });
-                }
-            }
-
-            function onClose() {
-                isModalOpen = false;
-                if (rafId) {
-                    cancelAnimationFrame(rafId);
-                    rafId = null;
-                }
-                if (state.phase === "PLAYING" || state.phase === "PAUSED") {
-                    state.phase = "START";
-                    state.stumbleTimer = 0;
-                    if (state.playerGroup) state.playerGroup.visible = true;
-                    document.getElementById("stumble-alert").classList.add("hidden");
-                    document.getElementById("pause-overlay").classList.add("hidden");
-                    document.getElementById("pause-overlay").classList.remove("flex");
-                    document.getElementById("start-overlay").classList.remove("hidden");
-                    document.getElementById("hud-layer").classList.add("hidden");
-                    document.getElementById("powerups-hud").classList.add("hidden");
-                }
-            }
-
-            return {
-                start: startNewRun,
-                pause: pauseGame,
-                resume: resumeGame,
-                moveLeft: inputMoveLeft,
-                moveRight: inputMoveRight,
-                jump: inputJump,
-                slide: inputSlide,
-                toggleSound: toggleAudioMute,
-                toggleOnScreenPad: toggleOnScreenPad,
-                setScenario: setScenario,
-                getBestScore: getBestScore,
-                onOpen: onOpen,
-                onClose: onClose
-            };
+        return {
+            init,
+            onResize,
+            start: startNewRun,
+            pause: pauseGame,
+            resume: resumeGame,
+            stopToMenu,
+            setScenario: applyScenario,
+            moveLeft,
+            moveRight,
+            jump: triggerJump,
+            slide: triggerSlide,
+            toggleSound: toggleAudioMute,
+            toggleOnScreenPad,
+            getBestScore: () => state.bestScore
+        };
         })();
 
         function openGameModal() {
@@ -4761,7 +4634,9 @@
             modal.classList.remove("hidden");
             modal.classList.add("flex");
             document.body.style.overflow = "hidden";
-            LukyGame.onOpen();
+            LukyGame.init();
+            LukyGame.stopToMenu();
+            setTimeout(() => LukyGame.onResize(), 40);
         }
 
         function closeGameModal() {
@@ -4769,27 +4644,26 @@
             modal.classList.add("hidden");
             modal.classList.remove("flex");
             document.body.style.overflow = "";
-            LukyGame.onClose();
+            LukyGame.stopToMenu();
         }
 
-        // ==================== 2º JOGO: LUKYBREAKER (CORREDOR FUTURISTA) ====================
+        // ==================== MINI-GAME 2: LUKYBREAKER ====================
         const LukyBreaker = (function () {
             let canvas, ctx;
             let rafId = null;
-            let isOpen = false;
-            let phase = "START"; // START | PLAYING | PAUSED | GAMEOVER
+            let running = false;
+            let paused = false;
             let score = 0;
-            let bestScore = Number(localStorage.getItem("lukybreaker_best") || 0);
-            let lives = 3;
             let level = 1;
-            let floorScroll = 0;
+            let lives = 3;
+            let bestScore = Number(localStorage.getItem("lukybreaker_best") || 0);
 
-            let paddle = { x: 0, y: 0, w: 110, h: 14, baseW: 110, boostTimer: 0 };
-            let vipTimer = 0;
+            let paddle = { x: 0, y: 0, w: 110, h: 14, boostTimer: 0 };
             let balls = [];
             let bricks = [];
-            let powerups = [];
+            let drops = [];
             let particles = [];
+            let vipTimer = 0;
             let keys = { left: false, right: false };
 
             function playBeep(freq, dur = 0.08, type = "sine") {
@@ -4800,7 +4674,7 @@
                     const osc = ac.createOscillator();
                     const g = ac.createGain();
                     osc.type = type;
-                    osc.frequency.setValueAtTime(freq, ac.currentTime);
+                    osc.frequency.value = freq;
                     g.gain.setValueAtTime(0.08, ac.currentTime);
                     g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
                     osc.connect(g);
@@ -4810,472 +4684,423 @@
                 } catch (e) {}
             }
 
-            function resize() {
-                if (!canvas) return;
-                const parent = canvas.parentElement;
-                canvas.width = parent.clientWidth || 600;
-                canvas.height = parent.clientHeight || 520;
-                paddle.y = canvas.height - 34;
-                paddle.x = Math.min(canvas.width - paddle.w / 2, Math.max(paddle.w / 2, paddle.x || canvas.width / 2));
-            }
-
-            function initBricks() {
+            function buildLevel(lvl) {
                 bricks = [];
+                const rows = Math.min(7, 4 + lvl);
                 const cols = 7;
-                const rows = Math.min(6, 3 + level);
                 const pad = 8;
-                const marginX = 24;
-                const totalW = canvas.width - marginX * 2;
-                const bw = (totalW - pad * (cols - 1)) / cols;
+                const marginX = 18;
+                const topY = 56;
+                const bw = (canvas.width - marginX * 2 - pad * (cols - 1)) / cols;
                 const bh = 22;
 
-                const styles = [
-                    { color: "#00FF66", pts: 50, hp: 1 },
-                    { color: "#FFFFFF", pts: 40, hp: 1 },
-                    { color: "#10B981", pts: 75, hp: 2 },
-                    { color: "#FACC15", pts: 100, hp: 1 }
-                ];
+                const colors = ["#00e676", "#10b981", "#ffffff", "#22d3ee", "#facc15"];
 
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
-                        const st = styles[(r + c) % styles.length];
+                        const hp = (r === 0 && lvl > 1) ? 2 : 1;
                         bricks.push({
                             x: marginX + c * (bw + pad),
-                            y: 54 + r * (bh + pad),
+                            y: topY + r * (bh + pad),
                             w: bw,
                             h: bh,
-                            color: st.color,
-                            pts: st.pts,
-                            hp: st.hp
+                            hp,
+                            color: hp > 1 ? "#facc15" : colors[(r + lvl) % colors.length]
                         });
                     }
                 }
             }
 
             function resetBall() {
-                const speed = 5.2 + level * 0.45;
-                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.65;
                 balls = [{
-                    x: paddle.x,
-                    y: paddle.y - 14,
-                    r: 8,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed
+                    x: canvas.width / 2,
+                    y: canvas.height - 62,
+                    vx: (Math.random() > 0.5 ? 1 : -1) * (3.6 + level * 0.35),
+                    vy: -(4.2 + level * 0.35),
+                    r: 8
                 }];
             }
 
-            function spawnPowerup(x, y) {
-                if (Math.random() > 0.28) return;
-                const list = [
-                    { type: "boost", label: "👟 TÊNIS", color: "#00FF66" },
-                    { type: "vip", label: "💳 VIP 2X", color: "#FACC15" },
-                    { type: "multi", label: "⚡ MULTI", color: "#38BDF8" },
-                    { type: "life", label: "💚 +PEÇA", color: "#FFFFFF" }
-                ];
-                const pick = list[Math.floor(Math.random() * list.length)];
-                powerups.push({ x, y, vy: 2.8, ...pick });
-            }
-
-            function spawnParticles(x, y, color) {
-                for (let i = 0; i < 8; i++) {
-                    particles.push({
-                        x, y,
-                        vx: (Math.random() - 0.5) * 5,
-                        vy: (Math.random() - 0.5) * 5,
-                        life: 1
-                    , color });
-                }
-            }
-
-            function start() {
-                resize();
-                score = 0;
-                lives = 3;
-                level = 1;
-                paddle.w = paddle.baseW;
-                paddle.boostTimer = 0;
-                vipTimer = 0;
-                powerups = [];
-                particles = [];
-                initBricks();
-                resetBall();
-                phase = "PLAYING";
-                document.getElementById("brk-overlay").classList.add("hidden");
-                updateHUD();
-            }
-
-            function togglePause() {
-                if (phase === "PLAYING") {
-                    phase = "PAUSED";
-                    showOverlay("Pausado", "LukyBreaker", "Jogo pausado. Clique abaixo para continuar.", "▶ Continuar");
-                } else if (phase === "PAUSED") {
-                    phase = "PLAYING";
-                    document.getElementById("brk-overlay").classList.add("hidden");
-                }
-            }
-
-            function showOverlay(badge, title, desc, btnText) {
-                const ov = document.getElementById("brk-overlay");
-                document.getElementById("brk-ov-badge").textContent = badge;
-                document.getElementById("brk-ov-title").innerHTML = title;
-                document.getElementById("brk-ov-desc").innerHTML = desc;
-                const btn = document.getElementById("brk-ov-btn");
-                btn.textContent = btnText;
-                btn.onclick = phase === "PAUSED" ? togglePause : start;
-                ov.classList.remove("hidden");
-            }
-
-            function updateHUD() {
+            function updateHud() {
                 document.getElementById("brk-score").textContent = score;
                 document.getElementById("brk-level").textContent = level;
-                document.getElementById("brk-lives").textContent = "❤️".repeat(Math.max(0, lives)) || "0";
+                document.getElementById("brk-lives").textContent = "❤️".repeat(Math.max(0, lives)) || "💀";
                 document.getElementById("brk-best").textContent = bestScore;
 
                 const buffs = [];
-                if (paddle.boostTimer > 0) buffs.push(`👟 ${Math.ceil(paddle.boostTimer)}s`);
-                if (vipTimer > 0) buffs.push(`💳 2x ${Math.ceil(vipTimer)}s`);
+                if (paddle.boostTimer > 0) buffs.push(`👟 Boost ${Math.ceil(paddle.boostTimer)}s`);
+                if (vipTimer > 0) buffs.push(`💳 VIP 2x ${Math.ceil(vipTimer)}s`);
+                if (balls.length > 1) buffs.push(`⚡ Multi x${balls.length}`);
                 document.getElementById("brk-active-buff").textContent = buffs.join(" • ");
             }
 
-            function drawFuturisticCorridor() {
-                const w = canvas.width;
-                const h = canvas.height;
-                ctx.fillStyle = "#0A0A0A";
-                ctx.fillRect(0, 0, w, h);
+            function spawnDrop(x, y) {
+                if (Math.random() > 0.28) return;
+                const types = [
+                    { type: "boost", label: "👟", color: "#00e676" },
+                    { type: "vip", label: "2X", color: "#facc15" },
+                    { type: "multi", label: "⚡", color: "#22d3ee" },
+                    { type: "life", label: "+1", color: "#f43f5e" }
+                ];
+                const pick = types[Math.floor(Math.random() * types.length)];
+                drops.push({ x, y, vy: 2.6, r: 13, ...pick });
+            }
 
-                // Perspectiva corredor de shopping futurista
-                const vanishX = w / 2;
-                const vanishY = h * 0.22;
-
-                ctx.strokeStyle = "rgba(0, 255, 102, 0.16)";
-                ctx.lineWidth = 1;
-
-                // Linhas radiais de perspectiva
-                for (let i = -5; i <= 5; i++) {
-                    ctx.beginPath();
-                    ctx.moveTo(vanishX + i * 24, vanishY);
-                    ctx.lineTo(vanishX + i * (w * 0.22), h);
-                    ctx.stroke();
-                }
-
-                // Linhas horizontais em movimento no piso metálico
-                floorScroll = (floorScroll + 1.4) % 40;
-                for (let y = vanishY; y < h; y += 28) {
-                    const yy = y + (floorScroll * ((y - vanishY) / h));
-                    ctx.beginPath();
-                    ctx.moveTo(0, yy);
-                    ctx.lineTo(w, yy);
-                    ctx.stroke();
+            function spawnSparks(x, y, color) {
+                for (let i = 0; i < 8; i++) {
+                    particles.push({
+                        x, y,
+                        vx: (Math.random() - 0.5) * 6,
+                        vy: (Math.random() - 0.5) * 6,
+                        life: 22,
+                        color
+                    });
                 }
             }
 
-            function update() {
-                if (phase !== "PLAYING") return;
+            function step() {
+                if (!running) return;
+                rafId = requestAnimationFrame(step);
+                if (paused) return;
 
-                const moveSpeed = 8.5;
-                if (keys.left) paddle.x -= moveSpeed;
-                if (keys.right) paddle.x += moveSpeed;
-                paddle.x = Math.max(paddle.w / 2 + 8, Math.min(canvas.width - paddle.w / 2 - 8, paddle.x));
+                const dt = 1 / 60;
+                if (paddle.boostTimer > 0) paddle.boostTimer = Math.max(0, paddle.boostTimer - dt);
+                if (vipTimer > 0) vipTimer = Math.max(0, vipTimer - dt);
 
-                if (paddle.boostTimer > 0) {
-                    paddle.boostTimer -= 1 / 60;
-                    paddle.w = paddle.baseW * 1.45;
-                    if (paddle.boostTimer <= 0) paddle.w = paddle.baseW;
+                const targetW = paddle.boostTimer > 0 ? 155 : 106;
+                paddle.w += (targetW - paddle.w) * 0.15;
+
+                if (keys.left) paddle.x -= 8.5;
+                if (keys.right) paddle.x += 8.5;
+                paddle.x = Math.max(8, Math.min(canvas.width - paddle.w - 8, paddle.x));
+
+                // Fundo corredor futurista
+                ctx.fillStyle = "#0a0a0a";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.strokeStyle = "rgba(0, 230, 118, 0.12)";
+                ctx.lineWidth = 1;
+                const cx = canvas.width / 2;
+                for (let i = -4; i <= 4; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(cx + i * 24, 0);
+                    ctx.lineTo(cx + i * 95, canvas.height);
+                    ctx.stroke();
                 }
-                if (vipTimer > 0) vipTimer -= 1 / 60;
+                for (let y = 40; y < canvas.height; y += 48) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(canvas.width, y);
+                    ctx.stroke();
+                }
 
+                // Blocos
+                bricks.forEach(b => {
+                    ctx.fillStyle = b.color;
+                    ctx.beginPath();
+                    ctx.roundRect(b.x, b.y, b.w, b.h, 6);
+                    ctx.fill();
+                });
+
+                // Drops
+                for (let i = drops.length - 1; i >= 0; i--) {
+                    const d = drops[i];
+                    d.y += d.vy;
+                    ctx.fillStyle = d.color;
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = "#09090b";
+                    ctx.font = "900 10px Inter, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText(d.label, d.x, d.y);
+
+                    if (
+                        d.y + d.r >= paddle.y &&
+                        d.y - d.r <= paddle.y + paddle.h &&
+                        d.x >= paddle.x &&
+                        d.x <= paddle.x + paddle.w
+                    ) {
+                        playBeep(740, 0.12, "triangle");
+                        if (d.type === "boost") paddle.boostTimer = 12;
+                        if (d.type === "vip") vipTimer = 12;
+                        if (d.type === "life") lives = Math.min(5, lives + 1);
+                        if (d.type === "multi" && balls.length > 0) {
+                            const ref = balls[0];
+                            balls.push({ x: ref.x, y: ref.y, vx: -ref.vx, vy: ref.vy, r: 8 });
+                            balls.push({ x: ref.x, y: ref.y, vx: ref.vx * 0.7, vy: -Math.abs(ref.vy), r: 8 });
+                        }
+                        drops.splice(i, 1);
+                    } else if (d.y > canvas.height + 20) {
+                        drops.splice(i, 1);
+                    }
+                }
+
+                // Barra do jogador
+                ctx.fillStyle = "#00e676";
+                ctx.shadowColor = "#00e676";
+                ctx.shadowBlur = 14;
+                ctx.beginPath();
+                ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // Bolas
                 const mult = vipTimer > 0 ? 2 : 1;
-
-                // Atualiza bolas
-                for (let bi = balls.length - 1; bi >= 0; bi--) {
-                    const b = balls[bi];
+                for (let i = balls.length - 1; i >= 0; i--) {
+                    const b = balls[i];
                     b.x += b.vx;
                     b.y += b.vy;
 
-                    if (b.x - b.r < 6) { b.x = 6 + b.r; b.vx *= -1; playBeep(320, 0.05); }
-                    if (b.x + b.r > canvas.width - 6) { b.x = canvas.width - 6 - b.r; b.vx *= -1; playBeep(320, 0.05); }
-                    if (b.y - b.r < 6) { b.y = 6 + b.r; b.vy *= -1; playBeep(360, 0.05); }
+                    if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); playBeep(320, 0.05); }
+                    if (b.x + b.r > canvas.width) { b.x = canvas.width - b.r; b.vx = -Math.abs(b.vx); playBeep(320, 0.05); }
+                    if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy); playBeep(360, 0.05); }
 
-                    // Colisão com a barra
+                    // Colisão com barra
                     if (
                         b.vy > 0 &&
                         b.y + b.r >= paddle.y &&
                         b.y - b.r <= paddle.y + paddle.h &&
-                        b.x >= paddle.x - paddle.w / 2 - 4 &&
-                        b.x <= paddle.x + paddle.w / 2 + 4
+                        b.x >= paddle.x - 4 &&
+                        b.x <= paddle.x + paddle.w + 4
                     ) {
-                        const hitPos = (b.x - paddle.x) / (paddle.w / 2);
+                        const hitPos = (b.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
                         const speed = Math.hypot(b.vx, b.vy);
-                        const bounceAngle = hitPos * (Math.PI / 3);
-                        b.vx = Math.sin(bounceAngle) * speed;
-                        b.vy = -Math.cos(bounceAngle) * speed;
-                        b.y = paddle.y - b.r - 1;
+                        b.vx = hitPos * speed * 0.85;
+                        b.vy = -Math.max(3.5, Math.sqrt(Math.max(4, speed * speed - b.vx * b.vx)));
                         playBeep(480, 0.07, "triangle");
                     }
 
                     // Colisão com blocos
-                    for (let i = bricks.length - 1; i >= 0; i--) {
-                        const br = bricks[i];
+                    for (let j = bricks.length - 1; j >= 0; j--) {
+                        const br = bricks[j];
                         if (
                             b.x + b.r > br.x &&
                             b.x - b.r < br.x + br.w &&
                             b.y + b.r > br.y &&
                             b.y - b.r < br.y + br.h
                         ) {
-                            b.vy *= -1;
+                            b.vy = -b.vy;
                             br.hp -= 1;
+                            score += 50 * mult;
                             playBeep(620, 0.08);
-                            spawnParticles(br.x + br.w / 2, br.y + br.h / 2, br.color);
+                            spawnSparks(br.x + br.w / 2, br.y + br.h / 2, br.color);
                             if (br.hp <= 0) {
-                                score += br.pts * mult;
-                                spawnPowerup(br.x + br.w / 2, br.y + br.h / 2);
-                                bricks.splice(i, 1);
+                                spawnDrop(br.x + br.w / 2, br.y + br.h / 2);
+                                bricks.splice(j, 1);
+                            } else {
+                                br.color = "#00e676";
                             }
                             break;
                         }
                     }
 
-                    // Caiu no fundo
-                    if (b.y - b.r > canvas.height) {
-                        balls.splice(bi, 1);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.shadowColor = "#00e676";
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+
+                    if (b.y > canvas.height + 16) {
+                        balls.splice(i, 1);
                     }
+                }
+
+                // Partículas
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= 1;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, 4, 4);
+                    if (p.life <= 0) particles.splice(i, 1);
                 }
 
                 if (balls.length === 0) {
                     lives -= 1;
-                    playBeep(140, 0.25, "sawtooth");
+                    playBeep(150, 0.25, "sawtooth");
                     if (lives <= 0) {
-                        phase = "GAMEOVER";
-                        if (score > bestScore) {
-                            bestScore = score;
-                            localStorage.setItem("lukybreaker_best", String(bestScore));
-                        }
-                        updateHUD();
-                        showOverlay("Fim de Jogo", "Game <span class='text-luky-neon'>Over</span>", `Pontuação final: <strong class='text-white'>${score} pts</strong>`, "↻ Jogar Novamente");
+                        endGame();
                         return;
-                    } else {
-                        resetBall();
                     }
-                }
-
-                // Próxima fase
-                if (bricks.length === 0) {
-                    level += 1;
-                    playBeep(880, 0.2, "triangle");
-                    initBricks();
                     resetBall();
                 }
 
-                // Power-ups caindo
-                for (let i = powerups.length - 1; i >= 0; i--) {
-                    const p = powerups[i];
-                    p.y += p.vy;
-                    if (
-                        p.y + 12 >= paddle.y &&
-                        p.y - 12 <= paddle.y + paddle.h &&
-                        Math.abs(p.x - paddle.x) <= paddle.w / 2 + 16
-                    ) {
-                        playBeep(760, 0.14);
-                        if (p.type === "boost") paddle.boostTimer = 10;
-                        else if (p.type === "vip") vipTimer = 10;
-                        else if (p.type === "life") lives = Math.min(5, lives + 1);
-                        else if (p.type === "multi" && balls.length > 0) {
-                            const ref = balls[0];
-                            balls.push({ x: ref.x, y: ref.y, r: ref.r, vx: -ref.vx, vy: ref.vy });
-                            balls.push({ x: ref.x, y: ref.y, r: ref.r, vx: ref.vx * 0.6, vy: -Math.abs(ref.vy) });
-                        }
-                        powerups.splice(i, 1);
-                    } else if (p.y > canvas.height + 20) {
-                        powerups.splice(i, 1);
-                    }
-                }
-
-                for (let i = particles.length - 1; i >= 0; i--) {
-                    const pt = particles[i];
-                    pt.x += pt.vx;
-                    pt.y += pt.vy;
-                    pt.life -= 0.04;
-                    if (pt.life <= 0) particles.splice(i, 1);
+                if (bricks.length === 0) {
+                    level += 1;
+                    score += 300;
+                    playBeep(880, 0.2, "triangle");
+                    buildLevel(level);
+                    resetBall();
                 }
 
                 if (score > bestScore) {
                     bestScore = score;
                     localStorage.setItem("lukybreaker_best", String(bestScore));
                 }
-                updateHUD();
+                updateHud();
             }
 
-            function render() {
-                if (!ctx || !canvas) return;
-                drawFuturisticCorridor();
-
-                // Blocos
-                bricks.forEach(br => {
-                    ctx.fillStyle = br.color;
-                    ctx.shadowColor = br.color;
-                    ctx.shadowBlur = 8;
-                    ctx.beginPath();
-                    ctx.roundRect(br.x, br.y, br.w, br.h, 6);
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                });
-
-                // Barra (Paddle)
-                ctx.fillStyle = "#00FF66";
-                ctx.shadowColor = "#00FF66";
-                ctx.shadowBlur = 14;
-                ctx.beginPath();
-                ctx.roundRect(paddle.x - paddle.w / 2, paddle.y, paddle.w, paddle.h, 8);
-                ctx.fill();
-                ctx.shadowBlur = 0;
-
-                // Bolas
-                balls.forEach(b => {
-                    ctx.fillStyle = "#FFFFFF";
-                    ctx.shadowColor = "#00FF66";
-                    ctx.shadowBlur = 12;
-                    ctx.beginPath();
-                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                });
-
-                // Powerups
-                powerups.forEach(p => {
-                    ctx.fillStyle = "#09090b";
-                    ctx.strokeStyle = p.color;
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.roundRect(p.x - 34, p.y - 11, 68, 22, 8);
-                    ctx.fill();
-                    ctx.stroke();
-
-                    ctx.fillStyle = p.color;
-                    ctx.font = "bold 10px Inter, sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.fillText(p.label, p.x, p.y + 4);
-                });
-
-                // Partículas
-                particles.forEach(pt => {
-                    ctx.globalAlpha = Math.max(0, pt.life);
-                    ctx.fillStyle = pt.color;
-                    ctx.fillRect(pt.x, pt.y, 4, 4);
-                    ctx.globalAlpha = 1;
-                });
+            function endGame() {
+                running = false;
+                const ov = document.getElementById("brk-overlay");
+                document.getElementById("brk-ov-badge").textContent = "Fim de Jogo";
+                document.getElementById("brk-ov-title").innerHTML = `Pontuação: <span class="text-luky-neon">${score}</span>`;
+                document.getElementById("brk-ov-desc").textContent = `Recorde atual: ${bestScore} pontos. Quer tentar bater seu recorde agora?`;
+                document.getElementById("brk-ov-btn").textContent = "↻ Jogar Novamente";
+                ov.classList.remove("hidden");
+                ov.classList.add("flex");
             }
 
-            function loop() {
-                if (!isOpen) {
-                    rafId = null;
-                    return;
-                }
-                rafId = requestAnimationFrame(loop);
-                update();
-                render();
+            function start() {
+                resizeCanvas();
+                score = 0;
+                level = 1;
+                lives = 3;
+                drops = [];
+                particles = [];
+                paddle.boostTimer = 0;
+                vipTimer = 0;
+                paddle.y = canvas.height - 34;
+                paddle.x = (canvas.width - paddle.w) / 2;
+                buildLevel(1);
+                resetBall();
+                paused = false;
+                running = true;
+
+                const ov = document.getElementById("brk-overlay");
+                ov.classList.add("hidden");
+                ov.classList.remove("flex");
+                updateHud();
+                cancelAnimationFrame(rafId);
+                step();
             }
 
-            function setupControls() {
-                if (canvas._bound) return;
-                canvas._bound = true;
+            function togglePause() {
+                if (!running) return;
+                paused = !paused;
+                document.getElementById("brk-pause-btn").textContent = paused ? "▶" : "⏸";
+            }
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = Math.max(300, Math.floor(rect.width));
+                canvas.height = Math.max(360, Math.floor(rect.height));
+                paddle.y = canvas.height - 34;
+            }
+
+            let bound = false;
+            function init() {
+                canvas = document.getElementById("breaker-canvas");
+                ctx = canvas.getContext("2d");
+                resizeCanvas();
+                updateHud();
+                if (bound) return;
+                bound = true;
 
                 const movePointer = (clientX) => {
                     const rect = canvas.getBoundingClientRect();
-                    paddle.x = clientX - rect.left;
+                    const relX = clientX - rect.left;
+                    paddle.x = Math.max(8, Math.min(canvas.width - paddle.w - 8, relX - paddle.w / 2));
                 };
 
                 canvas.addEventListener("mousemove", e => movePointer(e.clientX));
                 canvas.addEventListener("touchmove", e => {
-                    e.preventDefault();
-                    if (e.touches[0]) movePointer(e.touches[0].clientX);
+                    if (e.touches.length > 0) {
+                        e.preventDefault();
+                        movePointer(e.touches[0].clientX);
+                    }
                 }, { passive: false });
-                canvas.addEventListener("touchstart", e => {
-                    if (e.touches[0]) movePointer(e.touches[0].clientX);
-                }, { passive: true });
 
                 window.addEventListener("keydown", e => {
-                    if (!isOpen) return;
-                    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = true;
-                    if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = true;
+                    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+                    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
                 });
                 window.addEventListener("keyup", e => {
-                    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = false;
-                    if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = false;
+                    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+                    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
                 });
-                window.addEventListener("resize", () => { if (isOpen) resize(); });
+                window.addEventListener("resize", () => {
+                    if (!document.getElementById("breaker-modal").classList.contains("hidden")) {
+                        resizeCanvas();
+                    }
+                });
+            }
+
+            function stop() {
+                running = false;
+                cancelAnimationFrame(rafId);
+                const ov = document.getElementById("brk-overlay");
+                document.getElementById("brk-ov-badge").textContent = "Corredor Futurista";
+                document.getElementById("brk-ov-title").innerHTML = `Luky<span class="text-luky-neon">Breaker</span>`;
+                document.getElementById("brk-ov-desc").innerHTML = `Mova a barra com o <strong class="text-white">mouse, toque ou setas ◀ ▶</strong> para rebater a bola neon, quebrar os blocos da vitrine e pegar os bônus!`;
+                document.getElementById("brk-ov-btn").textContent = "▶ Iniciar Jogo";
+                ov.classList.remove("hidden");
+                ov.classList.add("flex");
             }
 
             return {
+                init,
                 start,
+                stop,
                 togglePause,
-                getBestScore: () => bestScore,
-                onOpen() {
-                    canvas = document.getElementById("breaker-canvas");
-                    ctx = canvas.getContext("2d");
-                    isOpen = true;
-                    phase = "START";
-                    resize();
-                    setupControls();
-                    updateHUD();
-                    showOverlay("Corredor Futurista", "Luky<span class='text-luky-neon'>Breaker</span>", "Rebata a esfera neon, quebre os blocos da vitrine e pegue os bônus!", "▶ Iniciar Jogo");
-                    if (!rafId) loop();
-                },
-                onClose() {
-                    isOpen = false;
-                    if (rafId) {
-                        cancelAnimationFrame(rafId);
-                        rafId = null;
-                    }
-                }
+                getBestScore: () => bestScore
             };
         })();
 
         function openBreakerModal() {
-            const m = document.getElementById("breaker-modal");
-            m.classList.remove("hidden");
-            m.classList.add("flex");
+            const modal = document.getElementById("breaker-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
             document.body.style.overflow = "hidden";
-            LukyBreaker.onOpen();
+            LukyBreaker.init();
+            LukyBreaker.stop();
         }
 
         function closeBreakerModal() {
-            const m = document.getElementById("breaker-modal");
-            m.classList.add("hidden");
-            m.classList.remove("flex");
+            const modal = document.getElementById("breaker-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
             document.body.style.overflow = "";
-            LukyBreaker.onClose();
+            LukyBreaker.stop();
         }
 
-        // ==================== 3º JOGO: JOGO DA VELHA # (MULTIPLAYER LOCAL & BOT 3 NÍVEIS) ====================
+        // ==================== MINI-GAME 3: JOGO DA VELHA # ====================
         const LukyVelha = (function () {
-            let board = Array(9).fill("");
-            let currentPlayer = "X";
-            let mode = "bot"; // "bot" | "pvp"
-            let difficulty = "medium"; // "easy" | "medium" | "hard"
-            let colorX = "green"; // "green" | "white"
-            let colorO = "red";   // "red" | "black"
-            let gameOver = false;
-            let winLine = [];
+            let board = Array(9).fill(null);
+            let turn = "X";
+            let mode = "bot"; // 'bot' | 'pvp'
+            let difficulty = "medium"; // 'easy' | 'medium' | 'hard'
+            let colorX = "green"; // 'green' | 'white'
+            let colorO = "red";   // 'red' | 'black'
             let scores = { X: 0, O: 0, draw: 0 };
+            let gameOver = false;
+            let botTimeout = null;
 
-            const WIN_COMBOS = [
+            const WIN_LINES = [
                 [0, 1, 2], [3, 4, 5], [6, 7, 8],
                 [0, 3, 6], [1, 4, 7], [2, 5, 8],
                 [0, 4, 8], [2, 4, 6]
             ];
 
             function checkWinner(b) {
-                for (const combo of WIN_COMBOS) {
-                    const [a, c, d] = combo;
+                for (const [a, c, d] of WIN_LINES) {
                     if (b[a] && b[a] === b[c] && b[a] === b[d]) {
-                        return { winner: b[a], combo };
+                        return { winner: b[a], line: [a, c, d] };
                     }
                 }
-                if (b.every(cell => cell !== "")) return { winner: "draw", combo: [] };
+                if (b.every(cell => cell !== null)) {
+                    return { winner: "draw", line: [] };
+                }
                 return null;
             }
 
-            function minimax(b, depth, isMaximizing) {
+            function minimax(b, depth, isMax) {
                 const res = checkWinner(b);
                 if (res) {
                     if (res.winner === "O") return 10 - depth;
@@ -5283,23 +5108,23 @@
                     return 0;
                 }
 
-                if (isMaximizing) {
+                if (isMax) {
                     let best = -Infinity;
                     for (let i = 0; i < 9; i++) {
-                        if (b[i] === "") {
+                        if (!b[i]) {
                             b[i] = "O";
                             best = Math.max(best, minimax(b, depth + 1, false));
-                            b[i] = "";
+                            b[i] = null;
                         }
                     }
                     return best;
                 } else {
                     let best = Infinity;
                     for (let i = 0; i < 9; i++) {
-                        if (b[i] === "") {
+                        if (!b[i]) {
                             b[i] = "X";
                             best = Math.min(best, minimax(b, depth + 1, true));
-                            b[i] = "";
+                            b[i] = null;
                         }
                     }
                     return best;
@@ -5307,43 +5132,76 @@
             }
 
             function getBestBotMove() {
-                const empty = board.map((v, i) => v === "" ? i : -1).filter(i => i !== -1);
+                const empty = board.map((v, i) => v === null ? i : null).filter(v => v !== null);
                 if (empty.length === 0) return -1;
 
-                // Fácil: 80% aleatório
                 if (difficulty === "easy") {
-                    if (Math.random() < 0.8) {
-                        return empty[Math.floor(Math.random() * empty.length)];
-                    }
+                    return empty[Math.floor(Math.random() * empty.length)];
                 }
 
-                // Médio: 45% aleatório, 55% jogada ótima
-                if (difficulty === "medium") {
-                    if (Math.random() < 0.45) {
-                        return empty[Math.floor(Math.random() * empty.length)];
-                    }
+                if (difficulty === "medium" && Math.random() < 0.45) {
+                    return empty[Math.floor(Math.random() * empty.length)];
                 }
 
-                // Difícil (ou jogada ótima do Médio): Minimax invencível
-                let bestScore = -Infinity;
-                let move = empty[0];
+                let bestVal = -Infinity;
+                let bestMove = empty[0];
                 for (const idx of empty) {
                     board[idx] = "O";
-                    const score = minimax(board, 0, false);
-                    board[idx] = "";
-                    if (score > bestScore) {
-                        bestScore = score;
-                        move = idx;
+                    const moveVal = minimax(board, 0, false);
+                    board[idx] = null;
+                    if (moveVal > bestVal) {
+                        bestVal = moveVal;
+                        bestMove = idx;
                     }
                 }
-                return move;
+                return bestMove;
             }
 
-            function playCell(idx) {
-                if (gameOver || board[idx] !== "") return;
-                if (mode === "bot" && currentPlayer === "O") return;
+            function render(winLine = []) {
+                const boardEl = document.getElementById("velha-board");
+                const xStyle = colorX === "green"
+                    ? "text-[#00e676] drop-shadow-[0_0_10px_rgba(0,230,118,0.6)]"
+                    : "text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]";
 
-                board[idx] = currentPlayer;
+                const oStyle = colorO === "red"
+                    ? "text-red-500 drop-shadow-[0_0_10px_rgba(239,68,68,0.6)]"
+                    : "text-zinc-950 bg-zinc-200/90 rounded-xl px-2.5 py-0.5";
+
+                boardEl.innerHTML = board.map((cell, idx) => {
+                    const isWinCell = winLine.includes(idx);
+                    const cellBg = isWinCell
+                        ? "bg-luky-neon/25 border-luky-neon"
+                        : "bg-luky-bg hover:bg-luky-elevated border-luky-border";
+
+                    let content = "";
+                    if (cell === "X") {
+                        content = `<span class="font-display text-4xl sm:text-5xl font-black ${xStyle}">X</span>`;
+                    } else if (cell === "O") {
+                        content = `<span class="font-display text-4xl sm:text-5xl font-black ${oStyle}">O</span>`;
+                    }
+
+                    return `
+                        <button
+                            type="button"
+                            onclick="LukyVelha.play(${idx})"
+                            aria-label="Casa ${idx + 1}"
+                            class="w-full h-full rounded-2xl border ${cellBg} flex items-center justify-center transition-all cursor-pointer active:scale-95"
+                        >
+                            ${content}
+                        </button>
+                    `;
+                }).join("");
+
+                document.getElementById("velha-score-x").textContent = scores.X;
+                document.getElementById("velha-score-o").textContent = scores.O;
+                document.getElementById("velha-score-draw").textContent = scores.draw;
+            }
+
+            function play(idx) {
+                if (gameOver || board[idx] !== null) return;
+                if (mode === "bot" && turn === "O") return;
+
+                board[idx] = turn;
                 const result = checkWinner(board);
 
                 if (result) {
@@ -5351,108 +5209,77 @@
                     return;
                 }
 
-                currentPlayer = currentPlayer === "X" ? "O" : "X";
+                turn = turn === "X" ? "O" : "X";
+                updateStatusLabel();
                 render();
 
-                if (mode === "bot" && currentPlayer === "O" && !gameOver) {
-                    setTimeout(() => {
-                        if (gameOver) return;
-                        const botIdx = getBestBotMove();
-                        if (botIdx !== -1) {
-                            board[botIdx] = "O";
+                if (mode === "bot" && turn === "O" && !gameOver) {
+                    botTimeout = setTimeout(() => {
+                        const move = getBestBotMove();
+                        if (move !== -1 && !gameOver) {
+                            board[move] = "O";
                             const botRes = checkWinner(board);
                             if (botRes) {
                                 finishRound(botRes);
                                 return;
                             }
-                            currentPlayer = "X";
+                            turn = "X";
+                            updateStatusLabel();
                             render();
                         }
-                    }, 260);
+                    }, 340);
                 }
             }
 
             function finishRound(result) {
                 gameOver = true;
-                winLine = result.combo || [];
-                if (result.winner === "X") scores.X += 1;
-                else if (result.winner === "O") scores.O += 1;
-                else scores.draw += 1;
-                render(result.winner);
-            }
-
-            function render(winner = null) {
-                const boardEl = document.getElementById("velha-board");
                 const statusEl = document.getElementById("velha-status");
 
-                document.getElementById("velha-score-x").textContent = scores.X;
-                document.getElementById("velha-score-o").textContent = scores.O;
-                document.getElementById("velha-score-draw").textContent = scores.draw;
-
-                document.getElementById("velha-p1-label").textContent = mode === "bot" ? "Você (X)" : "Jogador 1 (X)";
-                document.getElementById("velha-p2-label").textContent = mode === "bot" ? "Bot (O)" : "Jogador 2 (O)";
-
-                if (winner === "draw") {
-                    statusEl.textContent = "🤝 Empate! Deu Velha!";
-                } else if (winner === "X") {
-                    statusEl.textContent = mode === "bot" ? "🎉 Você venceu o Bot!" : "🎉 Jogador 1 (X) venceu!";
-                } else if (winner === "O") {
-                    statusEl.textContent = mode === "bot" ? "🤖 O Bot venceu esta rodada!" : "🎉 Jogador 2 (O) venceu!";
+                if (result.winner === "draw") {
+                    scores.draw += 1;
+                    statusEl.textContent = "🤝 Empate! Deu Velha #";
                 } else {
+                    scores[result.winner] += 1;
                     if (mode === "bot") {
-                        statusEl.textContent = currentPlayer === "X" ? "Sua vez (X)" : "🤖 Bot pensando...";
+                        statusEl.textContent = result.winner === "X"
+                            ? "🏆 Você venceu o Bot!"
+                            : "🤖 O Bot venceu esta rodada!";
                     } else {
-                        statusEl.textContent = currentPlayer === "X" ? "Vez do Jogador 1 (X)" : "Vez do Jogador 2 (O)";
+                        statusEl.textContent = `🏆 Jogador ${result.winner} venceu!`;
                     }
                 }
+                render(result.line);
+            }
 
-                boardEl.innerHTML = board.map((val, idx) => {
-                    const isWin = winLine.includes(idx);
-                    let symbolHtml = "";
-                    if (val === "X") {
-                        const cls = colorX === "green"
-                            ? "text-[#00e676] drop-shadow-[0_0_10px_rgba(0,230,118,0.65)]"
-                            : "text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]";
-                        symbolHtml = `<span class="font-display text-4xl sm:text-5xl font-black ${cls}">X</span>`;
-                    } else if (val === "O") {
-                        const cls = colorO === "red"
-                            ? "text-red-500 drop-shadow-[0_0_10px_rgba(239,68,68,0.65)]"
-                            : "text-zinc-950 drop-shadow-[0_0_2px_rgba(255,255,255,0.85)] [text-shadow:0_0_6px_#ffffff]";
-                        symbolHtml = `<span class="font-display text-4xl sm:text-5xl font-black ${cls}">O</span>`;
-                    }
-
-                    const bgCls = isWin
-                        ? "bg-luky-neon/25 border-luky-neon"
-                        : "bg-luky-bg hover:bg-luky-elevated border-luky-border";
-
-                    return `
-                        <button
-                            type="button"
-                            onclick="LukyVelha.playCell(${idx})"
-                            class="w-full h-full rounded-2xl border-2 ${bgCls} flex items-center justify-center transition-all active:scale-95 cursor-pointer"
-                        >
-                            ${symbolHtml}
-                        </button>
-                    `;
-                }).join("");
+            function updateStatusLabel() {
+                const statusEl = document.getElementById("velha-status");
+                if (mode === "bot") {
+                    statusEl.textContent = turn === "X" ? "Sua vez (X)" : "Bot pensando (O)...";
+                } else {
+                    statusEl.textContent = `Vez do Jogador ${turn}`;
+                }
             }
 
             function setMode(newMode) {
                 mode = newMode;
-                const botBtn = document.getElementById("velha-mode-bot");
-                const pvpBtn = document.getElementById("velha-mode-pvp");
+                const btnBot = document.getElementById("velha-mode-bot");
+                const btnPvp = document.getElementById("velha-mode-pvp");
                 const diffRow = document.getElementById("velha-diff-row");
 
                 if (mode === "bot") {
-                    botBtn.className = "py-2.5 px-3 rounded-xl bg-luky-neon text-black font-black text-xs uppercase tracking-wide cursor-pointer transition-all";
-                    pvpBtn.className = "py-2.5 px-3 rounded-xl bg-luky-bg text-luky-muted hover:text-white border border-luky-border font-bold text-xs uppercase tracking-wide cursor-pointer transition-all";
+                    btnBot.className = "py-2.5 px-3 rounded-xl bg-luky-neon text-black font-black text-xs uppercase tracking-wide cursor-pointer transition-all";
+                    btnPvp.className = "py-2.5 px-3 rounded-xl bg-luky-bg text-luky-muted hover:text-white border border-luky-border font-bold text-xs uppercase tracking-wide cursor-pointer transition-all";
                     diffRow.classList.remove("hidden");
+                    document.getElementById("velha-p1-label").textContent = "Você (X)";
+                    document.getElementById("velha-p2-label").textContent = "Bot (O)";
                 } else {
-                    pvpBtn.className = "py-2.5 px-3 rounded-xl bg-luky-neon text-black font-black text-xs uppercase tracking-wide cursor-pointer transition-all";
-                    botBtn.className = "py-2.5 px-3 rounded-xl bg-luky-bg text-luky-muted hover:text-white border border-luky-border font-bold text-xs uppercase tracking-wide cursor-pointer transition-all";
+                    btnPvp.className = "py-2.5 px-3 rounded-xl bg-luky-neon text-black font-black text-xs uppercase tracking-wide cursor-pointer transition-all";
+                    btnBot.className = "py-2.5 px-3 rounded-xl bg-luky-bg text-luky-muted hover:text-white border border-luky-border font-bold text-xs uppercase tracking-wide cursor-pointer transition-all";
                     diffRow.classList.add("hidden");
+                    document.getElementById("velha-p1-label").textContent = "Jogador X";
+                    document.getElementById("velha-p2-label").textContent = "Jogador O";
                 }
-                resetBoard();
+                resetScores();
             }
 
             function setDifficulty(diff) {
@@ -5489,17 +5316,18 @@
                     rBtn.className = "flex-1 py-1.5 px-2 rounded-lg bg-red-500/20 border-2 border-red-500 text-red-400 font-black text-[11px] cursor-pointer";
                     bBtn.className = "flex-1 py-1.5 px-2 rounded-lg bg-luky-card border border-luky-border text-zinc-300 font-bold text-[11px] cursor-pointer";
                 } else {
-                    bBtn.className = "flex-1 py-1.5 px-2 rounded-lg bg-zinc-950 border-2 border-white text-white font-black text-[11px] cursor-pointer";
+                    bBtn.className = "flex-1 py-1.5 px-2 rounded-lg bg-zinc-200 border-2 border-white text-black font-black text-[11px] cursor-pointer";
                     rBtn.className = "flex-1 py-1.5 px-2 rounded-lg bg-luky-card border border-luky-border text-red-400 font-bold text-[11px] cursor-pointer";
                 }
                 render();
             }
 
             function resetBoard() {
-                board = Array(9).fill("");
-                currentPlayer = "X";
+                clearTimeout(botTimeout);
+                board = Array(9).fill(null);
+                turn = "X";
                 gameOver = false;
-                winLine = [];
+                updateStatusLabel();
                 render();
             }
 
@@ -5509,44 +5337,41 @@
             }
 
             return {
-                playCell,
+                play,
                 setMode,
                 setDifficulty,
                 setColorX,
                 setColorO,
                 resetBoard,
-                resetScores,
-                onOpen() {
-                    resetBoard();
-                }
+                resetScores
             };
         })();
 
         function openVelhaModal() {
-            const m = document.getElementById("velha-modal");
-            m.classList.remove("hidden");
-            m.classList.add("flex");
+            const modal = document.getElementById("velha-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
             document.body.style.overflow = "hidden";
-            LukyVelha.onOpen();
+            LukyVelha.resetBoard();
         }
 
         function closeVelhaModal() {
-            const m = document.getElementById("velha-modal");
-            m.classList.add("hidden");
-            m.classList.remove("flex");
+            const modal = document.getElementById("velha-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
             document.body.style.overflow = "";
         }
 
         // ==================== INICIALIZAÇÃO ====================
-        window.onload = function () {
-            initializeFilters();
+        document.addEventListener("DOMContentLoaded", () => {
             restoreCart();
-            renderCatalog(CATALOG);
+            initializeFilters();
+            applyFilters();
             renderCart();
+            resetBannerTimer();
             setupSwipeCarousel();
             setupInteractiveImageZoom();
-            resetBannerTimer();
-        };
+        });
     </script>
 </body>
 </html>
