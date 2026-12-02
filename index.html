@@ -515,6 +515,52 @@
                     </p>
                 </div>
 
+                <!-- 5. LUKYARCADE — JOGOS DA LOJA -->
+                <div class="md:col-span-2 bg-luky-bg border border-luky-neon/40 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-luky-neon/15 border border-luky-neon/30 text-luky-neon flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-gamepad"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold uppercase text-white">LUKYARCADE • JOGOS DA LOJA</h3>
+                                <p class="text-xs text-luky-muted">Diversão gratuita direto no site enquanto você escolhe suas peças</p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openGamesHubModal()"
+                            class="bg-luky-neon hover:bg-luky-neonHover text-black font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-2 shadow-lg shadow-luky-neon/20 transition-all active:scale-95 cursor-pointer shrink-0"
+                        >
+                            <i class="fa-solid fa-play"></i>
+                            <span>Abrir LukyArcade</span>
+                        </button>
+                    </div>
+
+                    <p class="text-sm text-zinc-300 leading-relaxed">
+                        A <strong class="text-luky-neon">LukyStore</strong> conta com uma área exclusiva de mini-games gratuitos para você jogar sozinho ou com os amigos direto pelo navegador, sem precisar baixar nada:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <button type="button" onclick="launchLukyRun3D()" class="text-left bg-luky-card hover:bg-luky-elevated border border-luky-border hover:border-luky-neon rounded-xl p-3.5 space-y-1 transition-all cursor-pointer">
+                            <p class="font-extrabold text-white flex items-center gap-1.5"><span>🚀</span> <span>LukySurf 3D</span></p>
+                            <p class="text-zinc-400 leading-relaxed">Corrida infinita em 4 cenários, saltos em rampas, voo de foguete e recorde salvo.</p>
+                        </button>
+                        <button type="button" onclick="launchLukyBreaker()" class="text-left bg-luky-card hover:bg-luky-elevated border border-luky-border hover:border-luky-neon rounded-xl p-3.5 space-y-1 transition-all cursor-pointer">
+                            <p class="font-extrabold text-white flex items-center gap-1.5"><span>🧱</span> <span>LukyBreaker</span></p>
+                            <p class="text-zinc-400 leading-relaxed">Quebre os blocos e pegue ícones de +Vida, Extensor, Multiball e Tênis Turbo.</p>
+                        </button>
+                        <button type="button" onclick="launchLukyMemory()" class="text-left bg-luky-card hover:bg-luky-elevated border border-luky-border hover:border-luky-neon rounded-xl p-3.5 space-y-1 transition-all cursor-pointer">
+                            <p class="font-extrabold text-white flex items-center gap-1.5"><span>🧠</span> <span>Memória LukyStore</span></p>
+                            <p class="text-zinc-400 leading-relaxed">Encontre os pares das peças reais do catálogo! Modo solo ou até 8 jogadores.</p>
+                        </button>
+                        <button type="button" onclick="launchLukyVelha()" class="text-left bg-luky-card hover:bg-luky-elevated border border-luky-border hover:border-luky-neon rounded-xl p-3.5 space-y-1 transition-all cursor-pointer">
+                            <p class="font-extrabold text-white flex items-center gap-1.5"><span class="text-luky-neon font-black">#</span> <span>Jogo da Velha #</span></p>
+                            <p class="text-zinc-400 leading-relaxed">Desafie amigos no multiplayer local ou enfrente o Bot em 3 níveis de dificuldade.</p>
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
