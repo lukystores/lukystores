@@ -142,7 +142,7 @@
                         src="./LukyStore_personalizacao/Logo 2.png"
                         alt="Logo LukyStore"
                         class="w-full h-full object-contain p-1"
-                        onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Logo 2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Logo 2.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/Logo 2.PNG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/logo 2.png';}else{this.style.display='none'; document.getElementById('logo-svg-fallback').classList.remove('hidden');}"
+                        onerror="handleAssetImgError(this, ['Logo 2', 'Logo2', 'Logo'], '', 'logo-svg-fallback')"
                     >
                     <!-- Fallback SVG exclusivo caso a logo não carregue -->
                     <svg id="logo-svg-fallback" class="hidden w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -224,7 +224,7 @@
                     src="./LukyStore_personalizacao/IMG_1036.png"
                     alt="BEM-VINDO À LUKYSTORE - UMA LOJA INDEPENDENTE"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/IMG_1036.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/IMG_1036.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/IMG_1036.PNG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/IMG_1036.JPEG';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=BEM-VINDO+A+LUKYSTORE+-+UMA+LOJA+INDEPENDENTE';}"
+                    onerror="handleAssetImgError(this, ['IMG_1036'], 'https://placehold.co/1280x720/0a0a0a/00E676?text=BEM-VINDO+A+LUKYSTORE+-+UMA+LOJA+INDEPENDENTE', null)"
                 >
             </div>
 
@@ -234,7 +234,7 @@
                     src="./LukyStore_personalizacao/IMG_1033.png"
                     alt="AS 4 PRIMEIRAS COMPRAS FINALIZADAS GANHAM BRINDE: PERFUME"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/IMG_1033.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/IMG_1033.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/IMG_1033.PNG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/IMG_1033.JPEG';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=AS+4+PRIMEIRAS+COMPRAS+FINALIZADAS+GANHAM+BRINDE:+PERFUME';}"
+                    onerror="handleAssetImgError(this, ['IMG_1033'], 'https://placehold.co/1280x720/0a0a0a/00E676?text=AS+4+PRIMEIRAS+COMPRAS+FINALIZADAS+GANHAM+BRINDE:+PERFUME', null)"
                 >
             </div>
 
@@ -244,7 +244,7 @@
                     src="./LukyStore_personalizacao/Banner 1.jpeg"
                     alt="Coleção LukyStore"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Banner 1.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Banner 1.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/Banner 1.JPEG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/banner 1.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/141414/00E676?text=COLECAO+LUKYSTORE';}"
+                    onerror="handleAssetImgError(this, ['Banner 1', 'Banner1'], 'https://placehold.co/1280x720/141414/00E676?text=COLECAO+LUKYSTORE', null)"
                 >
                 <div class="absolute inset-0 bg-gradient-to-t from-luky-bg/90 via-luky-bg/30 to-transparent flex flex-col justify-end p-5 sm:p-10">
                     <span class="inline-flex items-center gap-1.5 bg-luky-neon text-black text-[10px] sm:text-xs font-extrabold uppercase px-3 py-1 rounded-full w-fit mb-2">
@@ -265,7 +265,7 @@
                     src="./LukyStore_personalizacao/Banner 2.jpeg"
                     alt="Compra Segura LukyStore"
                     class="w-full h-full object-cover object-center"
-                    onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Banner 2.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Banner 2.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='./LukyStore_personalizacao/Banner 2.JPEG';}else if(this.dataset.t==3){this.dataset.t=4;this.src='./LukyStore_personalizacao/banner 2.jpeg';}else{this.onerror=null;this.src='https://placehold.co/1280x720/0a0a0a/00E676?text=COMPRA+SEGURA+LUKYSTORE';}"
+                    onerror="handleAssetImgError(this, ['Banner 2', 'Banner2'], 'https://placehold.co/1280x720/0a0a0a/00E676?text=COMPRA+SEGURA+LUKYSTORE', null)"
                 >
                 <div class="absolute inset-0 bg-gradient-to-t from-luky-bg/90 via-luky-bg/30 to-transparent flex flex-col justify-end p-5 sm:p-10">
                     <span class="inline-flex items-center gap-1.5 bg-white text-black text-[10px] sm:text-xs font-extrabold uppercase px-3 py-1 rounded-full w-fit mb-2">
@@ -549,7 +549,7 @@
                             src="./LukyStore_personalizacao/Logo 2.png"
                             alt="Logo LukyStore"
                             class="w-full h-full object-contain p-1"
-                            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='./LukyStore_personalizacao/Logo 2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='./LukyStore_personalizacao/Logo 2.jpg';}else{this.style.display='none';}"
+                            onerror="handleAssetImgError(this, ['Logo 2', 'Logo2', 'Logo'], '', null)"
                         >
                     </div>
                     <div>
@@ -1662,20 +1662,20 @@
             { code: "25", name: "Camiseta Versace Preta", brand: "Versace", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0978.jpeg" },
             { code: "26", name: "Camiseta Armani Exchange Preta", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0979.jpeg" },
             { code: "27", name: "Camiseta Balmain Paris Branca", brand: "Balmain", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_2/IMG_0981.jpeg" },
-            { code: "28", name: "Camiseta Lacoste Gola Verde Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0982.jpeg" },
-            { code: "29", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0983.jpeg" },
-            { code: "30", name: "Camiseta Armani Exchange Branca", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0984.jpeg" },
-            { code: "31", name: "Camiseta Dior Paris Preta", brand: "Dior", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0985.jpeg" },
-            { code: "32", name: "Camisa Polo Lacoste Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0986.jpeg" },
-            { code: "33", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0993.jpeg" },
-            { code: "34", name: "Camiseta ASSC Roxa Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0994.jpeg" },
-            { code: "35", name: "Camiseta Off-White Urso Happy Roxa", brand: "Off-White", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0995.jpeg" },
-            { code: "36", name: "Camiseta High Fundo do Mar Branca", brand: "High", category: "Camisetas", size: "GG", price: 34.90, image: "./LukyStore_camisetas_3/IMG_0996.jpeg" },
+            { code: "28", name: "Camiseta Lacoste Gola Verde Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0982.jpeg" },
+            { code: "29", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0983.jpeg" },
+            { code: "30", name: "Camiseta Armani Exchange Branca", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0984.jpeg" },
+            { code: "31", name: "Camiseta Dior Paris Preta", brand: "Dior", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0985.jpeg" },
+            { code: "32", name: "Camisa Polo Lacoste Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0986.jpeg" },
+            { code: "33", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0993.jpeg" },
+            { code: "34", name: "Camiseta ASSC Roxa Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0994.jpeg" },
+            { code: "35", name: "Camiseta Off-White Urso Happy Roxa", brand: "Off-White", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0995.jpeg" },
+            { code: "36", name: "Camiseta High Fundo do Mar Branca", brand: "High", category: "Camisetas", size: "GG", price: 34.90, image: "./3_camisetas/IMG_0996.jpeg" },
 
             // Shorts (R$ 25,90)
-            { code: "37", name: "Short Hugo Boss Bolso Cinza", brand: "Hugo Boss", category: "Shorts", size: "G", price: 25.90, image: "./LukyStore_camisetas_3/IMG_1006.jpeg" },
-            { code: "38", name: "Short Diesel Industry Bege", brand: "Diesel", category: "Shorts", size: "GG", price: 25.90, image: "./LukyStore_camisetas_3/IMG_1007.jpeg" },
-            { code: "39", name: "Short Boss Preto", brand: "Hugo Boss", category: "Shorts", size: "M", price: 25.90, image: "./LukyStore_camisetas_3/IMG_1005.jpeg" }
+            { code: "37", name: "Short Hugo Boss Bolso Cinza", brand: "Hugo Boss", category: "Shorts", size: "G", price: 25.90, image: "./3_camisetas/IMG_1006.jpeg" },
+            { code: "38", name: "Short Diesel Industry Bege", brand: "Diesel", category: "Shorts", size: "GG", price: 25.90, image: "./3_camisetas/IMG_1007.jpeg" },
+            { code: "39", name: "Short Boss Preto", brand: "Hugo Boss", category: "Shorts", size: "M", price: 25.90, image: "./3_camisetas/IMG_1005.jpeg" }
         ];
 
         // Estado Global
@@ -1702,6 +1702,46 @@
             return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
         }
 
+                // Fallback robusto para Logo e Banners (GitHub Pages Linux é case-sensitive)
+        function handleAssetImgError(img, filenames, fallbackUrl, onAllFailedId) {
+            const step = parseInt(img.dataset.step || "0", 10);
+            if (!img._assetCandidates) {
+                const folders = ["./LukyStore_personalizacao", "./LukyStore_Logo_banners", "."];
+                const exts = [".png", ".PNG", ".jpeg", ".JPEG", ".jpg", ".JPG", ".webp"];
+                const list = [];
+                folders.forEach(folder => {
+                    filenames.forEach(name => {
+                        const variants = Array.from(new Set([
+                            name,
+                            name.toLowerCase(),
+                            name.toUpperCase(),
+                            name.replace(/\s+/g, "_"),
+                            name.replace(/\s+/g, "-")
+                        ]));
+                        variants.forEach(v => {
+                            exts.forEach(ext => {
+                                list.push(`${folder}/${encodeURI(v)}${ext}`);
+                            });
+                        });
+                    });
+                });
+                img._assetCandidates = Array.from(new Set(list));
+            }
+            if (step < img._assetCandidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = img._assetCandidates[step];
+            } else {
+                img.onerror = null;
+                if (onAllFailedId) {
+                    img.style.display = "none";
+                    const fb = document.getElementById(onAllFailedId);
+                    if (fb) fb.classList.remove("hidden");
+                } else if (fallbackUrl) {
+                    img.src = fallbackUrl;
+                }
+            }
+        }
+
         // Fallback inteligente entre as 4 pastas do GitHub e extensões (.jpeg, .jpg, .png)
         function handleProductImgError(img, code) {
             const product = CATALOG.find(p => p.code === code);
@@ -1713,6 +1753,7 @@
                 const folders = [
                     "./LukyStore_camisetas_1",
                     "./LukyStore_camisetas_2",
+                    "./3_camisetas",
                     "./LukyStore_camisetas_3",
                     "./LukyStore_personalizacao",
                     "."
