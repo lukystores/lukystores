@@ -228,10 +228,10 @@
                         Estilo Selecionado
                     </span>
                     <h2 class="font-display text-xl sm:text-4xl font-extrabold uppercase text-white leading-tight max-w-xl">
-                        Peças Únicas no Estoque
+                        Produtos Únicos no Estoque
                     </h2>
                     <p class="text-xs sm:text-sm text-zinc-200 mt-1 max-w-lg">
-                        As melhores marcas do streetwear com estoque exclusivo. Garanta a sua peça antes que acabe!
+                        As melhores marcas do streetwear com estoque exclusivo. Garanta o seu produto antes que acabe!
                     </p>
                 </div>
             </div>
@@ -354,7 +354,7 @@
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-luky-border/50 text-xs">
                 <p class="text-luky-muted">
-                    Mostrando <strong id="visible-count" class="text-luky-neon font-extrabold">39</strong> de 39 códigos • <span class="text-zinc-300">Toque na foto para ampliar</span>
+                    Mostrando <strong id="visible-count" class="text-luky-neon font-extrabold">39</strong> de 39 produtos • <span class="text-zinc-300">Toque na foto para ampliar</span>
                 </p>
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="flex items-center gap-1.5">
@@ -365,7 +365,7 @@
                             aria-label="Ordenar por valor"
                             class="bg-luky-bg border border-luky-border focus:border-luky-neon rounded-xl px-3 py-1.5 text-xs font-bold text-white focus:outline-none cursor-pointer"
                         >
-                            <option value="default">Padrão (#01 a #39)</option>
+                            <option value="default">Padrão</option>
                             <option value="asc">Menor Valor (Mais baixo)</option>
                             <option value="desc">Maior Valor (Mais alto)</option>
                             <option value="promo">Promoção (Em breve)</option>
@@ -1913,12 +1913,15 @@
                 grid.innerHTML = "";
                 const emptyTitle = emptyBox.querySelector("h3");
                 const emptyDesc = emptyBox.querySelector("p");
+                const emptyBtn = emptyBox.querySelector("button");
                 if (activePriceSort === "promo") {
                     if (emptyTitle) emptyTitle.textContent = "Nenhuma promoção ativa no momento";
-                    if (emptyDesc) emptyDesc.textContent = "No momento não temos peças em promoção. Fique de olho no nosso Instagram @luky.stores para as próximas novidades!";
+                    if (emptyDesc) emptyDesc.textContent = "No momento não temos produtos em promoção. Fique de olho no nosso Instagram @luky.stores para as próximas novidades!";
+                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 39 Produtos";
                 } else {
                     if (emptyTitle) emptyTitle.textContent = "Nenhum código encontrado";
                     if (emptyDesc) emptyDesc.textContent = "Não encontramos códigos com essa combinação de filtros no momento.";
+                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 39 Códigos";
                 }
                 emptyBox.classList.remove("hidden");
                 return;
@@ -4658,18 +4661,8 @@
                                 }
                             } else if (obs.type === "low") {
                                 if (playerBottom < obs.topY - 0.14) {
-                                    if (state.stumbleTimer > 0) {
-                                        triggerCrash();
-                                        return;
-                                    } else {
-                                        state.stumbleTimer = 4.2;
-                                        state.shakeTimer = 0.25;
-                                        SoundFX.stumble();
-                                        spawnBurst(state.playerX, 0.9, 0, 0x10b981, 10);
-                                        state.scene.remove(obs.mesh);
-                                        state.obstacles.splice(i, 1);
-                                        continue;
-                                    }
+                                    triggerCrash();
+                                    return;
                                 }
                             } else if (obs.type === "high") {
                                 if (playerTop > obs.bottomClearanceY + 0.08 && playerBottom < obs.topY) {
@@ -4927,12 +4920,11 @@
                 if (state.powerups.rocket > 0) return;
 
                 const groundY = getGroundHeightAt(state.currentLane, CFG.playerZ, state.playerY);
-                const nearGround = (state.playerY - groundY) <= CFG.coyoteGroundProximity;
-                const canCoyoteJump = !state.isGrounded && !state.jumpedInCurrentAir && state.coyoteTimer > 0 && nearGround;
+                const fallingFromHeight = !state.isGrounded && !state.jumpedInCurrentAir && state.playerY > 0.05;
 
-                if (state.isGrounded || canCoyoteJump) {
+                if (state.isGrounded || fallingFromHeight) {
                     const superJump = state.powerups.sneakers > 0;
-                    if (canCoyoteJump && state.playerY < groundY) {
+                    if (fallingFromHeight && state.playerY < groundY) {
                         state.playerY = groundY;
                     }
                     state.velY = superJump ? CFG.superJumpVel : CFG.jumpVel;
