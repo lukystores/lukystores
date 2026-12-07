@@ -368,6 +368,7 @@
                             <option value="default">Padrão (#01 a #39)</option>
                             <option value="asc">Menor Valor (Mais baixo)</option>
                             <option value="desc">Maior Valor (Mais alto)</option>
+                            <option value="promo">Promoção (Em breve)</option>
                         </select>
                     </div>
                     <button
@@ -1179,6 +1180,14 @@
     <!-- ==================== VISUALIZADOR EXCLUSIVO DE ZOOM ==================== -->
     <div id="zoom-modal" onclick="closeZoomModal()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 backdrop-blur-lg">
 
+        <div
+            onclick="event.stopPropagation()"
+            class="absolute top-4 left-4 z-30 bg-luky-card/90 border border-white/15 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2 max-w-[70vw]"
+        >
+            <span id="zoom-counter-badge" class="text-xs font-black text-luky-neon shrink-0">1 / 1</span>
+            <span id="zoom-caption-text" class="text-xs font-bold text-white truncate"></span>
+        </div>
+
         <button
             type="button"
             onclick="event.stopPropagation(); closeZoomModal()"
@@ -1186,6 +1195,26 @@
             class="absolute top-4 right-4 z-30 w-11 h-11 rounded-full bg-luky-card/90 hover:bg-red-500 text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer shadow-xl"
         >
             <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <button
+            type="button"
+            id="zoom-prev-btn"
+            onclick="event.stopPropagation(); navigateZoom(-1)"
+            aria-label="Imagem anterior"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-luky-card/90 hover:bg-luky-neon text-white hover:text-black border border-white/15 flex items-center justify-center transition-all cursor-pointer shadow-xl active:scale-95"
+        >
+            <i class="fa-solid fa-chevron-left text-sm sm:text-base"></i>
+        </button>
+
+        <button
+            type="button"
+            id="zoom-next-btn"
+            onclick="event.stopPropagation(); navigateZoom(1)"
+            aria-label="Próxima imagem"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-luky-card/90 hover:bg-luky-neon text-white hover:text-black border border-white/15 flex items-center justify-center transition-all cursor-pointer shadow-xl active:scale-95"
+        >
+            <i class="fa-solid fa-chevron-right text-sm sm:text-base"></i>
         </button>
 
         <div
@@ -1679,9 +1708,14 @@
         let isDraggingZoom = false;
         let dragStartX = 0;
         let dragStartY = 0;
+        let isSwipingZoomGallery = false;
+        let zoomSwipeStartX = 0;
+        let zoomSwipeStartY = 0;
         let initialPinchDist = 0;
         let initialPinchScale = 1;
         let lastTapTime = 0;
+        let zoomGalleryItems = [];
+        let zoomGalleryIndex = 0;
 
         function formatMoney(value) {
             return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -1819,19 +1853,22 @@
             applyFilters();
         }
 
+        let currentFilteredCatalog = [...CATALOG];
+
         function applyFilters() {
             const query = document.getElementById("search-input").value.trim().toLowerCase().replace("#", "");
 
             const filtered = CATALOG.filter(item => {
                 const matchCat = activeCategory === "Todos" || item.category === activeCategory;
                 const matchSize = activeSize === "Todos" || item.size === activeSize;
+                const matchPromo = activePriceSort !== "promo" || Boolean(item.promo);
                 const matchSearch = !query ||
                     item.code.includes(query) ||
                     item.name.toLowerCase().includes(query) ||
                     item.brand.toLowerCase().includes(query) ||
                     item.category.toLowerCase().includes(query);
 
-                return matchCat && matchSize && matchSearch;
+                return matchCat && matchSize && matchPromo && matchSearch;
             });
 
             if (activePriceSort === "asc") {
@@ -1840,6 +1877,7 @@
                 filtered.sort((a, b) => b.price - a.price || a.code.localeCompare(b.code));
             }
 
+            currentFilteredCatalog = filtered;
             renderCatalog(filtered);
         }
 
@@ -1873,6 +1911,15 @@
 
             if (items.length === 0) {
                 grid.innerHTML = "";
+                const emptyTitle = emptyBox.querySelector("h3");
+                const emptyDesc = emptyBox.querySelector("p");
+                if (activePriceSort === "promo") {
+                    if (emptyTitle) emptyTitle.textContent = "Nenhuma promoção ativa no momento";
+                    if (emptyDesc) emptyDesc.textContent = "No momento não temos peças em promoção. Fique de olho no nosso Instagram @luky.stores para as próximas novidades!";
+                } else {
+                    if (emptyTitle) emptyTitle.textContent = "Nenhum código encontrado";
+                    if (emptyDesc) emptyDesc.textContent = "Não encontramos códigos com essa combinação de filtros no momento.";
+                }
                 emptyBox.classList.remove("hidden");
                 return;
             }
@@ -2044,9 +2091,9 @@
         }
 
         // ==================== VISUALIZADOR EXCLUSIVO DE ZOOM ====================
-        function openZoomModal(code) {
-            const product = CATALOG.find(p => p.code === code);
-            if (!product) return;
+        function renderZoomGalleryItem() {
+            const item = zoomGalleryItems[zoomGalleryIndex];
+            if (!item) return;
 
             resetZoomTransform();
 
@@ -2054,13 +2101,54 @@
             delete zoomImg._candidates;
             zoomImg.onerror = null;
             zoomImg.src = "";
-            zoomImg.alt = product.name;
-            zoomImg.dataset.base = product.image.replace(/\.[^/.]+$/, "");
-            zoomImg.dataset.step = "0";
-            zoomImg.onerror = function () {
-                handleProductImgError(this, product.code);
-            };
-            zoomImg.src = product.image;
+            zoomImg.alt = item.alt || "Zoom LukyStore";
+
+            if (item.type === "product") {
+                zoomImg.dataset.base = item.src.replace(/\.[^/.]+$/, "");
+                zoomImg.dataset.step = "0";
+                zoomImg.onerror = function () {
+                    handleProductImgError(this, item.code);
+                };
+            }
+            zoomImg.src = item.src;
+
+            const counterEl = document.getElementById("zoom-counter-badge");
+            const captionEl = document.getElementById("zoom-caption-text");
+            const prevBtn = document.getElementById("zoom-prev-btn");
+            const nextBtn = document.getElementById("zoom-next-btn");
+
+            if (counterEl) counterEl.textContent = `${zoomGalleryIndex + 1} / ${zoomGalleryItems.length}`;
+            if (captionEl) captionEl.textContent = item.caption || "";
+
+            const hasMultiple = zoomGalleryItems.length > 1;
+            if (prevBtn) prevBtn.classList.toggle("hidden", !hasMultiple);
+            if (nextBtn) nextBtn.classList.toggle("hidden", !hasMultiple);
+        }
+
+        function navigateZoom(step) {
+            if (!zoomGalleryItems.length) return;
+            zoomGalleryIndex = (zoomGalleryIndex + step + zoomGalleryItems.length) % zoomGalleryItems.length;
+            renderZoomGalleryItem();
+        }
+
+        function openZoomModal(code) {
+            const sourceList = (currentFilteredCatalog && currentFilteredCatalog.length && currentFilteredCatalog.some(p => p.code === code))
+                ? currentFilteredCatalog
+                : CATALOG;
+
+            const idx = sourceList.findIndex(p => p.code === code);
+            if (idx === -1) return;
+
+            zoomGalleryItems = sourceList.map(p => ({
+                type: "product",
+                code: p.code,
+                src: p.image,
+                alt: p.name,
+                caption: `#${p.code} • ${p.name} (${p.size})`
+            }));
+            zoomGalleryIndex = idx;
+
+            renderZoomGalleryItem();
 
             const modal = document.getElementById("zoom-modal");
             modal.classList.remove("hidden");
@@ -2069,17 +2157,20 @@
         }
 
         function openBannerZoom(slideIdx) {
-            const bannerImg = document.getElementById(`banner-img-${slideIdx}`);
-            if (!bannerImg) return;
+            const bannerImgs = [...document.querySelectorAll("#hero-carousel .carousel-slide img")];
+            if (!bannerImgs.length) return;
 
             clearInterval(bannerTimer);
-            resetZoomTransform();
 
-            const zoomImg = document.getElementById("zoom-img");
-            delete zoomImg._candidates;
-            zoomImg.onerror = null;
-            zoomImg.src = bannerImg.currentSrc || bannerImg.src;
-            zoomImg.alt = bannerImg.alt || "Banner LukyStore";
+            zoomGalleryItems = bannerImgs.map((img, idx) => ({
+                type: "banner",
+                src: img.currentSrc || img.src,
+                alt: img.alt || `Banner ${idx + 1}`,
+                caption: img.alt || `Banner ${idx + 1}`
+            }));
+            zoomGalleryIndex = Math.max(0, Math.min(slideIdx, zoomGalleryItems.length - 1));
+
+            renderZoomGalleryItem();
 
             const modal = document.getElementById("zoom-modal");
             modal.classList.remove("hidden");
@@ -2138,30 +2229,53 @@
             });
 
             stage.addEventListener("mousedown", (e) => {
-                if (zoomScale <= 1) return;
-                isDraggingZoom = true;
-                img.classList.add("is-dragging");
-                dragStartX = e.clientX - zoomPanX;
-                dragStartY = e.clientY - zoomPanY;
+                if (zoomScale > 1) {
+                    isDraggingZoom = true;
+                    isSwipingZoomGallery = false;
+                    img.classList.add("is-dragging");
+                    dragStartX = e.clientX - zoomPanX;
+                    dragStartY = e.clientY - zoomPanY;
+                } else {
+                    isSwipingZoomGallery = true;
+                    img.classList.add("is-dragging");
+                    zoomSwipeStartX = e.clientX;
+                    zoomSwipeStartY = e.clientY;
+                }
             });
 
             window.addEventListener("mousemove", (e) => {
-                if (!isDraggingZoom) return;
-                zoomPanX = e.clientX - dragStartX;
-                zoomPanY = e.clientY - dragStartY;
-                applyZoomTransform();
+                if (isDraggingZoom) {
+                    zoomPanX = e.clientX - dragStartX;
+                    zoomPanY = e.clientY - dragStartY;
+                    applyZoomTransform();
+                } else if (isSwipingZoomGallery && zoomScale === 1) {
+                    const dx = e.clientX - zoomSwipeStartX;
+                    img.style.transform = `translate3d(${dx * 0.35}px, 0, 0) scale(1)`;
+                }
             });
 
-            window.addEventListener("mouseup", () => {
+            window.addEventListener("mouseup", (e) => {
                 if (isDraggingZoom) {
                     isDraggingZoom = false;
                     img.classList.remove("is-dragging");
+                }
+                if (isSwipingZoomGallery) {
+                    isSwipingZoomGallery = false;
+                    img.classList.remove("is-dragging");
+                    const dx = e.clientX - zoomSwipeStartX;
+                    const dy = Math.abs(e.clientY - zoomSwipeStartY);
+                    if (Math.abs(dx) > 55 && Math.abs(dx) > dy) {
+                        navigateZoom(dx < 0 ? 1 : -1);
+                    } else {
+                        applyZoomTransform();
+                    }
                 }
             });
 
             stage.addEventListener("touchstart", (e) => {
                 if (e.touches.length === 2) {
                     isDraggingZoom = false;
+                    isSwipingZoomGallery = false;
                     const dx = e.touches[0].clientX - e.touches[1].clientX;
                     const dy = e.touches[0].clientY - e.touches[1].clientY;
                     initialPinchDist = Math.hypot(dx, dy);
@@ -2169,6 +2283,7 @@
                 } else if (e.touches.length === 1) {
                     const now = Date.now();
                     if (now - lastTapTime < 280) {
+                        isSwipingZoomGallery = false;
                         if (zoomScale > 1) resetZoomTransform();
                         else {
                             zoomScale = 2.5;
@@ -2181,9 +2296,15 @@
 
                     if (zoomScale > 1) {
                         isDraggingZoom = true;
+                        isSwipingZoomGallery = false;
                         img.classList.add("is-dragging");
                         dragStartX = e.touches[0].clientX - zoomPanX;
                         dragStartY = e.touches[0].clientY - zoomPanY;
+                    } else {
+                        isSwipingZoomGallery = true;
+                        img.classList.add("is-dragging");
+                        zoomSwipeStartX = e.touches[0].clientX;
+                        zoomSwipeStartY = e.touches[0].clientY;
                     }
                 }
             }, { passive: false });
@@ -2205,16 +2326,43 @@
                     zoomPanX = e.touches[0].clientX - dragStartX;
                     zoomPanY = e.touches[0].clientY - dragStartY;
                     applyZoomTransform();
+                } else if (e.touches.length === 1 && isSwipingZoomGallery && zoomScale === 1) {
+                    const dx = e.touches[0].clientX - zoomSwipeStartX;
+                    img.style.transform = `translate3d(${dx * 0.45}px, 0, 0) scale(1)`;
                 }
             }, { passive: false });
 
-            stage.addEventListener("touchend", () => {
+            stage.addEventListener("touchend", (e) => {
+                if (isSwipingZoomGallery && e.changedTouches && e.changedTouches.length > 0) {
+                    const dx = e.changedTouches[0].clientX - zoomSwipeStartX;
+                    const dy = Math.abs(e.changedTouches[0].clientY - zoomSwipeStartY);
+                    isSwipingZoomGallery = false;
+                    img.classList.remove("is-dragging");
+                    if (Math.abs(dx) > 45 && Math.abs(dx) > dy) {
+                        navigateZoom(dx < 0 ? 1 : -1);
+                    } else {
+                        applyZoomTransform();
+                    }
+                }
                 isDraggingZoom = false;
                 initialPinchDist = 0;
                 img.classList.remove("is-dragging");
             });
 
             window.addEventListener("keydown", (e) => {
+                const zoomOpen = !document.getElementById("zoom-modal").classList.contains("hidden");
+                if (zoomOpen) {
+                    if (e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        navigateZoom(-1);
+                        return;
+                    }
+                    if (e.key === "ArrowRight") {
+                        e.preventDefault();
+                        navigateZoom(1);
+                        return;
+                    }
+                }
                 if (e.key === "Escape") {
                     closeZoomModal();
                     closePostAddModal();
