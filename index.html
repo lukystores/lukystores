@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>LukyStore | Catálogo Oficial</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        luky: {
+                            bg: '#0a0a0a',
+                            card: '#141414',
+                            elevated: '#181818',
+                            border: '#262626',
+                            neon: '#00e676',
+                            neonHover: '#00c853',
+                            muted: '#a3a3a3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            scroll-behavior: smooth;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        #zoom-stage {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #zoom-img {
+            will-change: transform;
+            transition: transform 0.16s ease-out;
+        }
+        #zoom-img.is-dragging { transition: none; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e676; }
+    </style>
+</head>
+<body class="bg-luky-bg text-white font-sans antialiased selection:bg-luky-neon selection:text-black overflow-x-hidden">
+
+    <!-- ==================== FAIXA SUPERIOR DE FRETE ==================== -->
+    <div class="bg-luky-neon text-black text-[10px] sm:text-xs font-extrabold tracking-wide py-2 px-3 text-center uppercase">
+        ⚡ Limeira: Frete Grátis acima de R$ 200 • Americana, Iracemápolis e Piracicaba: Grátis acima de R$ 300 • Retirada
+    </div>
+
+    <!-- ==================== CABEÇALHO STICKY ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-luky-bg/95 backdrop-blur-md border-b border-luky-border">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 min-w-0">
+
+            <!-- Logo + Título LUKYSTORE -->
+            <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0 shrink">
+                <div class="relative w-9 h-9 sm:w-14 sm:h-14 rounded-2xl bg-transparent flex items-center justify-center shrink-0">
+                    <img
+                        src="./lukystorepersonalizacao/logo.png"
+                        alt="Logo LukyStore"
+                        class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,230,118,0.35)]"
+                        onerror="handleLogoImgError(this)"
+                    >
+                    <svg id="logo-svg-fallback" class="hidden w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 24C16 14 24 8 34 8C44 8 50 14 50 24H16Z" fill="#00E676"/>
+                        <path d="M10 24H38C40 24 41 26 39 27H10C8 27 8 24 10 24Z" fill="#00C853"/>
+                        <path d="M14 27C14 27 12 48 16 52C18 54 20 46 23 46C26 46 27 55 31 55C35 55 36 47 39 47C42 47 44 53 47 50C50 47 48 27 48 27H14Z" fill="#FFFFFF"/>
+                        <ellipse cx="25" cy="36" rx="4" ry="7" fill="#0a0a0a"/>
+                        <ellipse cx="38" cy="36" rx="4" ry="7" fill="#0a0a0a"/>
+                    </svg>
+                </div>
+                <span class="font-display text-base sm:text-3xl font-extrabold tracking-tight uppercase text-white group-hover:text-luky-neon transition-colors leading-none truncate">
+                    LUKY<span class="text-luky-neon">STORE</span>
+                </span>
+            </a>
+
+            <!-- Barra de Busca Desktop -->
+            <div class="hidden md:block flex-1 max-w-md mx-3 min-w-0">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-luky-muted text-xs"></i>
+                    <input
+                        type="text"
+                        id="header-search-input"
+                        oninput="syncSearchInputs(this.value)"
+                        placeholder="Buscar código (#01 a #39), nome ou marca..."
+                        class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-luky-muted focus:outline-none transition-colors"
+                    >
+                </div>
+            </div>
+
+            <!-- Botões: Informações & Sacola -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+
+                <a
+                    href="#informacoes"
+                    aria-label="Informações da Loja"
+                    title="Informações da Loja"
+                    class="flex items-center justify-center gap-2 h-10 sm:h-11 w-10 sm:w-auto sm:px-4 rounded-xl sm:rounded-2xl bg-luky-card hover:bg-luky-elevated border border-luky-border hover:border-luky-neon text-luky-muted hover:text-luky-neon transition-colors shrink-0"
+                >
+                    <i class="fa-solid fa-circle-info text-sm sm:text-base text-luky-neon"></i>
+                    <span class="hidden lg:inline text-xs font-bold uppercase tracking-wider">Informações</span>
+                </a>
+
+                <button
+                    type="button"
+                    onclick="toggleCartDrawer(true)"
+                    aria-label="Abrir Sacola"
+                    class="relative flex items-center justify-center gap-1.5 sm:gap-2 bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold h-10 sm:h-11 px-2.5 sm:px-5 rounded-xl sm:rounded-2xl transition-all duration-200 shadow-lg shadow-luky-neon/20 active:scale-95 cursor-pointer shrink-0"
+                >
+                    <i class="fa-solid fa-bag-shopping text-sm sm:text-lg"></i>
+                    <span class="hidden sm:inline text-xs uppercase tracking-wider">Sacola</span>
+                    <span id="header-cart-count" class="bg-black text-luky-neon text-[11px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-full min-w-[20px] sm:min-w-[24px] text-center">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MENSAGEM DIÁRIA & VERSÍCULO ==================== -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+        <div class="bg-luky-card border border-luky-neon/40 rounded-2xl px-4 py-3 text-center shadow-lg">
+            <p id="saudacao-bencao" class="saudacao-bencao-text text-xs sm:text-sm font-extrabold text-luky-neon leading-snug"></p>
+            <p id="mensagem-bencao" class="mensagem-bencao-text text-[11px] sm:text-xs text-zinc-200 mt-1 leading-relaxed"></p>
+        </div>
+    </section>
+
+    <!-- ==================== CARROSSEL HERO (4 SLIDES - TRANSIÇÃO RÁPIDA) ==================== -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-2">
+        <div id="hero-carousel" class="relative w-full aspect-[16/9] max-h-[540px] rounded-3xl overflow-hidden border border-luky-border bg-luky-card shadow-2xl">
+
+            <!-- Slide 1: Bem-vindos à LukyStore -->
+            <div onclick="openBannerZoom(0)" title="Toque para ampliar" class="carousel-slide absolute inset-0 transition-opacity duration-500 opacity-100 z-10 cursor-zoom-in group" data-slide="0">
+                <img
+                    id="banner-img-0"
+                    src="./lukystorepersonalizacao/bemvindos.jpg"
+                    alt="BEM-VINDO À LUKYSTORE - UMA LOJA INDEPENDENTE"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleBannerImgError(this, 'bemvindos', 'BEM-VINDO+A+LUKYSTORE+-+UMA+LOJA+INDEPENDENTE')"
+                >
+                <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-luky-bg/80 group-hover:bg-luky-neon text-white group-hover:text-black flex items-center justify-center text-xs border border-white/15 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </span>
+            </div>
+
+            <!-- Slide 2: Foto Real Kit Camisetas + Texto Sobreposto -->
+            <div onclick="openBannerZoom(1)" title="Toque para ampliar" class="carousel-slide absolute inset-0 transition-opacity duration-500 opacity-0 z-0 pointer-events-none cursor-zoom-in group" data-slide="1">
+                <img
+                    id="banner-img-1"
+                    src="./lukystorepersonalizacao/kitcamisetas.jpg"
+                    alt="Kit Camisetas LukyStore"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleBannerImgError(this, 'kitcamisetas', 'KIT+CAMISETAS+LUKYSTORE')"
+                >
+                <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-luky-bg/80 group-hover:bg-luky-neon text-white group-hover:text-black flex items-center justify-center text-xs border border-white/15 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex flex-col justify-end p-5 sm:p-10">
+                    <span class="inline-block w-fit bg-luky-neon text-black text-[10px] sm:text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+                        Estilo Selecionado
+                    </span>
+                    <h2 class="font-display text-xl sm:text-4xl font-extrabold uppercase text-white leading-tight max-w-xl">
+                        Produtos Únicos no Estoque
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-200 mt-1 max-w-lg">
+                        As melhores marcas do streetwear com estoque exclusivo. Garanta o seu produto antes que acabe!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 3: Brinde Perfume -->
+            <div onclick="openBannerZoom(2)" title="Toque para ampliar" class="carousel-slide absolute inset-0 transition-opacity duration-500 opacity-0 z-0 pointer-events-none cursor-zoom-in group" data-slide="2">
+                <img
+                    id="banner-img-2"
+                    src="./lukystorepersonalizacao/perfumes.jpg"
+                    alt="AS 4 PRIMEIRAS COMPRAS FINALIZADAS GANHARÃO UM BRINDE: PERFUME"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleBannerImgError(this, 'perfumes', 'AS+4+PRIMEIRAS+COMPRAS+GANHAM+BRINDE:+PERFUME')"
+                >
+                <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-luky-bg/80 group-hover:bg-luky-neon text-white group-hover:text-black flex items-center justify-center text-xs border border-white/15 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </span>
+            </div>
+
+            <!-- Slide 4: Foto Real Drop 3 Camisetas + Texto Sobreposto -->
+            <div onclick="openBannerZoom(3)" title="Toque para ampliar" class="carousel-slide absolute inset-0 transition-opacity duration-500 opacity-0 z-0 pointer-events-none cursor-zoom-in group" data-slide="3">
+                <img
+                    id="banner-img-3"
+                    src="./lukystorepersonalizacao/3camisetas.jpg"
+                    alt="Drop 3 Camisetas LukyStore"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleBannerImgError(this, '3camisetas', 'DROP+STREETWEAR+LUKYSTORE')"
+                >
+                <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-luky-bg/80 group-hover:bg-luky-neon text-white group-hover:text-black flex items-center justify-center text-xs border border-white/15 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex flex-col justify-end p-5 sm:p-10">
+                    <span class="inline-block w-fit bg-luky-neon text-black text-[10px] sm:text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+                        Drop Streetwear
+                    </span>
+                    <h2 class="font-display text-xl sm:text-4xl font-extrabold uppercase text-white leading-tight max-w-xl">
+                        Monte Seu Kit com Estilo
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-200 mt-1 max-w-lg">
+                        Pague somente na entrega ou retirada com o produto em mãos. Atendimento direto em Limeira e região!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Setas Laterais -->
+            <button
+                type="button"
+                onclick="event.stopPropagation(); changeSlide(-1)"
+                aria-label="Banner anterior"
+                class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-luky-bg/80 hover:bg-luky-neon text-white hover:text-black border border-luky-border flex items-center justify-center transition-all cursor-pointer"
+            >
+                <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+            </button>
+            <button
+                type="button"
+                onclick="event.stopPropagation(); changeSlide(1)"
+                aria-label="Próximo banner"
+                class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-luky-bg/80 hover:bg-luky-neon text-white hover:text-black border border-luky-border flex items-center justify-center transition-all cursor-pointer"
+            >
+                <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+            </button>
+
+            <!-- Indicadores -->
+            <div class="absolute bottom-3 sm:bottom-4 right-4 sm:right-6 z-20 flex items-center gap-2 bg-black/65 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                <button type="button" onclick="event.stopPropagation(); setSlide(0)" class="carousel-dot w-7 h-2 rounded-full bg-luky-neon transition-all cursor-pointer" aria-label="Slide 1"></button>
+                <button type="button" onclick="event.stopPropagation(); setSlide(1)" class="carousel-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Slide 2"></button>
+                <button type="button" onclick="event.stopPropagation(); setSlide(2)" class="carousel-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Slide 3"></button>
+                <button type="button" onclick="event.stopPropagation(); setSlide(3)" class="carousel-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Slide 4"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BUSCA E FILTROS DINÂMICOS ==================== -->
+    <section id="vitrine" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4">
+        <div class="bg-luky-card border border-luky-border rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-luky-muted text-sm"></i>
+                <input
+                    type="text"
+                    id="search-input"
+                    oninput="syncSearchInputs(this.value)"
+                    placeholder="Buscar por código (#01 a #39), nome ou marca (Lacoste, Nike, Prada, High, Hugo Boss)..."
+                    class="w-full bg-luky-bg border border-luky-border focus:border-luky-neon rounded-2xl pl-11 pr-4 py-3 text-sm text-white placeholder-luky-muted focus:outline-none transition-colors"
+                >
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-luky-border/70">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-luky-muted mr-1">Categoria:</span>
+                    <button type="button" onclick="selectCategory('Todos')" data-cat="Todos" class="cat-pill active px-3.5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide bg-luky-neon text-black transition-all cursor-pointer">
+                        Todos
+                    </button>
+                    <button type="button" onclick="selectCategory('Blusas')" data-cat="Blusas" class="cat-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer">
+                        Blusas
+                    </button>
+                    <button type="button" onclick="selectCategory('Camisetas')" data-cat="Camisetas" class="cat-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer">
+                        Camisetas
+                    </button>
+                    <button type="button" onclick="selectCategory('Shorts')" data-cat="Shorts" class="cat-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer">
+                        Shorts
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-luky-muted mr-1">Tamanho:</span>
+                    <button type="button" onclick="selectSize('Todos')" data-size="Todos" class="size-pill active px-3.5 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-luky-neon text-black transition-all cursor-pointer">
+                        Todos <span id="count-size-Todos" class="ml-0.5 opacity-80">(37)</span>
+                    </button>
+                    <button type="button" onclick="selectSize('M')" data-size="M" class="size-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer">
+                        M <span id="count-size-M" class="ml-0.5 opacity-75">(0)</span>
+                    </button>
+                    <button type="button" onclick="selectSize('G')" data-size="G" class="size-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer">
+                        G <span id="count-size-G" class="ml-0.5 opacity-75">(0)</span>
+                    </button>
+                    <button type="button" onclick="selectSize('GG')" data-size="GG" class="size-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer">
+                        GG <span id="count-size-GG" class="ml-0.5 opacity-75">(0)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-luky-border/50 text-xs">
+                <p class="text-luky-muted">
+                    Mostrando <strong id="visible-count" class="text-luky-neon font-extrabold">37</strong> de 37 produtos • <span class="text-zinc-300">Toque na foto para ampliar</span>
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <label for="price-sort-select" class="text-[11px] font-bold uppercase tracking-wider text-luky-muted">Valor:</label>
+                        <select
+                            id="price-sort-select"
+                            onchange="selectPriceSort(this.value)"
+                            aria-label="Ordenar por valor"
+                            class="bg-luky-bg border border-luky-border focus:border-luky-neon rounded-xl px-3 py-1.5 text-xs font-bold text-white focus:outline-none cursor-pointer"
+                        >
+                            <option value="default">Padrão</option>
+                            <option value="asc">Menor Valor (Mais baixo)</option>
+                            <option value="desc">Maior Valor (Mais alto)</option>
+                            <option value="promo">Promoção (Em breve)</option>
+                        </select>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="resetAllFilters()"
+                        class="inline-flex items-center gap-1.5 text-luky-muted hover:text-luky-neon font-semibold px-3 py-1.5 rounded-xl bg-luky-bg border border-luky-border hover:border-luky-neon transition-colors cursor-pointer"
+                    >
+                        <i class="fa-solid fa-rotate-left"></i> Limpar Filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VITRINE DE PRODUTOS ==================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 pb-12">
+        <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+
+        <div id="no-results-box" class="hidden text-center py-16 px-4 bg-luky-card rounded-3xl border border-luky-border">
+            <div class="w-16 h-16 rounded-2xl bg-luky-bg border border-luky-border flex items-center justify-center mx-auto mb-4 text-luky-neon text-2xl">
+                <i class="fa-solid fa-shirt"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold uppercase text-white">Nenhum código encontrado</h3>
+            <p class="text-luky-muted text-sm mt-1 max-w-md mx-auto">
+                Não encontramos códigos com essa combinação de filtros no momento.
+            </p>
+            <button
+                type="button"
+                onclick="resetAllFilters()"
+                class="mt-5 bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-2xl transition-colors cursor-pointer"
+            >
+                Ver Todos os 37 Códigos
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== SEÇÃO INFORMAÇÕES ==================== -->
+    <section id="informacoes" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 pb-6">
+        <div class="bg-luky-card border border-luky-border rounded-3xl p-4 sm:p-10 shadow-2xl space-y-8 overflow-hidden">
+
+            <div class="border-b border-luky-border pb-4">
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
+                    INFORMAÇÕES
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+
+                <!-- 1. QUEM SOU? -->
+                <div class="bg-luky-bg border border-luky-border rounded-2xl p-4 sm:p-6 space-y-3 min-w-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-luky-neon/15 border border-luky-neon/30 text-luky-neon flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">QUEM SOU?</h3>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed">
+                        Olá! Sou <strong class="text-white">Lukas Henrique</strong>, tenho <strong class="text-white">20 anos</strong>, natural e morador de <strong class="text-white">Limeira-SP</strong>.
+                    </p>
+                    <p class="text-sm text-zinc-300 leading-relaxed">
+                        Em <strong class="text-luky-neon">2023</strong> fundei a <strong class="text-luky-neon">LukyStore</strong> — uma loja independente que nasceu dentro de um quarto com o propósito de alcançar todos através de <strong class="text-white">roupas e acessórios</strong> com identidade própria.
+                    </p>
+                    <p class="text-sm text-white font-semibold leading-relaxed">
+                        Suas escolhas formam quem você é: <span class="text-luky-neon font-extrabold">Moda = Personalidade</span>. Fecha comigo e vamos encontrar o seu estilo! ⚡
+                    </p>
+                </div>
+
+                <!-- 2. RETIRADA E ENTREGA -->
+                <div class="bg-luky-bg border border-luky-border rounded-2xl p-4 sm:p-6 space-y-3 min-w-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-luky-neon/15 border border-luky-neon/30 text-luky-neon flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">RETIRADA E ENTREGA</h3>
+                    </div>
+                    <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-3 text-xs text-zinc-200 leading-relaxed">
+                        <p class="font-extrabold text-luky-neon uppercase tracking-wide flex items-center gap-1.5">
+                            <i class="fa-solid fa-globe"></i> Loja 100% Online
+                        </p>
+                        <p class="mt-0.5 text-zinc-200">
+                            Não temos loja física aberta ao público — o endereço abaixo funciona <strong class="text-white">somente para retiradas</strong> de pedidos agendados pelo site/WhatsApp.
+                        </p>
+                    </div>
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=Residencial+Luz+do+Sol+-+Av.+Pedro+Perissotto,+2125+-+Campo+Belo,+Limeira+-+SP"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group block bg-luky-card hover:bg-luky-elevated border border-luky-neon/40 hover:border-luky-neon rounded-xl p-3.5 transition-all"
+                    >
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-luky-neon flex items-center gap-1.5 mb-1">
+                                    <i class="fa-solid fa-location-dot"></i> Retirada (Abrir no Google Maps)
+                                </span>
+                                <p class="text-xs sm:text-sm font-bold text-white group-hover:text-luky-neon transition-colors leading-snug">
+                                    Residencial Luz do Sol – Av. Pedro Perissotto, 2125 – Campo Belo, Limeira – SP
+                                </p>
+                            </div>
+                            <span class="w-8 h-8 rounded-xl bg-luky-neon text-black flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-diamond-turn-right text-xs"></i>
+                            </span>
+                        </div>
+                    </a>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-1">
+                        <div class="bg-luky-card border border-luky-border rounded-xl p-3">
+                            <p class="font-extrabold text-white uppercase">LIMEIRA - SP:</p>
+                            <p class="text-zinc-300 mt-0.5"><strong class="text-white">R$ 6,00</strong> até 6 km (+R$ 1/km acima)</p>
+                            <p class="text-luky-neon font-bold">Grátis acima de R$ 200,00</p>
+                        </div>
+                        <div class="bg-luky-card border border-luky-border rounded-xl p-3">
+                            <p class="font-extrabold text-white uppercase">REGIÃO (FRETE FIXO):</p>
+                            <p class="text-zinc-300 mt-0.5">Iracemápolis <strong class="text-white">R$ 20</strong> • Americana <strong class="text-white">R$ 35</strong> • Piracicaba <strong class="text-white">R$ 40</strong></p>
+                            <p class="text-luky-neon font-bold">Grátis acima de R$ 300,00</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-luky-card border border-luky-border rounded-xl p-3.5 space-y-2.5 overflow-hidden">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="info-cep-input" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-neon flex items-center gap-1.5 truncate">
+                                <i class="fa-solid fa-calculator shrink-0"></i> <span class="truncate">Consultar Frete pelo CEP</span>
+                            </label>
+                            <span class="text-[10px] text-luky-muted shrink-0">Limeira e Região</span>
+                        </div>
+                        <div class="flex items-center gap-2 w-full min-w-0">
+                            <input
+                                type="text"
+                                id="info-cep-input"
+                                inputmode="numeric"
+                                maxlength="8"
+                                oninput="this.value = this.value.replace(/\D/g, '').slice(0, 8)"
+                                onkeydown="if(event.key === 'Enter'){ event.preventDefault(); consultarFreteSecaoInfo(); }"
+                                placeholder="CEP (ex: 13480000)"
+                                class="flex-1 min-w-0 w-full bg-luky-bg border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white placeholder-luky-muted focus:outline-none"
+                            >
+                            <button
+                                type="button"
+                                onclick="consultarFreteSecaoInfo()"
+                                class="px-3 sm:px-4 py-2 rounded-xl bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold text-xs uppercase tracking-wide transition-colors cursor-pointer shrink-0"
+                            >
+                                Consultar
+                            </button>
+                        </div>
+                        <div id="info-frete-resultado" class="hidden text-xs bg-luky-bg border border-luky-border/80 rounded-xl p-2.5 leading-relaxed"></div>
+                    </div>
+
+                    <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-3 text-xs text-zinc-200 leading-relaxed">
+                        <p>
+                            <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Compra 100% Segura:</strong> O único valor pago antecipadamente é a <strong class="text-white">taxa de deslocamento do motoboy</strong>. O valor dos códigos você paga <strong class="text-luky-neon">somente na entrega, quando estiver com o pedido em mãos</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. FORMAS DE PAGAMENTO -->
+                <div class="bg-luky-bg border border-luky-border rounded-2xl p-4 sm:p-6 space-y-3 min-w-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-luky-neon/15 border border-luky-neon/30 text-luky-neon flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">FORMAS DE PAGAMENTO</h3>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed">
+                        <strong class="text-luky-neon">Compra sem risco:</strong> O valor dos códigos é pago <strong class="text-white">somente no ato da entrega ou retirada, com o produto em mãos</strong>. Para entregas via motoboy, cobramos antecipadamente apenas a <strong class="text-luky-neon">taxa de deslocamento</strong>:
+                    </p>
+                    <div class="space-y-2 pt-2 border-t border-luky-border/70 text-sm">
+                        <p class="text-white">
+                            <strong class="text-luky-neon">• Pix ou Dinheiro:</strong> Valor normal da vitrine (sem acréscimo).
+                        </p>
+                        <p class="text-white">
+                            <strong class="text-luky-neon">• Cartão de Crédito ou Débito:</strong> Acréscimo de 8% sobre o total, com parcelamento em até <strong class="text-white">3x</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4. TROCAS E DEVOLUÇÕES -->
+                <div class="bg-luky-bg border border-luky-border rounded-2xl p-4 sm:p-6 space-y-3 min-w-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-luky-neon/15 border border-luky-neon/30 text-luky-neon flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-rotate"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">TROCAS E DEVOLUÇÕES</h3>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed">
+                        As solicitações de troca ou devolução serão aceitas somente se os produtos estiverem em perfeito estado, sem sinais de uso, odores ou danos, preservando as mesmas condições em que foram entregues.
+                    </p>
+                    <div class="space-y-1.5 text-xs sm:text-sm text-zinc-300 bg-luky-card border border-luky-border rounded-xl p-3.5 leading-relaxed">
+                        <p>
+                            <strong class="text-white">• Custos de Envio:</strong> Em caso de troca ou devolução, os custos de frete/deslocamento são de responsabilidade do cliente.
+                        </p>
+                        <p>
+                            <strong class="text-white">• Reembolso:</strong> O reembolso será feito <strong class="text-luky-neon">somente sobre o valor do produto</strong> (valores pagos referentes ao frete não estão inclusos).
+                        </p>
+                    </div>
+                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed bg-luky-card border border-luky-neon/40 rounded-xl p-3.5">
+                        <strong class="text-luky-neon">ATENÇÃO: NÃO REMOVA AS ETIQUETAS!</strong> Para a realização de trocas ou devoluções, os códigos devem estar com todas as etiquetas conforme enviadas.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BOTÃO FLUTUANTE DA SACOLA (MOBILE) ==================== -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-3 right-3 z-30 sm:hidden hidden">
+        <button
+            type="button"
+            onclick="toggleCartDrawer(true)"
+            class="w-full bg-luky-neon text-black font-black py-3.5 px-5 rounded-2xl shadow-2xl shadow-luky-neon/30 flex items-center justify-between text-sm uppercase tracking-wide active:scale-95 transition-transform"
+        >
+            <span class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-base"></i>
+                <span>Ver Sacola (<span id="floating-cart-qty">0</span>)</span>
+            </span>
+            <span id="floating-cart-total" class="font-display text-lg">R$ 0,00</span>
+        </button>
+    </div>
+
+    <!-- ==================== MENSAGEM DIÁRIA & VERSÍCULO (RODAPÉ) ==================== -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-8">
+        <div class="bg-luky-card border border-luky-neon/40 rounded-2xl px-4 py-3 text-center shadow-lg">
+            <p class="saudacao-bencao-text text-xs sm:text-sm font-extrabold text-luky-neon leading-snug"></p>
+            <p class="mensagem-bencao-text text-[11px] sm:text-xs text-zinc-200 mt-1 leading-relaxed"></p>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ FINAL ==================== -->
+    <footer class="bg-luky-card border-t border-luky-border py-10 px-4">
+        <div class="max-w-7xl mx-auto space-y-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+
+                <div class="flex flex-col sm:flex-row items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-transparent flex items-center justify-center shrink-0">
+                        <img
+                            src="./lukystorepersonalizacao/logo.png"
+                            alt="Logo LukyStore"
+                            class="w-full h-full object-contain"
+                            onerror="handleLogoImgError(this, true)"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl font-extrabold uppercase tracking-tight text-white">
+                            LUKY<span class="text-luky-neon">STORE</span>
+                        </span>
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Residencial+Luz+do+Sol+-+Av.+Pedro+Perissotto,+2125+-+Campo+Belo,+Limeira+-+SP"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="block text-xs text-luky-muted hover:text-luky-neon transition-colors mt-0.5"
+                        >
+                            📍 Residencial Luz do Sol – Av. Pedro Perissotto, 2125 – Campo Belo, Limeira – SP
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a
+                        href="https://www.instagram.com/luky.stores?fqnt=emhlNXdwb3Zsajc3&utm_source=qr"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-luky-bg hover:bg-luky-elevated text-white hover:text-luky-neon border border-luky-border hover:border-luky-neon font-extrabold text-xs uppercase tracking-wide px-5 py-3.5 rounded-2xl transition-all"
+                    >
+                        <i class="fa-brands fa-instagram text-lg text-luky-neon"></i>
+                        <span>@luky.stores</span>
+                    </a>
+
+                    <a
+                        href="https://wa.me/5519994487330?text=Ol%C3%A1%2C%20Lukas!%20Vim%20pelo%20cat%C3%A1logo%20online%20da%20LukyStore%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold text-xs uppercase tracking-wide px-5 py-3.5 rounded-2xl transition-colors"
+                    >
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp (19) 99448-7330</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-luky-border/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-luky-muted text-center">
+                <p>© 2026 <strong class="text-white">LukyStore</strong> — Todos os direitos reservados.</p>
+                <p>Limeira, Estado de São Paulo • Brasil</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== POP-UP IMEDIATO AO ADICIONAR ITEM À SACOLA ==================== -->
+    <div id="post-add-modal" onclick="closePostAddModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div onclick="event.stopPropagation()" class="bg-luky-card border-2 border-luky-neon rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl shadow-luky-neon/20 relative">
+
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-luky-border">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-luky-neon text-black flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white leading-tight">
+                            Código Adicionado!
+                        </h3>
+                        <p class="text-[11px] text-luky-neon font-bold">Código reservado na sua sacola</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    onclick="closePostAddModal()"
+                    aria-label="Fechar janela"
+                    class="w-9 h-9 rounded-xl bg-luky-bg hover:bg-luky-elevated text-luky-muted hover:text-white border border-luky-border flex items-center justify-center cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="post-add-item-box" class="flex items-center gap-3.5 py-4 border-b border-luky-border"></div>
+
+            <div class="bg-luky-bg rounded-2xl p-3.5 mt-4 border border-luky-border">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span id="post-add-shipping-msg" class="text-white font-semibold">
+                        Faltam <strong class="text-luky-neon">R$ 200,00</strong> para Frete Grátis!
+                    </span>
+                    <span id="post-add-shipping-pct" class="text-luky-neon font-extrabold">0%</span>
+                </div>
+                <div class="w-full h-2 bg-luky-card rounded-full overflow-hidden">
+                    <div id="post-add-shipping-bar" class="h-full bg-luky-neon transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+                <button
+                    type="button"
+                    onclick="closePostAddModal()"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-luky-elevated hover:bg-luky-border text-white border border-luky-border font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Continuar Comprando</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="proceedToCheckoutFromModal()"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-luky-neon hover:bg-luky-neonHover text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-luky-neon/25 transition-all cursor-pointer active:scale-95"
+                >
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Ver Sacola</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VISUALIZADOR EXCLUSIVO DE ZOOM ==================== -->
+    <div id="zoom-modal" onclick="closeZoomModal()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 backdrop-blur-lg">
+
+        <div
+            onclick="event.stopPropagation()"
+            class="absolute top-4 left-4 z-30 bg-luky-card/90 border border-white/15 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2 max-w-[70vw]"
+        >
+            <span id="zoom-counter-badge" class="text-xs font-black text-luky-neon shrink-0">1 / 1</span>
+            <span id="zoom-caption-text" class="text-xs font-bold text-white truncate"></span>
+        </div>
+
+        <button
+            type="button"
+            onclick="event.stopPropagation(); closeZoomModal()"
+            aria-label="Fechar zoom"
+            class="absolute top-4 right-4 z-30 w-11 h-11 rounded-full bg-luky-card/90 hover:bg-red-500 text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer shadow-xl"
+        >
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <button
+            type="button"
+            id="zoom-prev-btn"
+            onclick="event.stopPropagation(); navigateZoom(-1)"
+            aria-label="Imagem anterior"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-luky-card/90 hover:bg-luky-neon text-white hover:text-black border border-white/15 flex items-center justify-center transition-all cursor-pointer shadow-xl active:scale-95"
+        >
+            <i class="fa-solid fa-chevron-left text-sm sm:text-base"></i>
+        </button>
+
+        <button
+            type="button"
+            id="zoom-next-btn"
+            onclick="event.stopPropagation(); navigateZoom(1)"
+            aria-label="Próxima imagem"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-luky-card/90 hover:bg-luky-neon text-white hover:text-black border border-white/15 flex items-center justify-center transition-all cursor-pointer shadow-xl active:scale-95"
+        >
+            <i class="fa-solid fa-chevron-right text-sm sm:text-base"></i>
+        </button>
+
+        <div
+            id="zoom-stage"
+            onclick="event.stopPropagation()"
+            class="relative w-full h-full overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing"
+        >
+            <img
+                id="zoom-img"
+                src=""
+                alt="Zoom do código"
+                draggable="false"
+                class="max-w-full max-h-full object-contain select-none"
+            >
+        </div>
+
+        <div
+            onclick="event.stopPropagation()"
+            class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-luky-card/95 border border-luky-border px-3.5 py-2 rounded-2xl shadow-2xl"
+        >
+            <button
+                type="button"
+                onclick="adjustZoom(-0.5)"
+                aria-label="Diminuir zoom"
+                class="w-10 h-10 rounded-xl bg-luky-bg hover:bg-luky-neon text-white hover:text-black border border-luky-border flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </button>
+            <span id="zoom-level-badge" class="text-xs font-black text-luky-neon min-w-[48px] text-center">
+                100%
+            </span>
+            <button
+                type="button"
+                onclick="adjustZoom(0.5)"
+                aria-label="Aumentar zoom"
+                class="w-10 h-10 rounded-xl bg-luky-bg hover:bg-luky-neon text-white hover:text-black border border-luky-border flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </button>
+            <button
+                type="button"
+                onclick="resetZoomTransform()"
+                aria-label="Resetar 1x"
+                class="px-3.5 h-10 rounded-xl bg-luky-bg hover:bg-luky-elevated text-xs font-extrabold text-luky-muted hover:text-white border border-luky-border transition-colors cursor-pointer"
+            >
+                1x
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== GAVETA DA SACOLA & CHECKOUT WHATSAPP ==================== -->
+    <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm">
+        <aside
+            id="cart-panel"
+            onclick="event.stopPropagation()"
+            class="fixed top-0 right-0 h-full w-full max-w-md bg-luky-card border-l border-luky-border shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300"
+        >
+            <div class="p-4 sm:p-5 bg-luky-bg border-b border-luky-border flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-luky-neon text-xl"></i>
+                    <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-white">
+                        Sua Sacola
+                    </h2>
+                </div>
+                <button
+                    type="button"
+                    onclick="toggleCartDrawer(false)"
+                    aria-label="Fechar sacola"
+                    class="w-10 h-10 rounded-xl bg-luky-card hover:bg-luky-neon text-luky-muted hover:text-black border border-luky-border flex items-center justify-center transition-colors cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="free-shipping-banner" class="bg-luky-elevated px-5 py-3 border-b border-luky-border shrink-0">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span id="shipping-msg" class="text-white font-semibold">
+                        Faltam <strong class="text-luky-neon">R$ 200,00</strong> para Frete Grátis!
+                    </span>
+                    <span id="shipping-pct" class="text-luky-neon font-extrabold">0%</span>
+                </div>
+                <div class="w-full h-2 bg-luky-bg rounded-full overflow-hidden">
+                    <div id="shipping-bar" class="h-full bg-luky-neon transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                <div id="cart-list" class="space-y-3"></div>
+
+                <div id="cart-checkout-form" class="space-y-4 pt-3 border-t border-luky-border">
+
+                    <!-- Cupom de Desconto -->
+                    <div class="space-y-1.5 bg-luky-bg border border-luky-border rounded-2xl p-3.5">
+                        <label for="input-coupon-code" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-muted flex items-center gap-1.5">
+                            <i class="fa-solid fa-ticket text-luky-neon"></i> Cupom de Desconto
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <input
+                                type="text"
+                                id="input-coupon-code"
+                                placeholder="Digite seu cupom..."
+                                class="flex-1 min-w-0 bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2.5 text-xs text-white placeholder-luky-muted uppercase focus:outline-none"
+                            >
+                            <button
+                                type="button"
+                                onclick="applyCouponCode()"
+                                class="px-4 py-2.5 rounded-xl bg-luky-elevated hover:bg-luky-neon text-white hover:text-black border border-luky-border hover:border-luky-neon text-xs font-extrabold uppercase transition-colors cursor-pointer shrink-0"
+                            >
+                                Aplicar
+                            </button>
+                        </div>
+                        <div id="coupon-feedback-box" class="hidden pt-1">
+                            <p id="coupon-feedback-msg" class="text-[11px] font-semibold leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- 1. Nome do Cliente -->
+                    <div class="space-y-1">
+                        <label for="input-customer-name" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-muted block">
+                            1. Seu Nome *
+                        </label>
+                        <input
+                            type="text"
+                            id="input-customer-name"
+                            oninput="clearNameError()"
+                            placeholder="Digite seu nome..."
+                            class="w-full bg-luky-bg border border-luky-border focus:border-luky-neon rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-luky-muted focus:outline-none"
+                        >
+                        <p id="name-error-msg" class="hidden text-[11px] text-red-400 font-semibold">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Informe seu nome para finalizar o pedido.
+                        </p>
+                    </div>
+
+                    <!-- 2. Opções de Entrega / Retirada -->
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-luky-muted mb-2">
+                            2. Entrega ou Retirada
+                        </p>
+                        <div class="grid grid-cols-1 gap-2">
+                            <label class="flex items-start gap-3 p-3 rounded-2xl bg-luky-bg border border-luky-border has-[:checked]:border-luky-neon cursor-pointer transition-colors">
+                                <input type="radio" name="shippingOption" value="retirada" checked onchange="renderCart()" class="mt-1 accent-[#00E676]">
+                                <div class="flex-1 text-xs">
+                                    <div class="flex justify-between font-extrabold text-white">
+                                        <span>Retirada</span>
+                                        <span class="text-luky-neon uppercase">GRÁTIS</span>
+                                    </div>
+                                    <p class="text-luky-muted mt-0.5">Residencial Luz do Sol – Av. Pedro Perissotto, 2125 – Campo Belo, Limeira – SP</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 rounded-2xl bg-luky-bg border border-luky-border has-[:checked]:border-luky-neon cursor-pointer transition-colors">
+                                <input type="radio" name="shippingOption" value="limeira" onchange="renderCart()" class="mt-1 accent-[#00E676]">
+                                <div class="flex-1 text-xs">
+                                    <div class="flex justify-between font-extrabold text-white">
+                                        <span>Entrega em Limeira - SP</span>
+                                        <span id="shipping-limeira-label" class="text-white">A partir de R$ 6,00</span>
+                                    </div>
+                                    <p class="text-luky-muted mt-0.5">R$ 6,00 até 6 km (+R$ 1,00/km acima) • Grátis acima de R$ 200,00</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 rounded-2xl bg-luky-bg border border-luky-border has-[:checked]:border-luky-neon cursor-pointer transition-colors">
+                                <input type="radio" name="shippingOption" value="regiao" onchange="renderCart()" class="mt-1 accent-[#00E676]">
+                                <div class="flex-1 text-xs">
+                                    <div class="flex justify-between font-extrabold text-white">
+                                        <span>Entrega na Região</span>
+                                        <span id="shipping-regiao-label" class="text-white">R$ 20 a R$ 40</span>
+                                    </div>
+                                    <p class="text-luky-muted mt-0.5">Iracemápolis (R$ 20), Americana (R$ 35), Piracicaba (R$ 40) • Grátis acima de R$ 300,00</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Card Local de Retirada -->
+                    <div id="pickup-info-card" class="bg-luky-neon/10 border border-luky-neon/40 rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="text-xs">
+                                <p class="font-extrabold text-luky-neon">
+                                    📍 Ponto de Retirada (Loja 100% Online — sem loja física):
+                                </p>
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=Residencial+Luz+do+Sol+-+Av.+Pedro+Perissotto,+2125+-+Campo+Belo,+Limeira+-+SP"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="text-white hover:text-luky-neon underline font-semibold mt-1 block leading-relaxed"
+                                >
+                                    Residencial Luz do Sol – Av. Pedro Perissotto, 2125 – Campo Belo, Limeira – SP
+                                </a>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyPickupAddress()"
+                                title="Copiar endereço de retirada"
+                                class="shrink-0 px-2.5 py-1.5 rounded-xl bg-luky-bg hover:bg-luky-neon text-luky-neon hover:text-black border border-luky-neon/40 text-[11px] font-extrabold flex items-center gap-1 transition-colors cursor-pointer"
+                            >
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Campos Estruturados de Endereço para Entrega -->
+                    <div id="address-wrapper" class="hidden space-y-2.5 bg-luky-bg border border-luky-border rounded-2xl p-3.5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-luky-neon">
+                            Endereço de Entrega *
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="space-y-1">
+                                <label for="input-addr-cep" class="text-[10px] font-bold uppercase text-luky-muted block">
+                                    CEP (somente números) *
+                                </label>
+                                <input
+                                    type="text"
+                                    id="input-addr-cep"
+                                    inputmode="numeric"
+                                    maxlength="8"
+                                    oninput="handleCepInput(this)"
+                                    placeholder="13480000"
+                                    class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white placeholder-luky-muted focus:outline-none"
+                                >
+                            </div>
+
+                            <div class="space-y-1">
+                                <label for="input-addr-city" class="text-[10px] font-bold uppercase text-luky-muted block">
+                                    Cidade *
+                                </label>
+                                <div id="city-input-container">
+                                    <select
+                                        id="input-addr-city"
+                                        onchange="onDeliveryCityChange()"
+                                        class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white focus:outline-none cursor-pointer"
+                                    >
+                                        <option value="Limeira">Limeira</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="input-addr-street" class="text-[10px] font-bold uppercase text-luky-muted block">
+                                Rua / Avenida *
+                            </label>
+                            <input
+                                type="text"
+                                id="input-addr-street"
+                                oninput="clearAddressError()"
+                                placeholder="Ex: Av. Pedro Perissotto"
+                                class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white placeholder-luky-muted focus:outline-none"
+                            >
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="col-span-2 space-y-1">
+                                <label for="input-addr-neighborhood" class="text-[10px] font-bold uppercase text-luky-muted block">
+                                    Bairro *
+                                </label>
+                                <input
+                                    type="text"
+                                    id="input-addr-neighborhood"
+                                    oninput="clearAddressError()"
+                                    placeholder="Ex: Campo Belo"
+                                    class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white placeholder-luky-muted focus:outline-none"
+                                >
+                            </div>
+
+                            <div class="space-y-1">
+                                <label for="input-addr-number" class="text-[10px] font-bold uppercase text-luky-muted block">
+                                    Número *
+                                </label>
+                                <input
+                                    type="text"
+                                    id="input-addr-number"
+                                    oninput="clearAddressError()"
+                                    placeholder="2125"
+                                    class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white placeholder-luky-muted focus:outline-none"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="input-addr-complement" class="text-[10px] font-bold uppercase text-luky-muted block">
+                                Complemento (Opcional)
+                            </label>
+                            <input
+                                type="text"
+                                id="input-addr-complement"
+                                placeholder="Ex: Bloco B, Apto 12, Casa..."
+                                class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white placeholder-luky-muted focus:outline-none"
+                            >
+                        </div>
+
+                        <div id="limeira-distance-box" class="hidden pt-1 border-t border-luky-border/70 space-y-1">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span id="limeira-distance-status" class="text-luky-muted font-semibold">
+                                    Base: Campo Belo, Limeira - SP
+                                </span>
+                                <span id="limeira-distance-km" class="text-luky-neon font-extrabold"></span>
+                            </div>
+                        </div>
+
+                        <p id="address-error-msg" class="hidden text-[11px] text-red-400 font-semibold">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Preencha CEP (8 números), Cidade, Rua, Bairro e Número.
+                        </p>
+                    </div>
+
+                    <!-- 3. Formas de Pagamento -->
+                    <div class="space-y-2">
+                        <label for="input-payment-method" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-muted block">
+                            3. Forma de Pagamento (Pague na entrega/retirada)
+                        </label>
+                        <div class="relative">
+                            <select
+                                id="input-payment-method"
+                                onchange="renderCart()"
+                                aria-label="Forma de Pagamento"
+                                class="w-full bg-luky-bg border border-luky-border focus:border-luky-neon rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white focus:outline-none cursor-pointer appearance-none"
+                            >
+                                <option value="pix">Pix — Sem acréscimo</option>
+                                <option value="dinheiro">Dinheiro — Sem acréscimo</option>
+                                <option value="cartao">Cartão de Crédito/Débito — +8% acréscimo (até 3x)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-luky-muted text-[10px] pointer-events-none"></i>
+                        </div>
+
+                        <div id="change-wrapper" class="hidden pt-1 space-y-1">
+                            <label for="input-cash-change" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-neon block">
+                                Troco para quanto? (Opcional)
+                            </label>
+                            <input
+                                type="text"
+                                id="input-cash-change"
+                                placeholder="Ex: Troco para R$ 100,00 ou Não precisa"
+                                class="w-full bg-luky-bg border border-luky-border focus:border-luky-neon rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-luky-muted focus:outline-none"
+                            >
+                        </div>
+
+                        <div id="installments-wrapper" class="hidden pt-1 space-y-1">
+                            <label for="input-installments" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-neon block">
+                                Parcelamento no Cartão (+8%):
+                            </label>
+                            <div class="relative">
+                                <select
+                                    id="input-installments"
+                                    onchange="renderCart()"
+                                    aria-label="Opções de parcelamento no cartão"
+                                    class="w-full bg-luky-bg border border-luky-neon/50 focus:border-luky-neon rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none cursor-pointer appearance-none"
+                                ></select>
+                                <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-luky-neon text-[10px] pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé Fixo com Resumo Financeiro e Botão WhatsApp -->
+            <div id="cart-checkout-footer" class="p-4 sm:p-5 bg-luky-bg border-t border-luky-border space-y-3 shrink-0">
+                <div class="space-y-1 text-xs">
+                    <div class="flex justify-between text-luky-muted">
+                        <span>Subtotal (<span id="cart-total-items">0</span> códigos)</span>
+                        <span id="cart-subtotal-val">R$ 0,00</span>
+                    </div>
+                    <div id="cart-shipping-row" class="flex justify-between text-luky-muted">
+                        <span>Entrega / Retirada</span>
+                        <span id="cart-shipping-val" class="font-bold text-luky-neon">GRÁTIS</span>
+                    </div>
+                    <div id="cart-surcharge-row" class="hidden flex justify-between text-amber-400 font-semibold">
+                        <span>Acréscimo Cartão (+8%)</span>
+                        <span id="cart-surcharge-val">+ R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between items-baseline text-base font-black text-white pt-1.5 border-t border-luky-border/60">
+                        <span>TOTAL FINAL</span>
+                        <span id="cart-grand-total" class="font-display text-2xl text-luky-neon">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-2.5 text-[11px] text-zinc-200 leading-snug">
+                    <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento Seguro:</strong> O único valor cobrado antes é o <strong class="text-white">deslocamento do motoboy</strong>. Você paga pelos códigos <strong class="text-luky-neon">somente quando estiver com eles em mãos</strong>.
+                </div>
+
+                <button
+                    type="button"
+                    onclick="sendOrderToWhatsApp()"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-luky-neon hover:bg-luky-neonHover text-black font-black text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-luky-neon/25 transition-all cursor-pointer active:scale-95"
+                >
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Finalizar Pedido no WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
+    <div id="toast-box" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-luky-elevated text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-2xl border border-luky-neon flex items-center gap-2.5 whitespace-nowrap">
+            <i class="fa-solid fa-circle-check text-luky-neon text-base"></i>
+            <span id="toast-text">Mensagem</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT DA LUKYSTORE ==================== -->
+    <script>
+        const STORE_WHATSAPP_PHONE = "5519994487330";
+        const PICKUP_FULL_ADDRESS = "Residencial Luz do Sol – Av. Pedro Perissotto, 2125 – Campo Belo, Limeira – SP";
+
+        // Base de cálculo de distância: Campo Belo, Limeira - SP
+        const BASE_LAT = -22.5835;
+        const BASE_LON = -47.4178;
+
+        // Regras de Frete
+        const LIMEIRA_BASE_KM = 6;
+        const LIMEIRA_BASE_FEE = 6.00;
+        const LIMEIRA_EXTRA_PER_KM = 1.00;
+        const FREE_SHIPPING_LIMEIRA_MIN = 200.00;
+
+        const REGION_FIXED_FEES = {
+            "Iracemápolis": 20.00,
+            "Americana": 35.00,
+            "Piracicaba": 40.00
+        };
+        const FREE_SHIPPING_REGIAO_MIN = 300.00;
+        const CARD_SURCHARGE_RATE = 0.08;
+        const LOGO_PRIMARY_SRC = "./lukystorepersonalizacao/logo.png";
+
+        // Catálogo Completo (37 Códigos)
+        const CATALOG = [
+            // Blusas/Moletons (R$ 39,90)
+            { code: "01", name: "Blusa Moletom Lacoste Preto e Branco", brand: "Lacoste", category: "Blusas", size: "M", price: 39.90, image: "./lukystorecamisetas1/IMG_0934.jpg" },
+            { code: "04", name: "Blusa Moletom Lacoste Cinza Mescla", brand: "Lacoste", category: "Blusas", size: "G", price: 39.90, image: "./lukystorecamisetas1/IMG_0936.jpg" },
+
+            // Camisetas & Polo (R$ 34,90)
+            { code: "05", name: "Camiseta Nike Sport Marrom", brand: "Nike", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0943.jpg" },
+            { code: "06", name: "Camiseta Nike Swoosh Preta", brand: "Nike", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0944.jpg" },
+            { code: "07", name: "Camiseta Versace Azul Marinho", brand: "Versace", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0945.jpg" },
+            { code: "08", name: "Camiseta Armani Exchange Preta", brand: "Armani Exchange", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0946.jpg" },
+            { code: "09", name: "Camiseta Gucci Urso Preta", brand: "Gucci", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0948.jpg" },
+            { code: "10", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0949.jpg" },
+            { code: "11", name: "Camiseta Balmain Paris Branca", brand: "Balmain", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0950.jpg" },
+            { code: "12", name: "Camiseta Hugo Boss Branca", brand: "Hugo Boss", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0951.jpg" },
+            { code: "13", name: "Camiseta ASSC Preta", brand: "ASSC", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0953.jpg" },
+            { code: "14", name: "Camiseta High Preta", brand: "High", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas1/IMG_0960.jpg" },
+            { code: "15", name: "Camiseta Chronic Rosa Branca", brand: "Chronic", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas2/IMG_0961.jpg" },
+            { code: "16", name: "Camiseta Off-White Pernalonga Branca", brand: "Off-White", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas2/IMG_0962.jpg" },
+            { code: "17", name: "Camiseta High Marrom Branca", brand: "High", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas2/IMG_0963.jpg" },
+            { code: "18", name: "Camiseta Chronic Rosa Preta", brand: "Chronic", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas2/IMG_0964.jpg" },
+            { code: "19", name: "Camiseta Off-White Tom e Jerry Preta", brand: "Off-White", category: "Camisetas", size: "M", price: 34.90, image: "./lukystorecamisetas2/IMG_0965.jpg" },
+            { code: "20", name: "Camiseta High Lâmpada Branca", brand: "High", category: "Camisetas", size: "G", price: 34.90, image: "./lukystorecamisetas2/IMG_0967.jpg" },
+            { code: "21", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "G", price: 34.90, image: "./lukystorecamisetas2/IMG_0968.jpg" },
+            { code: "22", name: "Camiseta Sufgang Balaclava Branca", brand: "Sufgang", category: "Camisetas", size: "G", price: 34.90, image: "./lukystorecamisetas2/IMG_0969.jpg" },
+            { code: "23", name: "Camiseta Lacoste Gola Verde Preta", brand: "Lacoste", category: "Camisetas", size: "G", price: 34.90, image: "./lukystorecamisetas2/IMG_0970.jpg" },
+            { code: "24", name: "Camiseta Nike Astronauta Branca", brand: "Nike", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas2/IMG_0977.jpg" },
+            { code: "25", name: "Camiseta Versace Preta", brand: "Versace", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas2/IMG_0978.jpg" },
+            { code: "26", name: "Camiseta Armani Exchange Preta", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas2/IMG_0979.jpg" },
+            { code: "27", name: "Camiseta Balmain Paris Branca", brand: "Balmain", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas2/IMG_0981.jpg" },
+            { code: "28", name: "Camiseta Lacoste Gola Verde Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0982.jpg" },
+            { code: "29", name: "Camiseta Emporio Armani Branca", brand: "Emporio Armani", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0983.jpg" },
+            { code: "30", name: "Camiseta Armani Exchange Branca", brand: "Armani Exchange", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0984.jpg" },
+            { code: "31", name: "Camiseta Dior Paris Preta", brand: "Dior", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0985.jpg" },
+            { code: "32", name: "Camisa Polo Lacoste Branca", brand: "Lacoste", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0986.jpg" },
+            { code: "33", name: "Camiseta ASSC Vermelha Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0993.jpg" },
+            { code: "34", name: "Camiseta ASSC Roxa Branca", brand: "ASSC", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0994.jpg" },
+            { code: "35", name: "Camiseta Off-White Urso Happy Roxa", brand: "Off-White", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0995.jpg" },
+            { code: "36", name: "Camiseta High Fundo do Mar Branca", brand: "High", category: "Camisetas", size: "GG", price: 34.90, image: "./lukystorecamisetas3/IMG_0996.jpg" },
+
+            // Shorts (R$ 25,90)
+            { code: "37", name: "Short Hugo Boss Bolso Cinza", brand: "Hugo Boss", category: "Shorts", size: "G", price: 25.90, image: "./lukystorecamisetas3/IMG_1006.jpg" },
+            { code: "38", name: "Short Diesel Industry Bege", brand: "Diesel", category: "Shorts", size: "GG", price: 25.90, image: "./lukystorecamisetas3/IMG_1007.jpg" },
+            { code: "39", name: "Short Boss Preto", brand: "Hugo Boss", category: "Shorts", size: "M", price: 25.90, image: "./lukystorecamisetas3/IMG_1005.jpg" }
+        ];
+
+        // Estado Global
+        let activeCategory = "Todos";
+        let activeSize = "Todos";
+        let activePriceSort = "default";
+        let cartCodes = [];
+        let currentBannerIdx = 0;
+        let bannerTimer = null;
+
+        // Estado de Distância em Limeira
+        let limeiraComputedKm = 4.0;
+        let limeiraLookupDone = false;
+        let lastShippingMode = "retirada";
+
+        // Estado do Visualizador Exclusivo de Zoom
+        let zoomScale = 1;
+        let zoomPanX = 0;
+        let zoomPanY = 0;
+        let isDraggingZoom = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let isSwipingZoomGallery = false;
+        let zoomSwipeStartX = 0;
+        let zoomSwipeStartY = 0;
+        let initialPinchDist = 0;
+        let initialPinchScale = 1;
+        let lastTapTime = 0;
+        let zoomGalleryItems = [];
+        let zoomGalleryIndex = 0;
+
+        function formatMoney(value) {
+            return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function handleLogoImgError(img, isFooter = false) {
+            const step = parseInt(img.dataset.step || "0", 10);
+            const candidates = [
+                "./lukystorepersonalizacao/logo.PNG",
+                "./lukystorepersonalizacao/logo.jpg",
+                "./logo.png"
+            ];
+            if (step < candidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = candidates[step];
+            } else {
+                img.style.display = "none";
+                if (!isFooter) {
+                    const svg = document.getElementById("logo-svg-fallback");
+                    if (svg) svg.classList.remove("hidden");
+                }
+            }
+        }
+
+        function handleBannerImgError(img, stem, label) {
+            const step = parseInt(img.dataset.step || "0", 10);
+            if (!img._candidates) {
+                const folders = ["./lukystorepersonalizacao", "."];
+                const exts = [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"];
+                const list = [];
+                folders.forEach(f => {
+                    exts.forEach(ext => {
+                        const cand = `${f}/${stem}${ext}`;
+                        if (cand !== img.getAttribute("src")) list.push(cand);
+                    });
+                });
+                img._candidates = list;
+            }
+            if (step < img._candidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = img._candidates[step];
+            } else {
+                img.onerror = null;
+                img.src = `https://placehold.co/1280x720/0a0a0a/00E676?text=${label}`;
+            }
+        }
+
+        function handleProductImgError(img, code) {
+            const product = CATALOG.find(p => p.code === code);
+            const rawFile = product ? product.image.split("/").pop() : "";
+            const fileStem = rawFile.replace(/\.[^/.]+$/, "");
+            const step = parseInt(img.dataset.step || "0", 10);
+
+            if (!img._candidates && fileStem) {
+                const folders = [
+                    "./lukystorecamisetas1",
+                    "./lukystorecamisetas2",
+                    "./lukystorecamisetas3",
+                    "./lukystorepersonalizacao",
+                    "."
+                ];
+                const exts = [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"];
+                const list = [];
+                folders.forEach(f => {
+                    exts.forEach(ext => {
+                        const cand = `${f}/${fileStem}${ext}`;
+                        if (!product || cand !== product.image) {
+                            list.push(cand);
+                        }
+                    });
+                });
+                img._candidates = list;
+            }
+
+            if (img._candidates && step < img._candidates.length) {
+                img.dataset.step = String(step + 1);
+                img.src = img._candidates[step];
+            } else {
+                img.onerror = null;
+                img.src = `https://placehold.co/600x750/141414/00E676?text=%23${code}`;
+            }
+        }
+
+        function syncSearchInputs(val) {
+            const headerInput = document.getElementById("header-search-input");
+            const mainInput = document.getElementById("search-input");
+            if (headerInput && headerInput.value !== val) headerInput.value = val;
+            if (mainInput && mainInput.value !== val) mainInput.value = val;
+            applyFilters();
+        }
+
+        function updateSizeCounters() {
+            const categoryItems = activeCategory === "Todos"
+                ? CATALOG
+                : CATALOG.filter(i => i.category === activeCategory);
+
+            const totalAll = CATALOG.length;
+            const countM = categoryItems.filter(i => i.size === "M").length;
+            const countG = categoryItems.filter(i => i.size === "G").length;
+            const countGG = categoryItems.filter(i => i.size === "GG").length;
+
+            document.getElementById("count-size-Todos").textContent = `(${totalAll})`;
+            document.getElementById("count-size-M").textContent = `(${countM})`;
+            document.getElementById("count-size-G").textContent = `(${countG})`;
+            document.getElementById("count-size-GG").textContent = `(${countGG})`;
+        }
+
+        function initializeFilters() {
+            updateSizeCounters();
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll(".cat-pill").forEach(btn => {
+                btn.className = btn.dataset.cat === cat
+                    ? "cat-pill active px-3.5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide bg-luky-neon text-black transition-all cursor-pointer"
+                    : "cat-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer";
+            });
+            updateSizeCounters();
+            applyFilters();
+        }
+
+        function selectSize(size) {
+            activeSize = size;
+            document.querySelectorAll(".size-pill").forEach(btn => {
+                btn.className = btn.dataset.size === size
+                    ? "size-pill active px-3.5 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-luky-neon text-black transition-all cursor-pointer"
+                    : "size-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer";
+            });
+            applyFilters();
+        }
+
+        function selectPriceSort(order) {
+            activePriceSort = order;
+            applyFilters();
+        }
+
+        let currentFilteredCatalog = [...CATALOG];
+
+        function applyFilters() {
+            const query = document.getElementById("search-input").value.trim().toLowerCase().replace("#", "");
+
+            const filtered = CATALOG.filter(item => {
+                const matchCat = activeCategory === "Todos" || item.category === activeCategory;
+                const matchSize = activeSize === "Todos" || item.size === activeSize;
+                const matchPromo = activePriceSort !== "promo" || Boolean(item.promo);
+                const matchSearch = !query ||
+                    item.code.includes(query) ||
+                    item.name.toLowerCase().includes(query) ||
+                    item.brand.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+
+                return matchCat && matchSize && matchPromo && matchSearch;
+            });
+
+            if (activePriceSort === "asc") {
+                filtered.sort((a, b) => a.price - b.price || a.code.localeCompare(b.code));
+            } else if (activePriceSort === "desc") {
+                filtered.sort((a, b) => b.price - a.price || a.code.localeCompare(b.code));
+            }
+
+            currentFilteredCatalog = filtered;
+            renderCatalog(filtered);
+        }
+
+        function resetAllFilters() {
+            syncSearchInputs("");
+            activeCategory = "Todos";
+            activeSize = "Todos";
+            activePriceSort = "default";
+            const sortSelect = document.getElementById("price-sort-select");
+            if (sortSelect) sortSelect.value = "default";
+            document.querySelectorAll(".cat-pill").forEach(btn => {
+                btn.className = btn.dataset.cat === "Todos"
+                    ? "cat-pill active px-3.5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide bg-luky-neon text-black transition-all cursor-pointer"
+                    : "cat-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer";
+            });
+            document.querySelectorAll(".size-pill").forEach(btn => {
+                btn.className = btn.dataset.size === "Todos"
+                    ? "size-pill active px-3.5 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-luky-neon text-black transition-all cursor-pointer"
+                    : "size-pill px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase bg-luky-bg text-luky-muted hover:text-white border border-luky-border transition-all cursor-pointer";
+            });
+            updateSizeCounters();
+            applyFilters();
+        }
+
+        function renderCatalog(items) {
+            const grid = document.getElementById("catalog-grid");
+            const emptyBox = document.getElementById("no-results-box");
+            const visibleCount = document.getElementById("visible-count");
+
+            visibleCount.textContent = items.length;
+
+            if (items.length === 0) {
+                grid.innerHTML = "";
+                const emptyTitle = emptyBox.querySelector("h3");
+                const emptyDesc = emptyBox.querySelector("p");
+                const emptyBtn = emptyBox.querySelector("button");
+                if (activePriceSort === "promo") {
+                    if (emptyTitle) emptyTitle.textContent = "Nenhuma promoção ativa no momento";
+                    if (emptyDesc) emptyDesc.textContent = "No momento não temos produtos em promoção. Fique de olho no nosso Instagram @luky.stores para as próximas novidades!";
+                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Produtos";
+                } else {
+                    if (emptyTitle) emptyTitle.textContent = "Nenhum código encontrado";
+                    if (emptyDesc) emptyDesc.textContent = "Não encontramos códigos com essa combinação de filtros no momento.";
+                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Códigos";
+                }
+                emptyBox.classList.remove("hidden");
+                return;
+            }
+
+            emptyBox.classList.add("hidden");
+
+            grid.innerHTML = items.map(product => {
+                const isInCart = cartCodes.includes(product.code);
+                const imgBase = product.image.replace(/\.[^/.]+$/, "");
+                const cardRing = isInCart
+                    ? "border-luky-neon ring-1 ring-luky-neon/60"
+                    : "border-luky-border hover:border-luky-neon/70";
+
+                const btnClasses = isInCart
+                    ? "bg-luky-neon/20 text-luky-neon border border-luky-neon font-black cursor-pointer hover:bg-luky-neon/30"
+                    : "bg-luky-elevated hover:bg-luky-neon text-white hover:text-black border border-luky-border hover:border-luky-neon font-extrabold cursor-pointer active:scale-95";
+
+                const btnContent = isInCart
+                    ? `<i class="fa-solid fa-check"></i><span>Na Sacola ✓</span>`
+                    : `<i class="fa-solid fa-bag-shopping"></i><span>Adicionar à Sacola</span>`;
+
+                return `
+                    <article class="group bg-luky-card rounded-3xl border ${cardRing} overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-luky-neon/10">
+
+                        <div onclick="openZoomModal('${product.code}')" class="relative w-full aspect-[4/5] bg-luky-bg overflow-hidden cursor-zoom-in">
+                            <img
+                                src="${product.image}"
+                                data-base="${imgBase}"
+                                alt="${product.name}"
+                                loading="lazy"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleProductImgError(this, '${product.code}')"
+                            >
+
+                            <span class="absolute top-2.5 left-2.5 bg-luky-bg/90 backdrop-blur-md text-luky-neon border border-luky-neon/40 text-[11px] font-black px-2.5 py-1 rounded-xl">
+                                #${product.code}
+                            </span>
+
+                            <span class="absolute top-2.5 right-2.5 bg-white text-black text-xs font-black px-2.5 py-0.5 rounded-lg shadow">
+                                ${product.size}
+                            </span>
+
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); openZoomModal('${product.code}')"
+                                aria-label="Ampliar foto do código #${product.code}"
+                                title="Ampliar foto"
+                                class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-luky-bg/85 group-hover:bg-luky-neon text-white group-hover:text-black flex items-center justify-center text-xs border border-white/15 transition-colors cursor-pointer"
+                            >
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-luky-neon">
+                                        ${product.brand}
+                                    </span>
+                                    <span class="text-[10px] font-bold text-luky-muted bg-luky-bg px-2 py-0.5 rounded-md border border-luky-border">
+                                        Cód. #${product.code}
+                                    </span>
+                                </div>
+                                <h3 onclick="openZoomModal('${product.code}')" class="text-sm sm:text-base font-bold text-white mt-1.5 line-clamp-2 leading-snug hover:text-luky-neon transition-colors cursor-pointer">
+                                    ${product.name}
+                                </h3>
+                            </div>
+
+                            <div class="mt-3 pt-3 border-t border-luky-border/70 space-y-2.5">
+                                <div class="flex items-baseline justify-between">
+                                    <span class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                                        ${formatMoney(product.price)}
+                                    </span>
+                                    <span class="text-[11px] font-bold text-luky-muted">Tam: ${product.size}</span>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onclick="addProductToCart('${product.code}')"
+                                    class="w-full py-3 px-3 rounded-xl text-[11px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1.5 transition-all ${btnClasses}"
+                                >
+                                    ${btnContent}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ==================== SACOLA & MODAL PÓS-ADIÇÃO ====================
+        function addProductToCart(code) {
+            const product = CATALOG.find(p => p.code === code);
+            if (!product) return;
+
+            if (cartCodes.includes(code)) {
+                showToast(`Código #${code} já está reservado na sua sacola!`);
+                openPostAddModal(product);
+                return;
+            }
+
+            cartCodes.push(code);
+            persistCart();
+            applyFilters();
+            renderCart();
+            showToast(`#${code} ${product.name} adicionado à sacola!`);
+            openPostAddModal(product);
+        }
+
+        function openPostAddModal(product) {
+            const selectedItems = cartCodes
+                .map(c => CATALOG.find(p => p.code === c))
+                .filter(Boolean);
+
+            const subtotal = selectedItems.reduce((acc, item) => acc + item.price, 0);
+            const imgBase = product.image.replace(/\.[^/.]+$/, "");
+
+            document.getElementById("post-add-item-box").innerHTML = `
+                <img
+                    src="${product.image}"
+                    data-base="${imgBase}"
+                    alt="${product.name}"
+                    class="w-16 h-20 rounded-2xl object-cover bg-luky-bg border border-luky-border shrink-0"
+                    onerror="handleProductImgError(this, '${product.code}')"
+                >
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="bg-luky-neon/15 text-luky-neon text-[10px] font-black px-2 py-0.5 rounded-md">
+                            #${product.code}
+                        </span>
+                        <span class="text-[11px] font-bold text-luky-muted">Tam: ${product.size}</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-white truncate mt-1">${product.name}</h4>
+                    <p class="text-[11px] text-luky-muted">${product.brand} • ${product.category}</p>
+                    <p class="font-display text-lg font-extrabold text-luky-neon mt-0.5">${formatMoney(product.price)}</p>
+                </div>
+            `;
+
+            const msgEl = document.getElementById("post-add-shipping-msg");
+            const pctEl = document.getElementById("post-add-shipping-pct");
+            const barEl = document.getElementById("post-add-shipping-bar");
+
+            if (subtotal >= FREE_SHIPPING_LIMEIRA_MIN) {
+                msgEl.innerHTML = `🎉 <strong class="text-luky-neon">Frete Grátis liberado para Limeira!</strong>`;
+                pctEl.textContent = "100%";
+                barEl.style.width = "100%";
+            } else {
+                const missing = FREE_SHIPPING_LIMEIRA_MIN - subtotal;
+                const percent = Math.min(100, Math.round((subtotal / FREE_SHIPPING_LIMEIRA_MIN) * 100));
+                msgEl.innerHTML = `Faltam <strong class="text-luky-neon">${formatMoney(missing)}</strong> para Frete Grátis em Limeira!`;
+                pctEl.textContent = `${percent}%`;
+                barEl.style.width = `${percent}%`;
+            }
+
+            const modal = document.getElementById("post-add-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePostAddModal() {
+            const modal = document.getElementById("post-add-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function proceedToCheckoutFromModal() {
+            closePostAddModal();
+            toggleCartDrawer(true);
+        }
+
+        // ==================== VISUALIZADOR EXCLUSIVO DE ZOOM ====================
+        function renderZoomGalleryItem() {
+            const item = zoomGalleryItems[zoomGalleryIndex];
+            if (!item) return;
+
+            resetZoomTransform();
+
+            const zoomImg = document.getElementById("zoom-img");
+            delete zoomImg._candidates;
+            zoomImg.onerror = null;
+            zoomImg.src = "";
+            zoomImg.alt = item.alt || "Zoom LukyStore";
+
+            if (item.type === "product") {
+                zoomImg.dataset.base = item.src.replace(/\.[^/.]+$/, "");
+                zoomImg.dataset.step = "0";
+                zoomImg.onerror = function () {
+                    handleProductImgError(this, item.code);
+                };
+            }
+            zoomImg.src = item.src;
+
+            const counterEl = document.getElementById("zoom-counter-badge");
+            const captionEl = document.getElementById("zoom-caption-text");
+            const prevBtn = document.getElementById("zoom-prev-btn");
+            const nextBtn = document.getElementById("zoom-next-btn");
+
+            if (counterEl) counterEl.textContent = `${zoomGalleryIndex + 1} / ${zoomGalleryItems.length}`;
+            if (captionEl) captionEl.textContent = item.caption || "";
+
+            const hasMultiple = zoomGalleryItems.length > 1;
+            if (prevBtn) prevBtn.classList.toggle("hidden", !hasMultiple);
+            if (nextBtn) nextBtn.classList.toggle("hidden", !hasMultiple);
+        }
+
+        function navigateZoom(step) {
+            if (!zoomGalleryItems.length) return;
+            zoomGalleryIndex = (zoomGalleryIndex + step + zoomGalleryItems.length) % zoomGalleryItems.length;
+            renderZoomGalleryItem();
+        }
+
+        function openZoomModal(code) {
+            const sourceList = (currentFilteredCatalog && currentFilteredCatalog.length && currentFilteredCatalog.some(p => p.code === code))
+                ? currentFilteredCatalog
+                : CATALOG;
+
+            const idx = sourceList.findIndex(p => p.code === code);
+            if (idx === -1) return;
+
+            zoomGalleryItems = sourceList.map(p => ({
+                type: "product",
+                code: p.code,
+                src: p.image,
+                alt: p.name,
+                caption: `#${p.code} • ${p.name} (${p.size})`
+            }));
+            zoomGalleryIndex = idx;
+
+            renderZoomGalleryItem();
+
+            const modal = document.getElementById("zoom-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function openBannerZoom(slideIdx) {
+            const bannerImgs = [...document.querySelectorAll("#hero-carousel .carousel-slide img")];
+            if (!bannerImgs.length) return;
+
+            clearInterval(bannerTimer);
+
+            zoomGalleryItems = bannerImgs.map((img, idx) => ({
+                type: "banner",
+                src: img.currentSrc || img.src,
+                alt: img.alt || `Banner ${idx + 1}`,
+                caption: img.alt || `Banner ${idx + 1}`
+            }));
+            zoomGalleryIndex = Math.max(0, Math.min(slideIdx, zoomGalleryItems.length - 1));
+
+            renderZoomGalleryItem();
+
+            const modal = document.getElementById("zoom-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeZoomModal() {
+            const modal = document.getElementById("zoom-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+            resetBannerTimer();
+        }
+
+        function applyZoomTransform() {
+            const zoomImg = document.getElementById("zoom-img");
+            const badge = document.getElementById("zoom-level-badge");
+            zoomImg.style.transform = `translate3d(${zoomPanX}px, ${zoomPanY}px, 0) scale(${zoomScale})`;
+            badge.textContent = `${Math.round(zoomScale * 100)}%`;
+        }
+
+        function resetZoomTransform() {
+            zoomScale = 1;
+            zoomPanX = 0;
+            zoomPanY = 0;
+            applyZoomTransform();
+        }
+
+        function adjustZoom(delta) {
+            zoomScale = Math.min(4, Math.max(1, +(zoomScale + delta).toFixed(2)));
+            if (zoomScale === 1) {
+                zoomPanX = 0;
+                zoomPanY = 0;
+            }
+            applyZoomTransform();
+        }
+
+        function setupInteractiveImageZoom() {
+            const stage = document.getElementById("zoom-stage");
+            const img = document.getElementById("zoom-img");
+
+            stage.addEventListener("wheel", (e) => {
+                e.preventDefault();
+                const delta = e.deltaY < 0 ? 0.35 : -0.35;
+                adjustZoom(delta);
+            }, { passive: false });
+
+            stage.addEventListener("dblclick", (e) => {
+                e.preventDefault();
+                if (zoomScale > 1) resetZoomTransform();
+                else {
+                    zoomScale = 2.5;
+                    applyZoomTransform();
+                }
+            });
+
+            stage.addEventListener("mousedown", (e) => {
+                if (zoomScale > 1) {
+                    isDraggingZoom = true;
+                    isSwipingZoomGallery = false;
+                    img.classList.add("is-dragging");
+                    dragStartX = e.clientX - zoomPanX;
+                    dragStartY = e.clientY - zoomPanY;
+                } else {
+                    isSwipingZoomGallery = true;
+                    img.classList.add("is-dragging");
+                    zoomSwipeStartX = e.clientX;
+                    zoomSwipeStartY = e.clientY;
+                }
+            });
+
+            window.addEventListener("mousemove", (e) => {
+                if (isDraggingZoom) {
+                    zoomPanX = e.clientX - dragStartX;
+                    zoomPanY = e.clientY - dragStartY;
+                    applyZoomTransform();
+                } else if (isSwipingZoomGallery && zoomScale === 1) {
+                    const dx = e.clientX - zoomSwipeStartX;
+                    img.style.transform = `translate3d(${dx * 0.35}px, 0, 0) scale(1)`;
+                }
+            });
+
+            window.addEventListener("mouseup", (e) => {
+                if (isDraggingZoom) {
+                    isDraggingZoom = false;
+                    img.classList.remove("is-dragging");
+                }
+                if (isSwipingZoomGallery) {
+                    isSwipingZoomGallery = false;
+                    img.classList.remove("is-dragging");
+                    const dx = e.clientX - zoomSwipeStartX;
+                    const dy = Math.abs(e.clientY - zoomSwipeStartY);
+                    if (Math.abs(dx) > 55 && Math.abs(dx) > dy) {
+                        navigateZoom(dx < 0 ? 1 : -1);
+                    } else {
+                        applyZoomTransform();
+                    }
+                }
+            });
+
+            stage.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 2) {
+                    isDraggingZoom = false;
+                    isSwipingZoomGallery = false;
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    initialPinchDist = Math.hypot(dx, dy);
+                    initialPinchScale = zoomScale;
+                } else if (e.touches.length === 1) {
+                    const now = Date.now();
+                    if (now - lastTapTime < 280) {
+                        isSwipingZoomGallery = false;
+                        if (zoomScale > 1) resetZoomTransform();
+                        else {
+                            zoomScale = 2.5;
+                            applyZoomTransform();
+                        }
+                        lastTapTime = 0;
+                        return;
+                    }
+                    lastTapTime = now;
+
+                    if (zoomScale > 1) {
+                        isDraggingZoom = true;
+                        isSwipingZoomGallery = false;
+                        img.classList.add("is-dragging");
+                        dragStartX = e.touches[0].clientX - zoomPanX;
+                        dragStartY = e.touches[0].clientY - zoomPanY;
+                    } else {
+                        isSwipingZoomGallery = true;
+                        img.classList.add("is-dragging");
+                        zoomSwipeStartX = e.touches[0].clientX;
+                        zoomSwipeStartY = e.touches[0].clientY;
+                    }
+                }
+            }, { passive: false });
+
+            stage.addEventListener("touchmove", (e) => {
+                e.preventDefault();
+                if (e.touches.length === 2 && initialPinchDist > 0) {
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    const currentDist = Math.hypot(dx, dy);
+                    const ratio = currentDist / initialPinchDist;
+                    zoomScale = Math.min(4, Math.max(1, +(initialPinchScale * ratio).toFixed(2)));
+                    if (zoomScale === 1) {
+                        zoomPanX = 0;
+                        zoomPanY = 0;
+                    }
+                    applyZoomTransform();
+                } else if (e.touches.length === 1 && isDraggingZoom && zoomScale > 1) {
+                    zoomPanX = e.touches[0].clientX - dragStartX;
+                    zoomPanY = e.touches[0].clientY - dragStartY;
+                    applyZoomTransform();
+                } else if (e.touches.length === 1 && isSwipingZoomGallery && zoomScale === 1) {
+                    const dx = e.touches[0].clientX - zoomSwipeStartX;
+                    img.style.transform = `translate3d(${dx * 0.45}px, 0, 0) scale(1)`;
+                }
+            }, { passive: false });
+
+            stage.addEventListener("touchend", (e) => {
+                if (isSwipingZoomGallery && e.changedTouches && e.changedTouches.length > 0) {
+                    const dx = e.changedTouches[0].clientX - zoomSwipeStartX;
+                    const dy = Math.abs(e.changedTouches[0].clientY - zoomSwipeStartY);
+                    isSwipingZoomGallery = false;
+                    img.classList.remove("is-dragging");
+                    if (Math.abs(dx) > 45 && Math.abs(dx) > dy) {
+                        navigateZoom(dx < 0 ? 1 : -1);
+                    } else {
+                        applyZoomTransform();
+                    }
+                }
+                isDraggingZoom = false;
+                initialPinchDist = 0;
+                img.classList.remove("is-dragging");
+            });
+
+            window.addEventListener("keydown", (e) => {
+                const zoomOpen = !document.getElementById("zoom-modal").classList.contains("hidden");
+                if (zoomOpen) {
+                    if (e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        navigateZoom(-1);
+                        return;
+                    }
+                    if (e.key === "ArrowRight") {
+                        e.preventDefault();
+                        navigateZoom(1);
+                        return;
+                    }
+                }
+                if (e.key === "Escape") {
+                    closeZoomModal();
+                    closePostAddModal();
+
+                }
+            });
+        }
+
+        // ==================== CUPOM ====================
+        function applyCouponCode() {
+            const input = document.getElementById("input-coupon-code");
+            const code = input.value.trim().toUpperCase();
+            const box = document.getElementById("coupon-feedback-box");
+            const msg = document.getElementById("coupon-feedback-msg");
+
+            box.classList.remove("hidden");
+
+            if (!code) {
+                msg.className = "text-[11px] text-amber-400 font-semibold leading-relaxed";
+                msg.textContent = "Digite um código de cupom para verificar.";
+                return;
+            }
+
+            msg.className = "text-[11px] text-red-400 font-semibold leading-relaxed";
+            msg.textContent = "Cupom inválido ou expirado no momento.";
+            renderCart();
+        }
+
+        // ==================== CEP, DISTÂNCIA E ENDEREÇO ====================
+        function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return +(R * c * 1.25).toFixed(1);
+        }
+
+        let lastLookedUpCep = "";
+
+        function handleCepInput(el) {
+            clearAddressError();
+            const cleanCep = el.value.replace(/\D/g, "").slice(0, 8);
+            el.value = cleanCep;
+
+            if (cleanCep.length < 8) {
+                lastLookedUpCep = "";
+                limeiraLookupDone = false;
+                const kmEl = document.getElementById("limeira-distance-km");
+                if (kmEl) kmEl.textContent = "";
+                renderCart();
+                return;
+            }
+
+            if (cleanCep.length === 8 && cleanCep !== lastLookedUpCep) {
+                lastLookedUpCep = cleanCep;
+                lookupCepAndDistance(cleanCep);
+            }
+        }
+
+        async function lookupCepAndDistance(cep) {
+            const statusEl = document.getElementById("limeira-distance-status");
+            const kmEl = document.getElementById("limeira-distance-km");
+            const streetEl = document.getElementById("input-addr-street");
+            const neighborhoodEl = document.getElementById("input-addr-neighborhood");
+            const numberEl = document.getElementById("input-addr-number");
+            const complementEl = document.getElementById("input-addr-complement");
+
+            if (streetEl) streetEl.value = "";
+            if (neighborhoodEl) neighborhoodEl.value = "";
+            if (numberEl) numberEl.value = "";
+            if (complementEl) complementEl.value = "";
+            if (kmEl) kmEl.textContent = "";
+            limeiraLookupDone = false;
+
+            if (statusEl) statusEl.textContent = "Buscando novo endereço e distância...";
+
+            try {
+                const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const data = await res.json();
+                if (!data.erro) {
+                    if (streetEl) streetEl.value = data.logradouro || "";
+                    if (neighborhoodEl) neighborhoodEl.value = data.bairro || "";
+
+                    if (data.localidade) {
+                        const locLower = data.localidade.toLowerCase();
+                        const matchedRegionCity = Object.keys(REGION_FIXED_FEES).find(
+                            c => c.toLowerCase() === locLower
+                        );
+
+                        if (locLower === "limeira") {
+                            const limeiraRadio = document.querySelector('input[name="shippingOption"][value="limeira"]');
+                            if (limeiraRadio && !limeiraRadio.checked) {
+                                limeiraRadio.checked = true;
+                                renderCart();
+                            }
+                        } else if (matchedRegionCity) {
+                            const regiaoRadio = document.querySelector('input[name="shippingOption"][value="regiao"]');
+                            if (regiaoRadio && !regiaoRadio.checked) {
+                                regiaoRadio.checked = true;
+                                renderCart();
+                            }
+                            const citySel = document.getElementById("input-addr-city");
+                            if (citySel) {
+                                citySel.value = matchedRegionCity;
+                            }
+                        }
+                    }
+
+                    const shippingRadio = document.querySelector('input[name="shippingOption"]:checked');
+                    const shippingType = shippingRadio ? shippingRadio.value : "retirada";
+
+                    if (shippingType === "limeira") {
+                        const q = encodeURIComponent(`${data.logradouro || ""}, ${data.bairro || ""}, Limeira, SP, Brasil`);
+                        const geoRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`);
+                        const geoData = await geoRes.json();
+                        if (Array.isArray(geoData) && geoData.length > 0) {
+                            const km = calculateHaversineKm(
+                                BASE_LAT,
+                                BASE_LON,
+                                parseFloat(geoData[0].lat),
+                                parseFloat(geoData[0].lon)
+                            );
+                            limeiraComputedKm = Math.max(1.0, km);
+                            limeiraLookupDone = true;
+                        } else {
+                            const suffix = parseInt(cep.slice(5), 10) || 0;
+                            limeiraComputedKm = +(3.5 + (suffix % 7)).toFixed(1);
+                            limeiraLookupDone = true;
+                        }
+                    }
+                }
+            } catch (e) {
+                const suffix = parseInt(cep.slice(5), 10) || 0;
+                limeiraComputedKm = +(3.5 + (suffix % 7)).toFixed(1);
+                limeiraLookupDone = true;
+            }
+
+            if (kmEl && limeiraLookupDone) {
+                kmEl.textContent = `~${limeiraComputedKm.toFixed(1)} km`;
+            }
+            if (statusEl) {
+                statusEl.textContent = "Base: Campo Belo, Limeira - SP";
+            }
+            renderCart();
+        }
+
+        // Função de Consulta de Frete na Seção de Informações
+        async function consultarFreteSecaoInfo() {
+            const input = document.getElementById("info-cep-input");
+            const resBox = document.getElementById("info-frete-resultado");
+            const cep = input ? input.value.replace(/\D/g, "") : "";
+
+            resBox.classList.remove("hidden");
+
+            if (cep.length !== 8) {
+                resBox.innerHTML = `<span class="text-red-400 font-semibold"><i class="fa-solid fa-circle-exclamation mr-1"></i>Digite um CEP válido com 8 números.</span>`;
+                return;
+            }
+
+            resBox.innerHTML = `<span class="text-luky-muted"><i class="fa-solid fa-spinner fa-spin mr-1.5 text-luky-neon"></i>Calculando frete para o CEP ${cep}...</span>`;
+
+            try {
+                const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const data = await res.json();
+
+                if (data.erro) {
+                    resBox.innerHTML = `<span class="text-red-400 font-semibold"><i class="fa-solid fa-circle-exclamation mr-1"></i>CEP não encontrado. Verifique os números digitados.</span>`;
+                    return;
+                }
+
+                const cidade = data.localidade || "";
+                const bairro = data.bairro ? `${data.bairro} • ` : "";
+                const locLower = cidade.toLowerCase();
+
+                if (locLower === "limeira") {
+                    let km = 4.0;
+                    try {
+                        const q = encodeURIComponent(`${data.logradouro || ""}, ${data.bairro || ""}, Limeira, SP, Brasil`);
+                        const geoRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`);
+                        const geoData = await geoRes.json();
+                        if (Array.isArray(geoData) && geoData.length > 0) {
+                            km = Math.max(1.0, calculateHaversineKm(BASE_LAT, BASE_LON, parseFloat(geoData[0].lat), parseFloat(geoData[0].lon)));
+                        } else {
+                            const suffix = parseInt(cep.slice(5), 10) || 0;
+                            km = +(3.5 + (suffix % 7)).toFixed(1);
+                        }
+                    } catch (err) {
+                        const suffix = parseInt(cep.slice(5), 10) || 0;
+                        km = +(3.5 + (suffix % 7)).toFixed(1);
+                    }
+
+                    const freteValor = km <= LIMEIRA_BASE_KM
+                        ? LIMEIRA_BASE_FEE
+                        : +(LIMEIRA_BASE_FEE + Math.ceil(km - LIMEIRA_BASE_KM) * LIMEIRA_EXTRA_PER_KM).toFixed(2);
+
+                    resBox.innerHTML = `
+                        <p class="text-white font-bold">${bairro}${cidade} - ${data.uf} <span class="text-luky-muted font-normal">(~${km.toFixed(1)} km da base)</span></p>
+                        <p class="text-luky-neon font-extrabold mt-0.5">Entrega Motoboy: ${formatMoney(freteValor)} <span class="text-zinc-300 font-normal">• Grátis acima de R$ 200,00</span></p>
+                    `;
+                    return;
+                }
+
+                const matchedCity = Object.keys(REGION_FIXED_FEES).find(c => c.toLowerCase() === locLower);
+                if (matchedCity) {
+                    const fee = REGION_FIXED_FEES[matchedCity];
+                    resBox.innerHTML = `
+                        <p class="text-white font-bold">${bairro}${matchedCity} - ${data.uf}</p>
+                        <p class="text-luky-neon font-extrabold mt-0.5">Frete Fixo Região: ${formatMoney(fee)} <span class="text-zinc-300 font-normal">• Grátis acima de R$ 300,00</span></p>
+                    `;
+                    return;
+                }
+
+                resBox.innerHTML = `
+                    <p class="text-white font-bold">${bairro}${cidade} - ${data.uf}</p>
+                    <p class="text-amber-400 font-semibold mt-0.5">Fora da rota fixa de motoboy. Consulte o envio pelo WhatsApp (19) 99448-7330.</p>
+                `;
+            } catch (e) {
+                resBox.innerHTML = `<span class="text-red-400 font-semibold">Não foi possível consultar agora. Tente novamente em instantes.</span>`;
+            }
+        }
+
+        function onDeliveryCityChange() {
+            clearAddressError();
+            renderCart();
+        }
+
+        function getLimeiraShippingCost(subtotal) {
+            if (subtotal > FREE_SHIPPING_LIMEIRA_MIN) return 0;
+            if (limeiraComputedKm <= LIMEIRA_BASE_KM) {
+                return LIMEIRA_BASE_FEE;
+            }
+            const extraKm = Math.ceil(limeiraComputedKm - LIMEIRA_BASE_KM);
+            return +(LIMEIRA_BASE_FEE + extraKm * LIMEIRA_EXTRA_PER_KM).toFixed(2);
+        }
+
+        function getRegionShippingCost(subtotal, city) {
+            if (subtotal > FREE_SHIPPING_REGIAO_MIN) return 0;
+            return REGION_FIXED_FEES[city] || REGION_FIXED_FEES["Iracemápolis"];
+        }
+
+        function removeCartItem(code) {
+            const product = CATALOG.find(p => p.code === code);
+            cartCodes = cartCodes.filter(c => c !== code);
+            persistCart();
+            applyFilters();
+            renderCart();
+            if (product) {
+                showToast(`Código #${code} (${product.name}) removido da sacola.`);
+            }
+        }
+
+        function persistCart() {
+            try {
+                localStorage.setItem("lukystore_cart_official", JSON.stringify(cartCodes));
+            } catch (e) {}
+        }
+
+        function restoreCart() {
+            try {
+                const raw = localStorage.getItem("lukystore_cart_official");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        cartCodes = parsed.filter(c => CATALOG.some(p => p.code === c));
+                    }
+                }
+            } catch (e) {
+                cartCodes = [];
+            }
+        }
+
+        function toggleCartDrawer(open) {
+            const backdrop = document.getElementById("cart-backdrop");
+            const panel = document.getElementById("cart-panel");
+
+            if (open) {
+                renderCart();
+                backdrop.classList.remove("hidden");
+                setTimeout(() => panel.classList.remove("translate-x-full"), 10);
+            } else {
+                panel.classList.add("translate-x-full");
+                setTimeout(() => backdrop.classList.add("hidden"), 300);
+            }
+        }
+
+        function copyPickupAddress() {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = PICKUP_FULL_ADDRESS;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("Endereço de retirada copiado!");
+            } catch (e) {
+                showToast("Endereço: " + PICKUP_FULL_ADDRESS);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function clearNameError() {
+            document.getElementById("name-error-msg").classList.add("hidden");
+            document.getElementById("input-customer-name").classList.remove("border-red-500");
+        }
+
+        function clearAddressError() {
+            document.getElementById("address-error-msg").classList.add("hidden");
+            ["input-addr-cep", "input-addr-city", "input-addr-street", "input-addr-neighborhood", "input-addr-number"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove("border-red-500");
+            });
+        }
+
+        function calculateOrderTotals(subtotal, shippingType, paymentMode, selectedCity) {
+            const freeLimeira = subtotal > FREE_SHIPPING_LIMEIRA_MIN;
+            const freeRegiao = subtotal > FREE_SHIPPING_REGIAO_MIN;
+
+            let shippingCost = 0;
+            if (shippingType === "limeira") {
+                shippingCost = getLimeiraShippingCost(subtotal);
+            } else if (shippingType === "regiao") {
+                shippingCost = getRegionShippingCost(subtotal, selectedCity);
+            }
+
+            const baseTotal = +(subtotal + shippingCost).toFixed(2);
+            const isCard = paymentMode === "cartao";
+            const cardSurcharge = isCard ? +(baseTotal * CARD_SURCHARGE_RATE).toFixed(2) : 0;
+            const grandTotal = +(baseTotal + cardSurcharge).toFixed(2);
+
+            return {
+                subtotal,
+                shippingCost,
+                freeLimeira,
+                freeRegiao,
+                isCard,
+                cardSurcharge,
+                grandTotal
+            };
+        }
+
+        function renderCart() {
+            const headerCount = document.getElementById("header-cart-count");
+            const floatingBar = document.getElementById("floating-cart-bar");
+            const floatingQty = document.getElementById("floating-cart-qty");
+            const floatingTotal = document.getElementById("floating-cart-total");
+
+            const listEl = document.getElementById("cart-list");
+            const formEl = document.getElementById("cart-checkout-form");
+            const footerEl = document.getElementById("cart-checkout-footer");
+            const bannerEl = document.getElementById("free-shipping-banner");
+
+            headerCount.textContent = cartCodes.length;
+
+            const selectedItems = cartCodes
+                .map(code => CATALOG.find(p => p.code === code))
+                .filter(Boolean);
+
+            const subtotal = selectedItems.reduce((acc, item) => acc + item.price, 0);
+
+            if (selectedItems.length > 0) {
+                floatingBar.classList.remove("hidden");
+                floatingQty.textContent = selectedItems.length;
+                floatingTotal.textContent = formatMoney(subtotal);
+            } else {
+                floatingBar.classList.add("hidden");
+            }
+
+            if (selectedItems.length === 0) {
+                formEl.classList.add("hidden");
+                footerEl.classList.add("hidden");
+                bannerEl.classList.add("hidden");
+                listEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-luky-bg border border-luky-border flex items-center justify-center text-luky-muted text-2xl mb-3">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="font-display text-xl font-bold uppercase text-white">Sua Sacola Está Vazia</p>
+                        <p class="text-xs text-luky-muted mt-1 max-w-xs">
+                            Cada código tem estoque exclusivo. Garanta os seus antes que acabem!
+                        </p>
+                        <button
+                            type="button"
+                            onclick="toggleCartDrawer(false)"
+                            class="mt-5 bg-luky-neon text-black font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-xl cursor-pointer"
+                        >
+                            Explorar Catálogo
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            formEl.classList.remove("hidden");
+            footerEl.classList.remove("hidden");
+            bannerEl.classList.remove("hidden");
+
+            listEl.innerHTML = selectedItems.map(item => {
+                const imgBase = item.image.replace(/\.[^/.]+$/, "");
+                return `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-luky-bg border border-luky-border">
+                        <div onclick="openZoomModal('${item.code}')" title="Toque para ampliar" class="relative w-16 h-20 rounded-xl overflow-hidden bg-luky-card border border-luky-border hover:border-luky-neon shrink-0 cursor-zoom-in group">
+                            <img
+                                src="${item.image}"
+                                data-base="${imgBase}"
+                                alt="${item.name}"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                onerror="handleProductImgError(this, '${item.code}')"
+                            >
+                            <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-luky-bg/85 text-luky-neon flex items-center justify-center text-[9px] border border-white/15">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="bg-luky-neon/15 text-luky-neon text-[10px] font-black px-2 py-0.5 rounded-md">
+                                    #${item.code}
+                                </span>
+                                <span class="text-[11px] font-bold text-luky-muted">Tam: ${item.size}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white truncate mt-1">${item.name}</h4>
+                            <p class="text-[11px] text-luky-muted">${item.brand} • Cód. #${item.code}</p>
+                            <p class="font-display text-base font-extrabold text-luky-neon mt-0.5">${formatMoney(item.price)}</p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="removeCartItem('${item.code}')"
+                            aria-label="Remover código"
+                            class="w-10 h-10 rounded-xl bg-luky-card hover:bg-red-500/20 text-luky-muted hover:text-red-400 border border-luky-border flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                        >
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            const shippingRadio = document.querySelector('input[name="shippingOption"]:checked');
+            const shippingType = shippingRadio ? shippingRadio.value : "retirada";
+            const paymentMode = document.getElementById("input-payment-method").value;
+
+            const pickupInfoCard = document.getElementById("pickup-info-card");
+            const addressWrapper = document.getElementById("address-wrapper");
+            const cityContainer = document.getElementById("city-input-container");
+            const limeiraDistBox = document.getElementById("limeira-distance-box");
+
+            if (shippingType === "retirada") {
+                pickupInfoCard.classList.remove("hidden");
+                addressWrapper.classList.add("hidden");
+                clearAddressError();
+            } else if (shippingType === "limeira") {
+                pickupInfoCard.classList.add("hidden");
+                addressWrapper.classList.remove("hidden");
+                limeiraDistBox.classList.remove("hidden");
+                if (lastShippingMode !== "limeira") {
+                    cityContainer.innerHTML = `
+                        <input
+                            type="text"
+                            id="input-addr-city"
+                            value="Limeira"
+                            readonly
+                            class="w-full bg-luky-card border border-luky-border rounded-xl px-3 py-2 text-xs text-zinc-300 font-bold focus:outline-none"
+                        >
+                    `;
+                }
+            } else {
+                pickupInfoCard.classList.add("hidden");
+                addressWrapper.classList.remove("hidden");
+                limeiraDistBox.classList.add("hidden");
+                if (lastShippingMode !== "regiao") {
+                    cityContainer.innerHTML = `
+                        <select
+                            id="input-addr-city"
+                            onchange="onDeliveryCityChange()"
+                            class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-xl px-3 py-2 text-xs text-white focus:outline-none cursor-pointer"
+                        >
+                            <option value="Iracemápolis">Iracemápolis</option>
+                            <option value="Americana">Americana</option>
+                            <option value="Piracicaba">Piracicaba</option>
+                        </select>
+                    `;
+                }
+            }
+            lastShippingMode = shippingType;
+
+            const currentCityEl = document.getElementById("input-addr-city");
+            const selectedCity = currentCityEl ? currentCityEl.value : "Limeira";
+
+            const totals = calculateOrderTotals(subtotal, shippingType, paymentMode, selectedCity);
+
+            const limeiraLabel = document.getElementById("shipping-limeira-label");
+            const regiaoLabel = document.getElementById("shipping-regiao-label");
+
+            const limeiraPreviewCost = getLimeiraShippingCost(subtotal);
+            limeiraLabel.innerHTML = totals.freeLimeira
+                ? `<span class="text-luky-neon">GRÁTIS</span>`
+                : (limeiraLookupDone ? formatMoney(limeiraPreviewCost) : "A partir de R$ 6,00");
+
+            const regiaoPreviewCost = getRegionShippingCost(subtotal, selectedCity);
+            regiaoLabel.innerHTML = totals.freeRegiao
+                ? `<span class="text-luky-neon">GRÁTIS</span>`
+                : (shippingType === "regiao" ? formatMoney(regiaoPreviewCost) : "R$ 20 a R$ 40");
+
+            const shippingMsg = document.getElementById("shipping-msg");
+            const shippingPct = document.getElementById("shipping-pct");
+            const shippingBar = document.getElementById("shipping-bar");
+
+            const targetGoal = shippingType === "regiao" ? FREE_SHIPPING_REGIAO_MIN : FREE_SHIPPING_LIMEIRA_MIN;
+            const targetLabel = shippingType === "regiao" ? "Região" : "Limeira";
+
+            if (subtotal > targetGoal) {
+                shippingMsg.innerHTML = `🎉 <strong class="text-luky-neon">Você ganhou Frete Grátis (${targetLabel})!</strong>`;
+                shippingPct.textContent = "100%";
+                shippingBar.style.width = "100%";
+            } else {
+                const missing = Math.max(0.01, +(targetGoal - subtotal + 0.01).toFixed(2));
+                const percent = Math.min(99, Math.round((subtotal / targetGoal) * 100));
+                shippingMsg.innerHTML = `Faltam <strong class="text-luky-neon">${formatMoney(missing)}</strong> para Frete Grátis (${targetLabel})!`;
+                shippingPct.textContent = `${percent}%`;
+                shippingBar.style.width = `${percent}%`;
+            }
+
+            const changeWrapper = document.getElementById("change-wrapper");
+            const installmentsWrapper = document.getElementById("installments-wrapper");
+            const installmentsSelect = document.getElementById("input-installments");
+
+            if (paymentMode === "dinheiro") changeWrapper.classList.remove("hidden");
+            else changeWrapper.classList.add("hidden");
+
+            if (paymentMode === "cartao") {
+                const prevSelected = installmentsSelect.value || "1x";
+                installmentsWrapper.classList.remove("hidden");
+                installmentsSelect.innerHTML = `
+                    <option value="1x">1x de ${formatMoney(totals.grandTotal)} (Total ${formatMoney(totals.grandTotal)})</option>
+                    <option value="2x">2x de ${formatMoney(totals.grandTotal / 2)} (Total ${formatMoney(totals.grandTotal)})</option>
+                    <option value="3x">3x de ${formatMoney(totals.grandTotal / 3)} (Total ${formatMoney(totals.grandTotal)})</option>
+                `;
+                installmentsSelect.value = prevSelected;
+            } else {
+                installmentsWrapper.classList.add("hidden");
+            }
+
+            document.getElementById("cart-total-items").textContent = selectedItems.length;
+            document.getElementById("cart-subtotal-val").textContent = formatMoney(totals.subtotal);
+
+            const shippingRow = document.getElementById("cart-shipping-row");
+            const shippingValEl = document.getElementById("cart-shipping-val");
+            if (shippingType === "retirada") {
+                shippingRow.classList.remove("hidden");
+                shippingValEl.innerHTML = `<span class="text-luky-neon">Retirada</span>`;
+            } else {
+                shippingRow.classList.remove("hidden");
+                shippingValEl.innerHTML = totals.shippingCost === 0
+                    ? `<span class="text-luky-neon">GRÁTIS</span>`
+                    : formatMoney(totals.shippingCost);
+            }
+
+            const surchargeRow = document.getElementById("cart-surcharge-row");
+            if (totals.isCard) {
+                surchargeRow.classList.remove("hidden");
+                document.getElementById("cart-surcharge-val").textContent = `+ ${formatMoney(totals.cardSurcharge)}`;
+            } else {
+                surchargeRow.classList.add("hidden");
+            }
+
+            document.getElementById("cart-grand-total").textContent = formatMoney(totals.grandTotal);
+        }
+
+        function sendOrderToWhatsApp() {
+            if (cartCodes.length === 0) return;
+
+            const customerNameInput = document.getElementById("input-customer-name");
+            const customerName = customerNameInput.value.trim();
+            const shippingType = document.querySelector('input[name="shippingOption"]:checked').value;
+
+            if (!customerName) {
+                document.getElementById("name-error-msg").classList.remove("hidden");
+                customerNameInput.classList.add("border-red-500");
+                customerNameInput.focus();
+                showToast("Por favor, informe seu nome!");
+                return;
+            }
+
+            let formattedDeliveryAddress = "";
+            let selectedCity = "Limeira";
+
+            if (shippingType !== "retirada") {
+                const cepEl = document.getElementById("input-addr-cep");
+                const cityEl = document.getElementById("input-addr-city");
+                const streetEl = document.getElementById("input-addr-street");
+                const neighborhoodEl = document.getElementById("input-addr-neighborhood");
+                const numberEl = document.getElementById("input-addr-number");
+                const complementEl = document.getElementById("input-addr-complement");
+
+                const cepVal = cepEl ? cepEl.value.trim() : "";
+                selectedCity = cityEl ? cityEl.value.trim() : "";
+                const streetVal = streetEl ? streetEl.value.trim() : "";
+                const neighborhoodVal = neighborhoodEl ? neighborhoodEl.value.trim() : "";
+                const numberVal = numberEl ? numberEl.value.trim() : "";
+                const complementVal = complementEl ? complementEl.value.trim() : "";
+
+                let hasError = false;
+                if (cepVal.length !== 8) { cepEl.classList.add("border-red-500"); hasError = true; }
+                if (!selectedCity) { cityEl.classList.add("border-red-500"); hasError = true; }
+                if (!streetVal) { streetEl.classList.add("border-red-500"); hasError = true; }
+                if (!neighborhoodVal) { neighborhoodEl.classList.add("border-red-500"); hasError = true; }
+                if (!numberVal) { numberEl.classList.add("border-red-500"); hasError = true; }
+
+                if (hasError) {
+                    document.getElementById("address-error-msg").classList.remove("hidden");
+                    showToast("Preencha todos os campos obrigatórios do endereço!");
+                    return;
+                }
+
+                const compPart = complementVal ? ` (${complementVal})` : "";
+                formattedDeliveryAddress = `${streetVal}, ${numberVal}${compPart} – ${neighborhoodVal}, ${selectedCity} – SP | CEP: ${cepVal}`;
+            }
+
+            const selectedItems = cartCodes
+                .map(code => CATALOG.find(p => p.code === code))
+                .filter(Boolean);
+
+            const subtotal = selectedItems.reduce((acc, item) => acc + item.price, 0);
+            const paymentMode = document.getElementById("input-payment-method").value;
+            const totals = calculateOrderTotals(subtotal, shippingType, paymentMode, selectedCity);
+
+            let paymentSummary = "Pix — Sem acréscimo";
+            if (paymentMode === "dinheiro") {
+                const changeVal = document.getElementById("input-cash-change").value.trim();
+                paymentSummary = changeVal
+                    ? `Dinheiro (Troco para: ${changeVal}) — Sem acréscimo`
+                    : "Dinheiro — Sem acréscimo";
+            } else if (paymentMode === "cartao") {
+                const instOption = document.getElementById("input-installments").value;
+                if (instOption === "2x") {
+                    paymentSummary = `Cartão (+8% acréscimo) — 2x de ${formatMoney(totals.grandTotal / 2)} no Crédito`;
+                } else if (instOption === "3x") {
+                    paymentSummary = `Cartão (+8% acréscimo) — 3x de ${formatMoney(totals.grandTotal / 3)} no Crédito`;
+                } else {
+                    paymentSummary = `Cartão (+8% acréscimo) — 1x de ${formatMoney(totals.grandTotal)} (Débito ou Crédito)`;
+                }
+            }
+
+            let msg = `*NOVO PEDIDO - LUKYSTORE*
+
+`;
+            msg += `*Cliente:* ${customerName}
+
+`;
+            msg += `*Códigos Selecionados:*
+`;
+
+            selectedItems.forEach(item => {
+                msg += `▪ *[Cód. ${item.code}]* ${item.name} (Tam: *${item.size}*) - ${formatMoney(item.price)}
+`;
+            });
+
+            msg += `
+────────────────────
+`;
+            msg += `*Subtotal:* ${formatMoney(totals.subtotal)}
+`;
+
+            if (shippingType === "retirada") {
+                msg += `*Entrega / Retirada:* Retirada
+`;
+                msg += `*Local de retirada:* ${PICKUP_FULL_ADDRESS}
+`;
+            } else if (shippingType === "limeira") {
+                msg += `*Entrega / Retirada:* Entrega em Limeira - SP — ${totals.shippingCost === 0 ? "Grátis" : formatMoney(totals.shippingCost)}
+`;
+                msg += `*Local de entrega:* ${formattedDeliveryAddress}
+`;
+            } else {
+                msg += `*Entrega / Retirada:* Entrega em ${selectedCity} — ${totals.shippingCost === 0 ? "Grátis" : formatMoney(totals.shippingCost)}
+`;
+                msg += `*Local de entrega:* ${formattedDeliveryAddress}
+`;
+            }
+
+            msg += `*Forma de Pagamento:* ${paymentSummary}
+`;
+            if (totals.isCard) {
+                msg += `*Acréscimo Cartão (+8%):* ${formatMoney(totals.cardSurcharge)}
+`;
+            }
+            msg += `*TOTAL FINAL:* *${formatMoney(totals.grandTotal)}*`;
+
+            const url = `https://wa.me/${STORE_WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // ==================== CARROSSEL HERO (TEMPO REDUZIDO PARA 3.2s) ====================
+        function setSlide(index) {
+            const slides = document.querySelectorAll(".carousel-slide");
+            const dots = document.querySelectorAll(".carousel-dot");
+            if (!slides.length) return;
+
+            currentBannerIdx = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, idx) => {
+                if (idx === currentBannerIdx) {
+                    slide.classList.remove("opacity-0", "z-0", "pointer-events-none");
+                    slide.classList.add("opacity-100", "z-10");
+                } else {
+                    slide.classList.remove("opacity-100", "z-10");
+                    slide.classList.add("opacity-0", "z-0", "pointer-events-none");
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                if (idx === currentBannerIdx) {
+                    dot.classList.remove("w-2", "bg-white/40");
+                    dot.classList.add("w-7", "bg-luky-neon");
+                } else {
+                    dot.classList.remove("w-7", "bg-luky-neon");
+                    dot.classList.add("w-2", "bg-white/40");
+                }
+            });
+
+            resetBannerTimer();
+        }
+
+        function changeSlide(step) { setSlide(currentBannerIdx + step); }
+
+        function resetBannerTimer() {
+            clearInterval(bannerTimer);
+            bannerTimer = setInterval(() => changeSlide(1), 3200);
+        }
+
+        function setupSwipeCarousel() {
+            const el = document.getElementById("hero-carousel");
+            if (!el) return;
+            el.style.touchAction = "pan-y";
+            let startX = 0;
+            let startY = 0;
+            let isSwiping = false;
+
+            el.addEventListener("touchstart", e => {
+                if (!e.touches || e.touches.length === 0) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                isSwiping = true;
+            }, { passive: true });
+
+            el.addEventListener("touchmove", e => {
+                if (!isSwiping || !e.touches || e.touches.length === 0) return;
+                const dx = e.touches[0].clientX - startX;
+                const dy = e.touches[0].clientY - startY;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            el.addEventListener("touchend", e => {
+                if (!isSwiping || !e.changedTouches || e.changedTouches.length === 0) return;
+                isSwiping = false;
+                const endX = e.changedTouches[0].clientX;
+                const endY = e.changedTouches[0].clientY;
+                const dx = startX - endX;
+                const dy = Math.abs(startY - endY);
+                if (Math.abs(dx) > 35 && Math.abs(dx) > dy) {
+                    if (dx > 0) changeSlide(1);
+                    else changeSlide(-1);
+                }
+            }, { passive: true });
+
+            el.addEventListener("touchcancel", () => {
+                isSwiping = false;
+            }, { passive: true });
+        }
+
+        // ==================== TOAST ====================
+        let toastTimer = null;
+        function showToast(message) {
+            const box = document.getElementById("toast-box");
+            document.getElementById("toast-text").textContent = message;
+
+            box.classList.remove("opacity-0", "translate-y-4");
+            box.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add("opacity-0", "translate-y-4");
+                box.classList.remove("opacity-100", "translate-y-0");
+            }, 2600);
+        }
+
+        // ==================== MENSAGEM DIÁRIA & VERSÍCULO ====================
+        function initDailyVerseBanner() {
+            const saudacaoEls = document.querySelectorAll(".saudacao-bencao-text");
+            const mensagemEls = document.querySelectorAll(".mensagem-bencao-text");
+            if (!saudacaoEls.length || !mensagemEls.length) return;
+
+            const mensagens = [
+                "Tenha coragem e firmeza, sem medo ou desânimo, pois Deus caminha com você em cada passo — Josué 1:9 🙏.",
+                "Planos feitos com cuidado e constância trazem sucesso; a pressa sem direção só traz perdas — Provérbios 21:5 🙏.",
+                "Coloque Deus e a vontade dele em primeiro lugar, e todo o restante será acrescentado — Mateus 6:33 🙏.",
+                "Com Deus guiando o caminho, nada do que você realmente precisa vai faltar — Salmos 23:1 🙏.",
+                "Você tem força para vencer qualquer desafio porque Deus te fortalece — Filipenses 4:13 🙏.",
+                "Deus prepara caminhos de paz, esperança e um futuro bom para quem confia nele — Jeremias 29:11 🙏.",
+                "Entregue seus planos e seu caminho a Deus, confie nele e ele vai agir — Salmos 37:5 🙏.",
+                "Entregue a Deus tudo o que você faz, e os seus planos vão dar certo — Provérbios 16:3 🙏.",
+                "Não desista de fazer o bem, pois na hora certa você vai colher os resultados — Gálatas 6:9 🙏.",
+                "Com sabedoria e esforço diário se constrói uma vida firme e abençoada — Provérbios 24:3 🙏.",
+                "Seja forte e corajoso no trabalho e nas decisões, porque Deus está com você — Deuteronômio 31:6 🙏.",
+                "Quem trabalha com dedicação e firmeza prospera no tempo certo — Provérbios 10:4 🙏.",
+                "Deus abençoa o trabalho honesto e firma os passos de quem confia nele — Salmos 128:2 🙏.",
+                "É muito abençoado quem confia em Deus e faz dele a sua segurança — Jeremias 17:7 🙏.",
+                "Peça sabedoria a Deus e ele vai mostrar a direção certa para cada escolha — Tiago 1:5 🙏.",
+                "Deus guia os seus passos e se alegra quando vê você caminhando com firmeza — Salmos 37:23 🙏.",
+                "Respeitar a Deus é o começo da sabedoria e traz entendimento para o dia a dia — Provérbios 9:10 🙏.",
+                "Entregue suas preocupações nas mãos de Deus, pois ele cuida de você com carinho — 1 Pedro 5:7 🙏.",
+                "Confie em Deus de todo o coração e não dependa apenas do que você entende sozinho — Provérbios 3:5 🙏.",
+                "Lembre-se de Deus em tudo o que fizer, e ele vai abrir os caminhos certos — Provérbios 3:6 🙏.",
+                "Aquele que começou uma boa obra na sua vida é fiel para terminar — Filipenses 1:6 🙏.",
+                "Em tudo o que você fizer, trabalhe com dedicação e de coração, como para Deus — Colossenses 3:23 🙏.",
+                "A bênção de Deus traz prosperidade sem trazer tristeza para o coração — Provérbios 10:22 🙏.",
+                "Quem confia em Deus renova as forças e segue em frente sem desanimar — Isaías 40:31 🙏.",
+                "Deus é a minha luz e a minha salvação; não tenho motivo para ter medo — Salmos 27:1 🙏.",
+                "Deus é o nosso abrigo e a nossa força, sempre pronto para ajudar nas horas difíceis — Salmos 46:1 🙏.",
+                "Deixe que a paz de Deus guie suas decisões e acalme o seu coração — Colossenses 3:15 🙏.",
+                "Busque a Deus e você verá que nada de bom faltará para quem confia nele — Salmos 34:10 🙏.",
+                "A palavra de Deus ilumina os seus passos e mostra o caminho seguro — Salmos 119:105 🙏.",
+                "Mesmo nos dias difíceis, quem constrói a vida em Deus continua de pé — Mateus 7:24 🙏.",
+                "O cuidado de Deus se mostra na nossa fraqueza e sustenta quem confia nele — 2 Coríntios 12:9 🙏.",
+                "Não fique ansioso por nada; conte tudo para Deus em oração e agradeça — Filipenses 4:6 🙏.",
+                "E a paz de Deus, que vai além do que podemos entender, vai proteger sua mente e coração — Filipenses 4:7 🙏.",
+                "Deus luta por você; mantenha a calma, a fé e a confiança — Êxodo 14:14 🙏.",
+                "Deus é fiel e não deixa você passar por algo maior do que pode suportar — 1 Coríntios 10:13 🙏.",
+                "O amor e a bondade de Deus se renovam toda manhã; ele é sempre fiel — Lamentações 3:22-23 🙏.",
+                "Alegre-se na esperança, tenha paciência nas dificuldades e continue orando — Romanos 12:12 🙏.",
+                "Todas as coisas trabalham juntas para o bem de quem ama a Deus — Romanos 8:28 🙏.",
+                "Se Deus está do nosso lado, ninguém pode impedir o que ele preparou — Romanos 8:31 🙏.",
+                "Caminhe pela fé, mesmo quando os seus olhos ainda não veem o resultado — 2 Coríntios 5:7 🙏.",
+                "Deus vai abençoar o trabalho das suas mãos e tudo o que você começar — Deuteronômio 28:8 🙏.",
+                "Quem planta justiça e paciência colhe paz e bons frutos — Tiago 3:18 🙏.",
+                "A disciplina e a paciência de hoje constroem conquistas firmes amanhã — Hebreus 12:11 🙏.",
+                "Não desvalorize os pequenos começos, pois Deus acompanha cada passo fiel — Zacarias 4:10 🙏.",
+                "Deus firma os passos de quem procura fazer o que é certo — Salmos 37:24 🙏.",
+                "Com cuidado e sabedoria se constrói uma vida sólida e tranquila — Provérbios 24:3-4 🙏.",
+                "Quem tem sabedoria planeja com calma e fala com equilíbrio — Provérbios 16:23 🙏.",
+                "Quem vive com honestidade caminha em segurança — Provérbios 10:9 🙏.",
+                "A dedicação traz bons resultados, enquanto a falta de foco traz perdas — Provérbios 13:4 🙏.",
+                "Deus recompensa todo esforço feito com honestidade e bom propósito — Provérbios 12:14 🙏.",
+                "Bons conselhos e sabedoria ajudam a vencer qualquer desafio — Provérbios 20:18 🙏.",
+                "A mente aberta aprende com cada experiência e transforma desafios em crescimento — Provérbios 18:15 🙏.",
+                "Quem guarda bons ensinamentos e tem paciência colhe ótimos resultados — Provérbios 19:8 🙏.",
+                "É Deus quem dá sabedoria, conhecimento e clareza para decidir — Provérbios 2:6 🙏.",
+                "A honestidade guia as pessoas corretas pelo caminho certo — Provérbios 11:3 🙏.",
+                "Quem busca fazer o bem e trabalha com firmeza encontra apoio e sucesso — Provérbios 11:27 🙏.",
+                "A persistência vence obstáculos que a pressa não consegue superar — Provérbios 28:19 🙏.",
+                "Quem confia em Deus será muito abençoado e nunca ficará sem direção — Provérbios 28:25 🙏.",
+                "A sabedoria vale mais do que qualquer dinheiro e traz paz para a vida — Provérbios 16:16 🙏.",
+                "A pessoa faz os seus planos, mas é Deus quem guia os passos certos — Provérbios 16:9 🙏.",
+                "Muitos são os planos no coração, mas o que Deus planejou é o que permanece — Provérbios 19:21 🙏.",
+                "Quem faz bem feito nas coisas pequenas recebe confiança para coisas maiores — Lucas 16:10 🙏.",
+                "Peça e você vai receber; procure e vai achar; bata e a porta vai abrir — Mateus 7:7 🙏.",
+                "Tudo o que você pedir em oração, crendo de verdade, você receberá — Mateus 21:22 🙏.",
+                "Deus cuida de mim como um pastor cuida das ovelhas e traz paz para minha mente — Salmos 23:2 🙏.",
+                "Mesmo nos momentos mais difíceis, não tenho medo porque Deus está comigo — Salmos 23:4 🙏.",
+                "A bondade e o amor de Deus vão acompanhar você todos os dias da sua vida — Salmos 23:6 🙏.",
+                "Espere com paciência em Deus; ele ouve a sua oração e responde — Salmos 40:1 🙏.",
+                "Deus colocou uma nova alegria e motivo de gratidão na sua vida — Salmos 40:3 🙏.",
+                "De madrugada e durante todo o dia, Deus sustenta quem busca a presença dele — Salmos 63:6-8 🙏.",
+                "Deus abençoa o seu ano com bondade e faz os seus caminhos prosperarem — Salmos 65:11 🙏.",
+                "Agradeça a Deus de todo o coração e conte as coisas boas que ele faz — Salmos 9:1 🙏.",
+                "Deus é um abrigo seguro para quem passa por momentos de pressão — Salmos 9:9 🙏.",
+                "Quem conhece a Deus confia nele, porque ele nunca abandona ninguém — Salmos 9:10 🙏.",
+                "Na presença de Deus existe alegria verdadeira e força para continuar — Salmos 16:11 🙏.",
+                "Deus é tudo o que eu preciso e sustenta o meu futuro — Salmos 16:5 🙏.",
+                "Protege-me com todo cuidado e me guarda debaixo das suas asas — Salmos 17:8 🙏.",
+                "Deus é a minha força e minha proteção; nele eu confio e recebo ajuda — Salmos 28:7 🙏.",
+                "Pedi ajuda a Deus e ele me respondeu, trazendo alívio para o meu caminho — Salmos 118:5 🙏.",
+                "Este é o dia que Deus criou; vamos nos alegrar e fazer dele um ótimo dia — Salmos 118:24 🙏.",
+                "Deus está comigo para me ajudar; não vou ter medo do que vier contra mim — Salmos 118:6 🙏.",
+                "É muito melhor confiar em Deus do que colocar toda a esperança apenas nas pessoas — Salmos 118:8 🙏.",
+                "A minha ajuda vem de Deus, que criou o céu e a terra — Salmos 121:2 🙏.",
+                "Aquele que protege você não dorme e cuida de você o tempo todo — Salmos 121:3-4 🙏.",
+                "Deus é quem protege você; ele está sempre ao seu lado todos os dias — Salmos 121:5 🙏.",
+                "Deus vai proteger a sua saída e a sua chegada, hoje e sempre — Salmos 121:8 🙏.",
+                "Se Deus não abençoar a construção, o esforço sem ele não se sustenta — Salmos 127:1 🙏.",
+                "Quando você vive em paz e faz o que é certo, o seu trabalho dá bons frutos — Salmos 128:2 🙏.",
+                "Como é bom e agradável viver com união, respeito e paz — Salmos 133:1 🙏.",
+                "Eu te agradeço, Deus, porque fui criado com tanto cuidado e sabedoria — Salmos 139:14 🙏.",
+                "Conhece o meu coração, ó Deus, e me mostra o melhor caminho para seguir — Salmos 139:23-24 🙏.",
+                "Deus é grande e merece todo louvor; o poder dele não tem limites — Salmos 145:3 🙏.",
+                "Deus está perto de todos que chamam por ele com sinceridade — Salmos 145:18 🙏.",
+                "Ele atende o desejo de quem o respeita e ouve o pedido de ajuda — Salmos 145:19 🙏.",
+                "Deus levanta quem está desanimado e segura quem está quase caindo — Salmos 145:14 🙏.",
+                "Agradeça a Deus com todo o seu ser e nunca esqueça das bênçãos dele — Salmos 103:2 🙏.",
+                "Como um pai amoroso cuida dos filhos, assim Deus cuida de quem o respeita — Salmos 103:13 🙏.",
+                "O amor e a fidelidade de Deus duram para sempre, de pais para filhos — Salmos 100:5 🙏.",
+                "Sirva a Deus com alegria e chegue perto dele com gratidão — Salmos 100:2 🙏.",
+                "Saiba que Deus é o nosso Criador; foi ele quem nos fez e pertencemos a ele — Salmos 100:3 🙏.",
+                "Deus dá força para quem está cansado e renova as energias de quem está sem ânimo — Isaías 40:29 🙏.",
+                "Mesmo quando os mais fortes cansam, quem confia em Deus ganha novo fôlego — Isaías 40:30-31 🙏.",
+                "Não tenha medo, pois eu estou com você; não se assuste, pois sou o seu Deus — Isaías 41:10 🙏.",
+                "Eu vou te dar forças, vou te ajudar e segurar você com a minha mão firme — Isaías 41:10 🙏.",
+                "Quando você passar por momentos difíceis, eu estarei com você para não te deixar afundar — Isaías 43:2 🙏.",
+                "Mesmo nas provações mais fortes, você não será destruído — Isaías 43:2 🙏.",
+                "Veja, eu estou fazendo algo novo; já está começando e você vai perceber — Isaías 43:19 🙏.",
+                "Eu abro caminhos onde parece impossível e trago vida onde tudo parecia seco — Isaías 43:19 🙏.",
+                "Sou eu quem ensina o que é melhor para você e mostra o caminho certo — Isaías 48:17 🙏.",
+                "Se você seguir os meus conselhos, a sua paz vai correr como um rio tranquilo — Isaías 48:18 🙏.",
+                "Deus vai guiar você sempre e dar forças nos dias difíceis — Isaías 58:11 🙏.",
+                "Você será como um jardim bem cuidado e como uma fonte que nunca seca — Isaías 58:11 🙏.",
+                "Levante-se e brilhe, porque a sua luz chegou e a bênção de Deus está sobre você — Isaías 60:1 🙏.",
+                "Antes mesmo de você pedir, eu vou responder; enquanto você fala, eu já estou ouvindo — Isaías 65:24 🙏.",
+                "Assim como o céu e a terra permanecem diante de mim, também vou firmar você — Isaías 66:22 🙏.",
+                "Busque a mim de todo o coração e você vai me encontrar — Jeremias 29:13 🙏.",
+                "Eu sempre amei você e com muita bondade trouxe você para perto de mim — Jeremias 31:3 🙏.",
+                "Existe esperança para o seu futuro, diz Deus, e você vai seguir em paz — Jeremias 31:17 🙏.",
+                "Fale comigo em oração e eu vou responder, mostrando coisas grandes que você ainda não vê — Jeremias 33:3 🙏.",
+                "Eu vou trazer saúde e cura, e encher a sua vida de paz e verdade — Jeremias 33:6 🙏.",
+                "A fidelidade de Deus nunca acaba; por isso temos esperança hoje — Lamentações 3:21-23 🙏.",
+                "Deus é bom para quem espera nele e busca a sua presença — Lamentações 3:25 🙏.",
+                "É bom esperar com calma e confiança a ajuda que vem de Deus — Lamentações 3:26 🙏.",
+                "Deus não abandona ninguém para sempre; depois da tristeza, ele traz consolo — Lamentações 3:31-32 🙏.",
+                "O meu Deus vai suprir tudo o que você precisa com a riqueza do cuidado dele — Filipenses 4:19 🙏.",
+                "Sei passar por momentos de aperto ou de fartura, porque aprendi a confiar em Deus — Filipenses 4:12 🙏.",
+                "Pense em tudo o que é verdadeiro, respeitável, justo, puro, amável e bom — Filipenses 4:8 🙏.",
+                "Coloque em prática o que você aprendeu de bom, e o Deus da paz estará com você — Filipenses 4:9 🙏.",
+                "Deixo para trás o que já passou e sigo firme em direção aos meus objetivos — Filipenses 3:13-14 🙏.",
+                "Continue firme, sem desanimar, fazendo o bem, pois o seu esforço não é à toa — 1 Coríntios 15:58 🙏.",
+                "Fique atento, continue firme na fé, tenha coragem e seja forte — 1 Coríntios 16:13 🙏.",
+                "Faça tudo com amor, paciência e respeito no dia a dia — 1 Coríntios 16:14 🙏.",
+                "O amor é paciente, bondoso, não é orgulhoso e supera as dificuldades com firmeza — 1 Coríntios 13:4-7 🙏.",
+                "Continuam firmes a fé, a esperança e o amor, mas o maior de todos é o amor — 1 Coríntios 13:13 🙏.",
+                "Nós trabalhamos juntos com Deus, e ele está construindo algo bom em você — 1 Coríntios 3:9 🙏.",
+                "A base mais segura para a nossa vida já foi colocada por Deus — 1 Coríntios 3:11 🙏.",
+                "Onde o Espírito de Deus está presente, existe verdadeira liberdade e paz — 2 Coríntios 3:17 🙏.",
+                "Aos poucos, Deus vai transformando e melhorando a nossa vida cada vez mais — 2 Coríntios 3:18 🙏.",
+                "Mesmo sendo humanos e limitados, carregamos a força de Deus dentro de nós — 2 Coríntios 4:7 🙏.",
+                "Podemos enfrentar pressões de todos os lados, mas não somos vencidos; Deus sempre abre uma saída — 2 Coríntios 4:8 🙏.",
+                "Por isso não desanimamos; mesmo quando o corpo cansa, Deus renova nossas forças por dentro — 2 Coríntios 4:16 🙏.",
+                "As dificuldades de agora passam, mas o bem que Deus prepara dura para sempre — 2 Coríntios 4:17 🙏.",
+                "Olhamos não só para o que aparece agora, mas para o que Deus está preparando — 2 Coríntios 4:18 🙏.",
+                "O amor de Cristo nos motiva e dá um novo sentido para tudo o que fazemos — 2 Coríntios 5:14 🙏.",
+                "Quem está com Cristo ganha uma nova vida; o passado ficou para trás e tudo se renova — 2 Coríntios 5:17 🙏.",
+                "Deus tem poder para abençoar você em tudo, para que nunca falte o necessário — 2 Coríntios 9:8 🙏.",
+                "Quem ajuda com generosidade também recebe de volta com generosidade — 2 Coríntios 9:6 🙏.",
+                "Cada um ajude conforme sentir no coração, com alegria e sem obrigação — 2 Coríntios 9:7 🙏.",
+                "Que a sua vida seja marcada por gratidão e confiança no cuidado de Deus — Colossenses 2:7 🙏.",
+                "Muito obrigado a Deus pelo presente maravilhoso que ele dá à nossa vida — 2 Coríntios 9:15 🙏.",
+                "Que a paz de Deus esteja sempre com você em cada escolha e conversa — 2 Coríntios 13:11 🙏.",
+                "Que a graça, o amor e a presença de Deus acompanhem você hoje — 2 Coríntios 13:14 🙏.",
+                "Quem anda com Deus produz amor, alegria, paz, paciência, bondade e fidelidade — Gálatas 5:22 🙏.",
+                "Também produz mansidão e controle próprio; nada pode impedir essas coisas boas — Gálatas 5:23 🙏.",
+                "Se vivemos pela fé em Deus, vamos agir também de acordo com os ensinos dele — Gálatas 5:25 🙏.",
+                "Ajudem uns aos outros nos momentos difíceis e pratiquem o amor de Cristo — Gálatas 6:2 🙏.",
+                "Cada um faça o seu melhor com responsabilidade e terá alegria nas próprias conquistas — Gálatas 6:4 🙏.",
+                "Tudo aquilo que a pessoa plantar, isso também vai colher no tempo certo — Gálatas 6:7 🙏.",
+                "Sempre que tivermos oportunidade, vamos fazer o bem a todas as pessoas — Gálatas 6:10 🙏.",
+                "Deus já nos abençoou com muitas coisas boas por meio de Cristo — Efésios 1:3 🙏.",
+                "Fomos escolhidos por Deus para viver com propósito, honestidade e gratidão — Efésios 1:4 🙏.",
+                "É pelo amor e favor de Deus que somos salvos, por meio da fé; é um presente dele — Efésios 2:8 🙏.",
+                "Somos criação de Deus, feitos para realizar boas ações que ele já preparou — Efésios 2:10 🙏.",
+                "Agora vocês não estão mais sozinhos, mas fazem parte da família de Deus — Efésios 2:19 🙏.",
+                "Peço que Deus fortaleça você por dentro para que a fé esteja firme no seu coração — Efésios 3:16-17 🙏.",
+                "Deus é capaz de fazer muito mais do que tudo o que pedimos ou imaginamos — Efésios 3:20 🙏.",
+                "O poder de Deus age com força dentro de nós para realizar coisas boas — Efésios 3:20 🙏.",
+                "Vivam de maneira digna, com humildade, educação e paciência uns com os outros — Efésios 4:1-2 🙏.",
+                "Sejam bondosos e compreensivos uns com os outros, sabendo perdoar — Efésios 4:32 🙏.",
+                "Vivam com amor verdadeiro, assim como Cristo nos amou — Efésios 5:2 🙏.",
+                "Antes andávamos no escuro, mas agora temos a luz de Deus; vivam na luz — Efésios 5:8 🙏.",
+                "Aproveitem bem o tempo de vocês com sabedoria e boas escolhas — Efésios 5:16 🙏.",
+                "Procurem entender o que agrada a Deus e mantenham o foco no que realmente importa — Efésios 5:17 🙏.",
+                "Busquem força em Deus e no grande poder dele todos os dias — Efésios 6:10 🙏.",
+                "Usem a proteção que Deus oferece para ficarem firmes diante dos problemas — Efésios 6:11 🙏.",
+                "Fiquem firmes, vivendo na verdade e fazendo o que é justo — Efésios 6:14 🙏.",
+                "Estejam sempre prontos para levar a mensagem de paz por onde passarem — Efésios 6:15 🙏.",
+                "Usem a fé como um escudo para se proteger de todo mal e pensamento negativo — Efésios 6:16 🙏.",
+                "Guardem a mente com a salvação e usem a palavra de Deus como guia — Efésios 6:17 🙏.",
+                "Orem a Deus em todos os momentos, pedindo ajuda e agradecendo sempre — Efésios 6:18 🙏.",
+                "Vivam em harmonia, com o mesmo amor e unidos nos bons objetivos — Filipenses 2:2 🙏.",
+                "Não façam nada por egoísmo ou vaidade, mas tratem os outros com humildade e respeito — Filipenses 2:3 🙏.",
+                "É Deus quem coloca em você tanto a vontade quanto a força para realizar o bem — Filipenses 2:13 🙏.",
+                "Façam tudo sem reclamações ou brigas, para serem exemplos de luz no mundo — Filipenses 2:14-15 🙏.",
+                "Alegrem-se sempre em Deus; repito: tenham alegria no coração! — Filipenses 4:4 🙏.",
+                "Sejam pessoas gentis e educadas com todos; Deus está bem perto — Filipenses 4:5 🙏.",
+                "Agradeçam a Deus em qualquer situação, pois isso agrada a ele — 1 Tessalonicenses 5:18 🙏.",
+                "Não desanimem da fé; avaliem tudo com cuidado e fiquem com o que é bom — 1 Tessalonicenses 5:19-21 🙏.",
+                "Aquele que chama você é fiel e vai cumprir o que prometeu — 1 Tessalonicenses 5:24 🙏.",
+                "Que Deus faça crescer muito o amor e o respeito entre vocês — 1 Tessalonicenses 3:12 🙏.",
+                "Que Deus fortaleça o coração de vocês para viverem com firmeza e retidão — 1 Tessalonicenses 3:13 🙏.",
+                "Procurem viver em paz, cuidar bem das suas coisas e trabalhar com as próprias mãos — 1 Tessalonicenses 4:11 🙏.",
+                "Que o próprio Deus da paz dê tranquilidade a vocês em todos os momentos — 2 Tessalonicenses 3:16 🙏.",
+                "Deus é fiel; ele vai fortalecer você e proteger contra todo mal — 2 Tessalonicenses 3:3 🙏.",
+                "Que Deus guie o seu coração para o amor dele e para a firmeza em Cristo — 2 Tessalonicenses 3:5 🙏.",
+                "Deus não nos deu medo, mas sim força, amor e equilíbrio na mente — 2 Timóteo 1:7 🙏.",
+                "Eu sei em quem tenho acreditado e tenho certeza de que Deus guarda a minha vida — 2 Timóteo 1:12 🙏.",
+                "Fortaleça-se no amor e no favor de Deus em cada etapa da sua vida — 2 Timóteo 2:1 🙏.",
+                "Procure fazer o seu trabalho bem feito diante de Deus, sem ter do que se envergonhar — 2 Timóteo 2:15 🙏.",
+                "Toda a Bíblia foi inspirada por Deus e serve para ensinar, corrigir e guiar no caminho certo — 2 Timóteo 3:16 🙏.",
+                "Lutei a boa luta, completei a jornada e mantive a minha fé firme — 2 Timóteo 4:7 🙏.",
+                "Deus estará comigo, vai me livrar de todo mal e me guiar em segurança — 2 Timóteo 4:18 🙏.",
+                "Para quem tem o coração limpo, tudo é limpo, e o bem aparece nas atitudes — Tito 1:15 🙏.",
+                "O amor de Deus apareceu trazendo salvação e ensinando a viver com equilíbrio — Tito 2:11-12 🙏.",
+                "Que a gente aprenda a praticar o bem para ajudar quem precisa e produzir bons frutos — Tito 3:8 🙏.",
+                "Ter fé é ter certeza daquilo que esperamos e acreditar mesmo antes de ver — Hebreus 11:1 🙏.",
+                "Com fé agradamos a Deus, pois quem busca a ele acredita que ele existe e recompensa — Hebreus 11:6 🙏.",
+                "Vamos seguir com firmeza a caminhada da vida, olhando sempre para Jesus — Hebreus 12:1-2 🙏.",
+                "Jesus Cristo é o mesmo ontem, hoje e para sempre; ele nunca muda — Hebreus 13:8 🙏.",
+                "Eu nunca vou deixar você e jamais vou abandonar você, diz Deus — Hebreus 13:5 🙏.",
+                "Por isso podemos dizer com confiança: Deus é quem me ajuda, não terei medo — Hebreus 13:6 🙏.",
+                "Não deixem de fazer o bem e de ajudar os outros, pois Deus se agrada disso — Hebreus 13:16 🙏.",
+                "Vamos chegar perto de Deus com confiança para receber ajuda na hora certa — Hebreus 4:16 🙏.",
+                "A palavra de Deus é viva, tem poder e toca profundamente o nosso coração — Hebreus 4:12 🙏.",
+                "Encarem os desafios com ânimo, sabendo que superar problemas fortalece a nossa fé — Tiago 1:2-3 🙏.",
+                "Deixem a paciência agir até o fim para que vocês fiquem mais maduros e preparados — Tiago 1:4 🙏.",
+                "É muito abençoado quem permanece firme nas dificuldades, pois depois recebe a vitória — Tiago 1:12 🙏.",
+                "Todo presente bom e tudo o que é perfeito vem lá do alto, de Deus — Tiago 1:17 🙏.",
+                "Coloquem em prática os bons ensinamentos, e não fiquem apenas ouvindo — Tiago 1:22 🙏.",
+                "Cheguem perto de Deus, e ele vai chegar perto de vocês — Tiago 4:8 🙏.",
+                "Sejam humildes diante de Deus, e ele vai honrar vocês na hora certa — Tiago 4:10 🙏.",
+                "A oração de quem busca fazer o certo tem muito poder e traz resultados — Tiago 5:16 🙏.",
+                "Agradeçamos a Deus, que pelo seu grande amor nos deu uma esperança viva — 1 Pedro 1:3 🙏.",
+                "Vocês são escolhidos por Deus e pertencem a ele para mostrar o seu amor — 1 Pedro 2:9 🙏.",
+                "Usem os talentos que cada um recebeu para ajudar uns aos outros — 1 Pedro 4:10 🙏.",
+                "Quando falar, fale palavras que edificam; quando ajudar, ajude com a força de Deus — 1 Pedro 4:11 🙏.",
+                "Sejam humildes nas mãos poderosas de Deus para que ele honre vocês no tempo certo — 1 Pedro 5:6 🙏.",
+                "Fiquem atentos e vigilantes, cuidando bem das suas escolhas e caminhos — 1 Pedro 5:8 🙏.",
+                "Continuem firmes na fé, sabendo que vocês não estão sozinhos nas lutas — 1 Pedro 5:9 🙏.",
+                "Depois de um tempo difícil, o próprio Deus vai restaurar, firmar e fortalecer você — 1 Pedro 5:10 🙏.",
+                "Que a graça e a paz de Deus aumentem na sua vida cada vez mais — 2 Pedro 1:2 🙏.",
+                "O poder de Deus nos deu tudo o que precisamos para viver bem e com fé — 2 Pedro 1:3 🙏.",
+                "Somem à fé a bondade, o conhecimento, o equilíbrio e a paciência — 2 Pedro 1:5-6 🙏.",
+                "Cresçam cada dia mais no amor e no conhecimento de Jesus Cristo — 2 Pedro 3:18 🙏.",
+                "Quando andamos na luz de Deus, temos paz e boa amizade uns com os outros — 1 João 1:7 🙏.",
+                "Se reconhecermos nossos erros diante de Deus, ele é fiel e justo para perdoar — 1 João 1:9 🙏.",
+                "Vejam como é grande o amor de Deus por nós, a ponto de sermos chamados filhos dele — 1 João 3:1 🙏.",
+                "Não vamos amar apenas com palavras, mas com atitudes verdadeiras no dia a dia — 1 João 3:18 🙏.",
+                "Vamos amar uns aos outros, porque o amor verdadeiro vem de Deus — 1 João 4:7 🙏.",
+                "No amor verdadeiro não existe medo; o amor de Deus manda todo medo embora — 1 João 4:18 🙏.",
+                "Temos esta certeza quando falamos com Deus: ele nos ouve quando pedimos conforme a vontade dele — 1 João 5:14 🙏.",
+                "A nossa fé em Deus é o que nos faz vencer os desafios do mundo — 1 João 5:4 🙏.",
+                "Desejo que tudo vá muito bem com você e que você tenha muita saúde — 3 João 1:2 🙏.",
+                "Não existe alegria maior do que ver pessoas queridas caminhando na verdade — 3 João 1:4 🙏.",
+                "A Deus, que tem poder para proteger você de cair e guiar com alegria — Judas 1:24 🙏.",
+                "Toda honra, grandeza e poder pertencem a Deus hoje e para sempre — Judas 1:25 🙏.",
+                "Estou na porta e bato; se alguém ouvir a minha voz e abrir, eu entro e fico junto — Apocalipse 3:20 🙏.",
+                "A quem vencer os desafios com fé, Deus dará uma grande recompensa — Apocalipse 3:21 🙏.",
+                "Não tenha medo do que está por vir; seja fiel até o fim e você receberá a vitória — Apocalipse 2:10 🙏.",
+                "Deus vai enxugar toda lágrima dos olhos, e não haverá mais tristeza nem dor — Apocalipse 21:4 🙏.",
+                "Veja, eu estou renovando todas as coisas, diz Deus — Apocalipse 21:5 🙏.",
+                "Eu sou o começo e o fim de todas as coisas, diz o Senhor Deus — Apocalipse 1:8 🙏.",
+                "São muito abençoados aqueles que guardam e praticam a palavra de Deus — Apocalipse 22:7 🙏.",
+                "Quem tiver sede de paz e vida pode vir e receber de graça o amor de Deus — Apocalipse 22:17 🙏.",
+                "Que o favor e a paz de Jesus estejam com todos vocês hoje — Apocalipse 22:21 🙏.",
+                "Eu sou o caminho, a verdade e a vida; é por meio de mim que chegamos a Deus — João 14:6 🙏.",
+                "Eu deixo a paz com vocês; a minha paz eu dou a vocês, diferente da paz passageira do mundo — João 14:27 🙏.",
+                "Não deixem o coração ficar aflito nem tenham medo — João 14:27 🙏.",
+                "Quem permanece ligado em mim produz muitos frutos bons na vida — João 15:5 🙏.",
+                "Longe de Deus não conseguimos fazer nada, mas com ele damos muitos frutos — João 15:5 🙏.",
+                "Permaneçam firmes em mim, peçam em oração e Deus atenderá — João 15:7 🙏.",
+                "Falei essas coisas para que a minha alegria esteja em vocês e seja completa — João 15:11 🙏.",
+                "Neste mundo vocês vão passar por dificuldades, mas tenham coragem: eu venci o mundo — João 16:33 🙏.",
+                "Eu vim para que vocês tenham vida, e vida completa e cheia de propósito — João 10:10 🙏.",
+                "Quem é de Deus ouve a voz dele, conhece o caminho e o segue — João 10:27 🙏.",
+                "Eu dou a vida eterna, e ninguém pode tirar vocês das minhas mãos — João 10:28 🙏.",
+                "Eu sou a luz do mundo; quem me segue nunca vai andar no escuro — João 8:12 🙏.",
+                "Vocês vão conhecer a verdade, e a verdade vai libertar vocês — João 8:32 🙏.",
+                "Quando Jesus liberta alguém, essa pessoa é livre de verdade — João 8:36 🙏.",
+                "Quem acredita em mim terá paz e renovação fluindo de dentro do coração — João 7:38 🙏.",
+                "Deus amou tanto o mundo que enviou o seu Filho para nos salvar — João 3:16 🙏.",
+                "Quem vier até mim, eu nunca vou rejeitar ou mandar embora — João 6:37 🙏.",
+                "Eu sou o alimento para a vida; quem vem a mim encontra satisfação verdadeira — João 6:35 🙏.",
+                "Busquem primeiro o Reino de Deus e o que é certo, e todo o resto será acrescentado — Mateus 6:33 🙏.",
+                "Não fiquem preocupados com o dia de amanhã; cada dia tem seus próprios cuidados — Mateus 6:34 🙏.",
+                "Venham até mim todos vocês que estão cansados e sobrecarregados, e eu darei descanso — Mateus 11:28 🙏.",
+                "Aprendam comigo, pois sou manso e humilde de coração, e vocês encontrarão paz — Mateus 11:29 🙏.",
+                "O caminho que eu ensino é suave e leve de carregar — Mateus 11:30 🙏.",
+                "Deixem a luz de vocês brilhar diante das pessoas através das boas atitudes — Mateus 5:16 🙏.",
+                "São abençoados os que desejam fazer o que é justo, pois serão satisfeitos — Mateus 5:6 🙏.",
+                "São abençoados os que promovem a paz, pois serão chamados filhos de Deus — Mateus 5:9 🙏.",
+                "Juntem valores verdadeiros no céu, onde nada estraga nem se perde — Mateus 6:20 🙏.",
+                "Porque onde estiver o seu maior valor, ali também estará o seu coração — Mateus 6:21 🙏.",
+                "Não julguem os outros com dureza para não serem julgados da mesma forma — Mateus 7:1 🙏.",
+                "Façam aos outros exatamente o que vocês gostariam que fizessem a vocês — Mateus 7:12 🙏.",
+                "Olhem para os pássaros: Deus cuida deles todos os dias, e vocês valem muito mais — Mateus 6:26 🙏.",
+                "Ficar preocupado demais não resolve os problemas; confie no cuidado de Deus — Mateus 6:27 🙏.",
+                "Vão por toda parte levando o bem, e eu estarei com vocês todos os dias — Mateus 28:19-20 🙏.",
+                "Quem permanecer firme até o fim será salvo e abençoado — Mateus 24:13 🙏.",
+                "Tudo neste mundo passa, mas as palavras de Deus permanecem para sempre — Mateus 24:35 🙏.",
+                "Fiquem atentos e orem para não cair nas armadilhas da vida — Mateus 26:41 🙏.",
+                "Para Deus nada é impossível quando confiamos no poder dele — Lucas 1:37 🙏.",
+                "É muito feliz quem acredita nas promessas de Deus, pois elas vão se cumprir — Lucas 1:45 🙏.",
+                "Ajudem e compartilhem, e vocês receberão de volta em medida generosa — Lucas 6:38 🙏.",
+                "Com a mesma medida que vocês tratarem os outros, vocês também serão tratados — Lucas 6:38 🙏.",
+                "Sejam bondosos e tenham compaixão, assim como Deus tem com vocês — Lucas 6:36 🙏.",
+                "Existe muito mais alegria em ajudar do que apenas em receber — Atos 20:35 🙏.",
+                "Vocês vão receber força de Deus para serem exemplos do bem em todo lugar — Atos 1:8 🙏.",
+                "É em Deus que vivemos, nos movimentamos e existimos — Atos 17:28 🙏.",
+                "Creia no Senhor Jesus, e serão abençoados você e a sua família — Atos 16:31 🙏.",
+                "Eu tenho orgulho da boa notícia de Deus, porque ela tem poder para salvar — Romanos 1:16 🙏.",
+                "Por meio da fé, temos paz com Deus através de Jesus Cristo — Romanos 5:1 🙏.",
+                "A nossa esperança não decepciona, porque Deus encheu nosso coração com o amor dele — Romanos 5:5 🙏.",
+                "Assim como Cristo venceu a morte, nós também podemos viver uma vida renovada — Romanos 6:4 🙏.",
+                "Quem está ligado em Cristo Jesus vive livre de condenação e em paz — Romanos 8:1 🙏.",
+                "O Espírito de Deus confirma no nosso coração que somos filhos de Deus — Romanos 8:16 🙏.",
+                "Se somos filhos de Deus, também somos herdeiros das bênçãos dele — Romanos 8:17 🙏.",
+                "Em todas essas situações somos mais que vencedores por meio de Deus que nos ama — Romanos 8:37 🙏.",
+                "Nada neste mundo pode nos separar do grande amor de Deus — Romanos 8:38-39 🙏.",
+                "A fé cresce quando ouvimos e entendemos a palavra de Deus — Romanos 10:17 🙏.",
+                "Renove a sua maneira de pensar para descobrir a boa e perfeita vontade de Deus — Romanos 12:2 🙏.",
+                "Não deixe o mal vencer você; vença o mal fazendo o bem — Romanos 12:21 🙏.",
+                "Siga o exemplo de Jesus Cristo e viva com a consciência limpa — Romanos 13:14 🙏.",
+                "Que o Deus da esperança encha você de toda alegria e paz na fé — Romanos 15:13 🙏.",
+                "Que a sua esperança transborde pelo poder do Espírito de Deus — Romanos 15:13 🙏.",
+                "A sabedoria de Deus é muito maior que a sabedoria humana; busque a direção dele — 1 Coríntios 3:19 🙏.",
+                "Você tem muito valor para Deus; honre a ele em tudo o que você faz — 1 Coríntios 6:20 🙏.",
+                "Deus é fiel para manter você firme até o fim — 1 Coríntios 1:8 🙏.",
+                "A mensagem de Cristo é o poder de Deus para todos os que acreditam — 1 Coríntios 1:18 🙏.",
+                "Quem quiser se orgulhar de algo, orgulhe-se de conhecer a Deus e a bondade dele — 1 Coríntios 1:31 🙏.",
+                "Deus preparou coisas maravilhosas, que ninguém nunca imaginou, para quem o ama — 1 Coríntios 2:9 🙏.",
+                "Temos a sabedoria de Cristo para entender o que vem de Deus — 1 Coríntios 2:16 🙏.",
+                "O Espírito de Deus mora em vocês e cuida da sua vida — 1 Coríntios 3:16 🙏.",
+                "Cada pessoa será recompensada de acordo com o próprio esforço e dedicação — 1 Coríntios 3:8 🙏.",
+                "É por meio da fé que permanecemos firmes no caminho certo — 2 Coríntios 1:24 🙏.",
+                "Todas as promessas de Deus se cumprem em Cristo; por isso confiamos nele — 2 Coríntios 1:20 🙏.",
+                "É Deus quem nos mantém firmes e nos dá propósito para continuar — 2 Coríntios 1:21 🙏.",
+                "Que o favor e a paz de Jesus estejam sempre no seu coração — Gálatas 6:18 🙏.",
+                "Alegrem-se na esperança, tenham paciência nas lutas e sejam firmes na oração — Romanos 12:12 🙏.",
+                "Respeitem a todos, amem as pessoas e tenham reverência a Deus — 1 Pedro 2:17 🙏.",
+                "Preparem a mente, tenham equilíbrio e coloquem toda a esperança em Deus — 1 Pedro 1:13 🙏.",
+                "Como filhos obedientes, não voltem aos velhos erros de antes — 1 Pedro 1:14 🙏.",
+                "Procurem fazer o que é certo em todas as atitudes, assim como Deus é justo — 1 Pedro 1:15 🙏.",
+                "A palavra de Deus dura para sempre e traz vida para quem ouve — 1 Pedro 1:25 🙏.",
+                "Deixem de lado toda maldade, mentira, inveja e fofoca — 1 Pedro 2:1 🙏.",
+                "Busquem sempre aprender mais de Deus para crescer na fé — 1 Pedro 2:2 🙏.",
+                "Aproximem-se de Jesus, que é a base firme e preciosa escolhida por Deus — 1 Pedro 2:4 🙏.",
+                "Vocês também estão sendo construídos por Deus como uma casa firme — 1 Pedro 2:5 🙏.",
+                "Animem uns aos outros todos os dias, enquanto temos o dia de hoje — Hebreus 3:13 🙏.",
+                "Mantenham firme até o fim a confiança que vocês tiveram desde o começo — Hebreus 3:14 🙏.",
+                "Entrem no descanso e na paz que Deus preparou para quem tem fé — Hebreus 4:1 🙏.",
+                "Façam o possível para viver nessa paz e descanso que vêm de Deus — Hebreus 4:11 🙏.",
+                "Temos Jesus, o Filho de Deus, que intercede por nós lá no céu — Hebreus 4:14 🙏.",
+                "Ele entende as nossas fraquezas, porque passou por lutas como nós, mas venceu — Hebreus 4:15 🙏.",
+                "Vamos manter firme a nossa esperança sem desistir, pois Deus cumpre o que promete — Hebreus 10:23 🙏.",
+                "Vamos cuidar uns dos outros para incentivar o amor e as boas ações — Hebreus 10:24 🙏.",
+                "Não deixem de estar unidos, mas encorajem uns aos outros todos os dias — Hebreus 10:25 🙏.",
+                "Não joguem fora a confiança de vocês, pois ela traz uma grande recompensa — Hebreus 10:35 🙏.",
+                "Vocês precisam ter paciência e firmeza para alcançar o que Deus prometeu — Hebreus 10:36 🙏.",
+                "Quem é justo vive pela fé, e Deus se agrada de quem não desiste — Hebreus 10:38 🙏.",
+                "Nós não somos pessoas que desistem, mas que acreditam e seguem em frente — Hebreus 10:39 🙏.",
+                "Olhem sempre para Jesus, que começa e completa a nossa fé — Hebreus 12:2 🙏.",
+                "Pela alegria de nos salvar, Jesus enfrentou a cruz com coragem — Hebreus 12:2 🙏.",
+                "Lembrem-se de Jesus, que enfrentou tantas dificuldades, para que vocês não desanimem — Hebreus 12:3 🙏.",
+                "Procurem viver em paz com todos e manter o coração limpo diante de Deus — Hebreus 12:14 🙏.",
+                "Cuidem para não perder o favor de Deus nem deixar a mágoa crescer no coração — Hebreus 12:15 🙏.",
+                "Por isso, recebendo um reino que nunca abala, sejam gratos e sirvam a Deus — Hebreus 12:28 🙏.",
+                "Que o amor e a amizade verdadeira continuem sempre entre vocês — Hebreus 13:1 🙏.",
+                "Não esqueçam de receber bem as pessoas com carinho e educação — Hebreus 13:2 🙏.",
+                "Lembrem-se de quem está passando por momentos difíceis e ajudem como puderem — Hebreus 13:3 🙏.",
+                "Vivam livres da ganância e sejam felizes com o que vocês têm hoje — Hebreus 13:5 🙏.",
+                "Lembrem-se dos bons exemplos que ensinaram a palavra de Deus e sigam essa fé — Hebreus 13:7 🙏.",
+                "Vamos agradecer a Deus sempre, oferecendo louvor com os nossos lábios — Hebreus 13:15 🙏.",
+                "Que o favor e a paz de Deus estejam com todos vocês hoje e sempre — Hebreus 13:25 🙏.",
+                "Que Deus abençoe e proteja você, sorria para você e lhe dê muita paz — Números 6:24-26 🙏.",
+                "O verdadeiro amigo ama em todos os momentos e ajuda nas horas difíceis — Provérbios 17:17 🙏."
+            ];
+
+            const agora = new Date();
+            const hora = agora.getHours();
+
+            let saudacao = "Boa noite";
+            if (hora >= 5 && hora <= 11) {
+                saudacao = "Bom dia";
+            } else if (hora >= 12 && hora <= 18) {
+                saudacao = "Boa tarde";
+            }
+
+            const diaSemanaIdx = agora.getDay();
+            const diasSemana = [
+                "domingo",
+                "segunda-feira",
+                "terça-feira",
+                "quarta-feira",
+                "quinta-feira",
+                "sexta-feira",
+                "sábado"
+            ];
+            const diaAtual = diasSemana[diaSemanaIdx];
+            const ehMasculino = (diaSemanaIdx === 0 || diaSemanaIdx === 6);
+            const artigo = ehMasculino ? "seu" : "sua";
+            const adjetivo = ehMasculino ? "abençoado" : "abençoada";
+
+            const inicioAno = new Date(agora.getFullYear(), 0, 0);
+            const diaDoAno = Math.floor((agora - inicioAno) / (1000 * 60 * 60 * 24));
+            const mensagemHoje = mensagens[diaDoAno % mensagens.length];
+
+            const textoSaudacao = `${saudacao}, que ${artigo} ${diaAtual} venha ser ${adjetivo}!`;
+            saudacaoEls.forEach(el => { el.textContent = textoSaudacao; });
+            mensagemEls.forEach(el => { el.textContent = mensagemHoje; });
+        }
+
+        // ==================== INICIALIZAÇÃO ====================
+        document.addEventListener("DOMContentLoaded", () => {
+            initDailyVerseBanner();
+            initializeFilters();
+            restoreCart();
+            applyFilters();
+            renderCart();
+            resetBannerTimer();
+            setupSwipeCarousel();
+            setupInteractiveImageZoom();
+        });
+    </script>
+</body>
+</html>
