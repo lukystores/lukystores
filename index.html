@@ -61,7 +61,20 @@
         ::-webkit-scrollbar-track { background: #0a0a0a; }
         ::-webkit-scrollbar-thumb { background: #262626; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #00e676; }
-    </style>
+    
+        /* O filtro original permanece estático; somente o painel lateral é animado. */
+        #filter-panel { position: relative; }
+        #filter-panel.filters-drawer-open { position: fixed; z-index: 61; top: 0; bottom: 0; left: 0; width: min(440px, calc(100vw - 42px)); height: 100dvh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; opacity: 1; pointer-events: auto; margin: 0; border-radius: 0 24px 24px 0; box-shadow: 20px 0 70px rgba(0,0,0,.65); padding: 22px 18px max(22px, env(safe-area-inset-bottom)); }
+        #filter-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
+        #filter-drawer-backdrop.is-visible { opacity: 1; visibility: visible; }
+        #floating-filter-tab { z-index: 70; }
+        #floating-filter-tab.is-visible { transform: translateX(0) translateY(-50%); opacity: 1; pointer-events: auto; }
+        #floating-filter-tab.is-open { transform: translateX(0) translateY(-50%); }
+        #catalog-grid article { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+        #catalog-grid article:hover { transform: translateY(-4px); }
+        @media (max-width: 640px) { #filter-panel.filters-drawer-open { width: min(390px, calc(100vw - 34px)); } }
+        @media (prefers-reduced-motion: reduce) { #filter-panel, #floating-filter-tab, #filter-drawer-backdrop, #catalog-grid article { transition: none !important; } }
+</style>
 </head>
 <body class="bg-luky-bg text-white font-sans antialiased selection:bg-luky-neon selection:text-black overflow-x-hidden">
 
@@ -104,7 +117,7 @@
                         type="text"
                         id="header-search-input"
                         oninput="syncSearchInputs(this.value)"
-                        placeholder="Buscar código (#01 a #39), nome ou marca..."
+                        placeholder="Buscar produto por nome ou marca..."
                         class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-luky-muted focus:outline-none transition-colors"
                     >
                 </div>
@@ -257,9 +270,18 @@
         </div>
     </section>
 
+    <button id="floating-filter-tab" type="button" aria-label="Abrir filtros" aria-expanded="false" onclick="toggleFloatingFilters()" class="fixed left-0 top-1/2 -translate-y-1/2 z-40 -translate-x-full opacity-0 pointer-events-none bg-luky-neon text-black font-black text-[11px] tracking-widest px-3 py-5 rounded-r-xl shadow-xl transition-all duration-300 ease-out [writing-mode:vertical-rl]">
+        <i class="fa-solid fa-sliders mb-2"></i> FILTROS
+    </button>
+    <div id="filter-drawer-backdrop" aria-hidden="true" onclick="closeFloatingFilters()"></div>
+
     <!-- ==================== BUSCA E FILTROS DINÂMICOS ==================== -->
     <section id="vitrine" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4">
-        <div class="bg-luky-card border border-luky-border rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+        <div id="filter-panel" class="bg-luky-card border border-luky-border rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div id="filter-drawer-heading" class="hidden items-center justify-between gap-3 pb-3 border-b border-luky-border">
+                <div class="flex items-center gap-2 text-luky-neon font-black uppercase tracking-wider text-sm"><i class="fa-solid fa-sliders"></i> Filtrar produtos</div>
+                <button type="button" onclick="closeFloatingFilters()" aria-label="Fechar filtros" class="w-9 h-9 rounded-xl bg-luky-bg border border-luky-border text-white hover:text-luky-neon"><i class="fa-solid fa-xmark"></i></button>
+            </div>
 
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-luky-muted text-sm"></i>
@@ -267,7 +289,7 @@
                     type="text"
                     id="search-input"
                     oninput="syncSearchInputs(this.value)"
-                    placeholder="Buscar por código (#01 a #39), nome ou marca (Lacoste, Nike, Prada, High, Hugo Boss)..."
+                    placeholder="Buscar produto por nome, marca ou categoria..."
                     class="w-full bg-luky-bg border border-luky-border focus:border-luky-neon rounded-2xl pl-11 pr-4 py-3 text-sm text-white placeholder-luky-muted focus:outline-none transition-colors"
                 >
             </div>
@@ -345,16 +367,16 @@
             <div class="w-16 h-16 rounded-2xl bg-luky-bg border border-luky-border flex items-center justify-center mx-auto mb-4 text-luky-neon text-2xl">
                 <i class="fa-solid fa-shirt"></i>
             </div>
-            <h3 class="font-display text-2xl font-bold uppercase text-white">Nenhum código encontrado</h3>
+            <h3 class="font-display text-2xl font-bold uppercase text-white">Nenhum produto encontrado</h3>
             <p class="text-luky-muted text-sm mt-1 max-w-md mx-auto">
-                Não encontramos códigos com essa combinação de filtros no momento.
+                Não encontramos produtos com essa combinação de filtros no momento.
             </p>
             <button
                 type="button"
                 onclick="resetAllFilters()"
                 class="mt-5 bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-2xl transition-colors cursor-pointer"
             >
-                Ver Todos os 37 Códigos
+                Ver Todos os 37 Produtos
             </button>
         </div>
     </main>
@@ -470,7 +492,7 @@
 
                     <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-3 text-xs text-zinc-200 leading-relaxed">
                         <p>
-                            <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Compra 100% Segura:</strong> O único valor pago antecipadamente é a <strong class="text-white">taxa de deslocamento do motoboy</strong>. O valor dos códigos você paga <strong class="text-luky-neon">somente na entrega, quando estiver com o pedido em mãos</strong>.
+                            <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Compra 100% Segura:</strong> O único valor pago antecipadamente é a <strong class="text-white">taxa de deslocamento do motoboy</strong>. O valor dos produtos você paga <strong class="text-luky-neon">somente na entrega, quando estiver com o pedido em mãos</strong>.
                         </p>
                     </div>
                 </div>
@@ -484,14 +506,14 @@
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">FORMAS DE PAGAMENTO</h3>
                     </div>
                     <p class="text-sm text-zinc-300 leading-relaxed">
-                        <strong class="text-luky-neon">Compra sem risco:</strong> O valor dos códigos é pago <strong class="text-white">somente no ato da entrega ou retirada, com o produto em mãos</strong>. Para entregas via motoboy, cobramos antecipadamente apenas a <strong class="text-luky-neon">taxa de deslocamento</strong>:
+                        <strong class="text-luky-neon">Compra sem risco:</strong> você pode pagar no ato da entrega ou retirada, com os produtos em mãos. Se preferir, também pode antecipar o pagamento pelo Pix diretamente nesta página. Para cartão virtual antecipado, solicite pelo WhatsApp. Para entregas via motoboy, a taxa de deslocamento é combinada separadamente:
                     </p>
                     <div class="space-y-2 pt-2 border-t border-luky-border/70 text-sm">
                         <p class="text-white">
-                            <strong class="text-luky-neon">• Pix ou Dinheiro:</strong> Valor normal da vitrine (sem acréscimo).
+                            <strong class="text-luky-neon">• Pix ou Dinheiro:</strong> Sem acréscimo. O Pix pode ser pago antecipadamente, se o cliente preferir, ou no ato da entrega/retirada.
                         </p>
                         <p class="text-white">
-                            <strong class="text-luky-neon">• Cartão de Crédito ou Débito:</strong> Acréscimo de 8% sobre o total, com parcelamento em até <strong class="text-white">3x</strong>.
+                            <strong class="text-luky-neon">• Cartão de Crédito ou Débito:</strong> disponível presencialmente ou virtualmente mediante solicitação pelo WhatsApp, com acréscimo de 8% somente sobre o valor dos produtos (sem frete), em até <strong class="text-white">3x</strong>.
                         </p>
                     </div>
                 </div>
@@ -516,7 +538,7 @@
                         </p>
                     </div>
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed bg-luky-card border border-luky-neon/40 rounded-xl p-3.5">
-                        <strong class="text-luky-neon">ATENÇÃO: NÃO REMOVA AS ETIQUETAS!</strong> Para a realização de trocas ou devoluções, os códigos devem estar com todas as etiquetas conforme enviadas.
+                        <strong class="text-luky-neon">ATENÇÃO: NÃO REMOVA AS ETIQUETAS!</strong> Para a realização de trocas ou devoluções, os produtos devem estar com todas as etiquetas conforme enviadas.
                     </p>
                 </div>
 
@@ -617,9 +639,9 @@
                     </div>
                     <div>
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white leading-tight">
-                            Código Adicionado!
+                            Produto Adicionado!
                         </h3>
-                        <p class="text-[11px] text-luky-neon font-bold">Código reservado na sua sacola</p>
+                        <p class="text-[11px] text-luky-neon font-bold">Produto reservado na sua sacola</p>
                     </div>
                 </div>
                 <button
@@ -1016,8 +1038,9 @@
                     <!-- 3. Formas de Pagamento -->
                     <div class="space-y-2">
                         <label for="input-payment-method" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-muted block">
-                            3. Forma de Pagamento (Pague na entrega/retirada)
+                            3. Forma de Pagamento
                         </label>
+                        <p class="text-[11px] leading-relaxed text-luky-muted">Você pode pagar na entrega ou retirada. Se preferir antecipar, o Pix também está disponível pelo site. Para pagamento antecipado com cartão virtual, solicite pelo WhatsApp. O cartão presencial ou virtual tem acréscimo de 8% somente sobre os produtos, sem incluir o frete, em até 3 vezes.</p>
                         <div class="relative">
                             <select
                                 id="input-payment-method"
@@ -1066,7 +1089,7 @@
             <div id="cart-checkout-footer" class="p-4 sm:p-5 bg-luky-bg border-t border-luky-border space-y-3 shrink-0">
                 <div class="space-y-1 text-xs">
                     <div class="flex justify-between text-luky-muted">
-                        <span>Subtotal (<span id="cart-total-items">0</span> códigos)</span>
+                        <span>Subtotal (<span id="cart-total-items">0</span> produtos)</span>
                         <span id="cart-subtotal-val">R$ 0,00</span>
                     </div>
                     <div id="cart-shipping-row" class="flex justify-between text-luky-muted">
@@ -1084,7 +1107,7 @@
                 </div>
 
                 <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-2.5 text-[11px] text-zinc-200 leading-snug">
-                    <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento Seguro:</strong> O único valor cobrado antes é o <strong class="text-white">deslocamento do motoboy</strong>. Você paga pelos códigos <strong class="text-luky-neon">somente quando estiver com eles em mãos</strong>.
+                    <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento Seguro:</strong> você escolhe: pague na entrega/retirada ou, se preferir, antecipe pelo Pix. O pagamento antecipado é opcional.
                 </div>
 
                 <button
@@ -1097,6 +1120,62 @@
                 </button>
             </div>
         </aside>
+    </div>
+
+    <!-- ==================== MODAL DE PAGAMENTO PIX ANTECIPADO ==================== -->
+    <div id="pix-choice-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this) closePixChoiceModal()">
+        <div class="w-full max-w-md rounded-3xl border border-luky-border bg-luky-card p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-black uppercase tracking-widest text-luky-neon">LukyStore • Pagamento</span>
+                <button type="button" onclick="closePixChoiceModal()" aria-label="Fechar" class="w-9 h-9 rounded-full bg-luky-bg text-luky-muted hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-white">Deseja pagar antes?</h3>
+            <p class="text-sm text-luky-muted mt-2">O pagamento antecipado é opcional. Você também pode pagar no ato da entrega ou retirada, com o produto em mãos.</p>
+            <div class="grid gap-2 mt-5">
+                <button type="button" onclick="openPixPaymentModal()" class="w-full rounded-xl bg-luky-neon hover:bg-luky-neonHover px-4 py-3.5 text-sm font-black text-black transition">
+                    <i class="fa-solid fa-qrcode mr-2"></i> Sim, quero pagar antes pelo Pix
+                </button>
+                <button type="button" onclick="continuePixOnDelivery()" class="w-full rounded-xl border border-luky-border bg-luky-bg px-4 py-3.5 text-sm font-bold text-white hover:border-luky-neon transition">
+                    Não, pagar na entrega/retirada
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pix-payment-modal" class="hidden fixed inset-0 z-[95] bg-black/85 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closePixPaymentModal()">
+        <div class="w-full max-w-md rounded-3xl border border-luky-border bg-luky-card p-5 sm:p-6 shadow-2xl my-auto">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-black uppercase tracking-widest text-luky-neon">Pagamento via Pix</span>
+                <button type="button" onclick="closePixPaymentModal()" aria-label="Fechar" class="w-9 h-9 rounded-full bg-luky-bg text-luky-muted hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-sm text-luky-muted">Escaneie o QR Code ou copie o código Pix. Confira o valor total do pedido na sacola e informe esse valor no aplicativo do seu banco, se solicitado.</p>
+            <div class="my-4 rounded-2xl bg-white p-3 flex justify-center">
+                <img src="pix-lukystore.jpeg" alt="QR Code Pix da LukyStore" class="w-full max-w-[260px] aspect-square object-contain" onerror="this.alt='Imagem do QR Code não encontrada. Confira se pix-lukystore.jpeg foi enviado ao GitHub.'; this.style.minHeight='180px';">
+            </div>
+            <div class="rounded-xl border border-luky-border bg-luky-bg p-3">
+                <p class="text-[10px] font-extrabold uppercase tracking-widest text-luky-muted mb-2">Pix copia e cola</p>
+                <p class="text-[11px] leading-relaxed text-zinc-300 break-all" id="pix-copy-code">00020126590014BR.GOV.BCB.PIX0114+55199944873300219PAGAMENTO LUKYSTORE5204000053039865802BR5925LUKAS HENRIQUE PEREIRA DA6009SAO PAULO622605226RA3z6qaWMvilA0aCdnXWS630419FE</p>
+                <button type="button" onclick="copyPixCode()" class="mt-3 w-full rounded-xl border border-luky-neon/50 px-3 py-2.5 text-xs font-extrabold text-luky-neon hover:bg-luky-neon/10">
+                    <i class="fa-regular fa-copy mr-2"></i> Copiar código Pix
+                </button>
+            </div>
+            <p class="text-xs text-luky-muted mt-4 text-center">Depois de realizar o pagamento, continue para enviar seu pedido pelo WhatsApp.</p>
+            <button type="button" onclick="showPixPaymentConfirmation()" class="mt-3 w-full rounded-xl bg-luky-neon px-4 py-3.5 text-sm font-black text-black hover:bg-luky-neonHover">
+                Já realizei o pagamento
+            </button>
+        </div>
+    </div>
+
+    <div id="pix-confirmation-modal" class="hidden fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this) closePixConfirmationModal()">
+        <div class="w-full max-w-md rounded-3xl border border-luky-border bg-luky-card p-6 shadow-2xl text-center">
+            <div class="w-14 h-14 rounded-full bg-luky-neon/10 text-luky-neon flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-solid fa-circle-question"></i></div>
+            <h3 class="font-display text-xl font-extrabold text-white">Você concluiu o pagamento?</h3>
+            <p class="text-sm text-luky-muted mt-2">Ao continuar, seu pedido será enviado pelo WhatsApp para conferência. Envie também o comprovante do Pix. A confirmação do recebimento será feita pela LukyStore.</p>
+            <button type="button" onclick="sendPixPaidOrderToWhatsApp()" class="mt-5 w-full rounded-xl bg-luky-neon px-4 py-3.5 text-sm font-black text-black hover:bg-luky-neonHover">
+                Se sim, enviar pedido pelo WhatsApp
+            </button>
+            <button type="button" onclick="closePixConfirmationModal()" class="mt-2 w-full rounded-xl border border-luky-border px-4 py-3 text-xs font-bold text-luky-muted hover:text-white">Voltar</button>
+        </div>
     </div>
 
     <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
@@ -1352,7 +1431,6 @@
                 const matchSize = activeSize === "Todos" || item.size === activeSize;
                 const matchPromo = activePriceSort !== "promo" || Boolean(item.promo);
                 const matchSearch = !query ||
-                    item.code.includes(query) ||
                     item.name.toLowerCase().includes(query) ||
                     item.brand.toLowerCase().includes(query) ||
                     item.category.toLowerCase().includes(query);
@@ -1408,9 +1486,9 @@
                     if (emptyDesc) emptyDesc.textContent = "No momento não temos produtos em promoção. Fique de olho no nosso Instagram @luky.stores para as próximas novidades!";
                     if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Produtos";
                 } else {
-                    if (emptyTitle) emptyTitle.textContent = "Nenhum código encontrado";
-                    if (emptyDesc) emptyDesc.textContent = "Não encontramos códigos com essa combinação de filtros no momento.";
-                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Códigos";
+                    if (emptyTitle) emptyTitle.textContent = "Nenhum produto encontrado";
+                    if (emptyDesc) emptyDesc.textContent = "Não encontramos produtos com essa combinação de filtros no momento.";
+                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Produtos";
                 }
                 emptyBox.classList.remove("hidden");
                 return;
@@ -1508,7 +1586,7 @@
             if (!product) return;
 
             if (cartCodes.includes(code)) {
-                showToast(`Código #${code} já está reservado na sua sacola!`);
+                showToast(`${product.name} já está na sua sacola!`);
                 openPostAddModal(product);
                 return;
             }
@@ -1517,7 +1595,7 @@
             persistCart();
             applyFilters();
             renderCart();
-            showToast(`#${code} ${product.name} adicionado à sacola!`);
+            showToast(`${product.name} adicionado à sacola!`);
             openPostAddModal(product);
         }
 
@@ -1539,10 +1617,7 @@
                 >
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <span class="bg-luky-neon/15 text-luky-neon text-[10px] font-black px-2 py-0.5 rounded-md">
-                            #${product.code}
-                        </span>
-                        <span class="text-[11px] font-bold text-luky-muted">Tam: ${product.size}</span>
+                        <span class="text-[11px] font-bold text-luky-muted">Tamanho: ${product.size}</span>
                     </div>
                     <h4 class="text-sm font-bold text-white truncate mt-1">${product.name}</h4>
                     <p class="text-[11px] text-luky-muted">${product.brand} • ${product.category}</p>
@@ -2184,7 +2259,8 @@
 
             const baseTotal = +(subtotal + shippingCost).toFixed(2);
             const isCard = paymentMode === "cartao";
-            const cardSurcharge = isCard ? +(baseTotal * CARD_SURCHARGE_RATE).toFixed(2) : 0;
+            // O acréscimo de 8% incide somente sobre os produtos, nunca sobre o frete.
+            const cardSurcharge = isCard ? +(subtotal * CARD_SURCHARGE_RATE).toFixed(2) : 0;
             const grandTotal = +(baseTotal + cardSurcharge).toFixed(2);
 
             return {
@@ -2424,7 +2500,71 @@
             document.getElementById("cart-grand-total").textContent = formatMoney(totals.grandTotal);
         }
 
-        function sendOrderToWhatsApp() {
+        let pixAdvanceMode = null;
+
+        function showFlexModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove("hidden");
+            el.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function hideFlexModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add("hidden");
+            el.classList.remove("flex");
+            if (["pix-choice-modal", "pix-payment-modal", "pix-confirmation-modal"].every(mid => document.getElementById(mid).classList.contains("hidden"))) {
+                document.body.style.overflow = "";
+            }
+        }
+
+        function closePixChoiceModal() { hideFlexModal("pix-choice-modal"); }
+        function closePixPaymentModal() { hideFlexModal("pix-payment-modal"); }
+        function closePixConfirmationModal() { hideFlexModal("pix-confirmation-modal"); }
+
+        function openPixPaymentModal() {
+            closePixChoiceModal();
+            pixAdvanceMode = "advance";
+            showFlexModal("pix-payment-modal");
+        }
+
+        function continuePixOnDelivery() {
+            closePixChoiceModal();
+            pixAdvanceMode = "delivery";
+            sendOrderToWhatsApp("delivery");
+        }
+
+        async function copyPixCode() {
+            const code = document.getElementById("pix-copy-code").textContent.trim();
+            try {
+                await navigator.clipboard.writeText(code);
+                showToast("Código Pix copiado!");
+            } catch (error) {
+                const temp = document.createElement("textarea");
+                temp.value = code;
+                temp.style.position = "fixed";
+                temp.style.opacity = "0";
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                temp.remove();
+                showToast("Código Pix copiado!");
+            }
+        }
+
+        function showPixPaymentConfirmation() {
+            closePixPaymentModal();
+            showFlexModal("pix-confirmation-modal");
+        }
+
+        function sendPixPaidOrderToWhatsApp() {
+            closePixConfirmationModal();
+            sendOrderToWhatsApp("advance");
+        }
+
+        function sendOrderToWhatsApp(pixFlow = null) {
             if (cartCodes.length === 0) return;
 
             const customerNameInput = document.getElementById("input-customer-name");
@@ -2543,6 +2683,21 @@
 `;
             }
             msg += `*TOTAL FINAL:* *${formatMoney(totals.grandTotal)}*`;
+
+            if (paymentMode === "pix" && !pixFlow) {
+                showFlexModal("pix-choice-modal");
+                return;
+            }
+            if (paymentMode === "pix" && pixFlow === "advance") {
+                msg += `
+
+*Pagamento informado:* Cliente informa que realizou Pix antecipado.
+*Conferência:* Aguardando envio do comprovante e confirmação do recebimento pela LukyStore.`;
+            } else if (paymentMode === "pix" && pixFlow === "delivery") {
+                msg += `
+
+*Pagamento:* Pix no ato da entrega ou retirada.`;
+            }
 
             const url = `https://wa.me/${STORE_WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
             window.open(url, "_blank", "noopener,noreferrer");
@@ -3064,6 +3219,59 @@
             setupSwipeCarousel();
             setupInteractiveImageZoom();
         });
-    </script>
+    
+        // Filtros flutuantes: recolhe ao sair da área inicial e permite reabrir a qualquer momento.
+        let filtersManuallyOpen = false;
+        let initialFiltersVisible = true;
+        const filterPanel = document.getElementById("filter-panel");
+        function updateFloatingFilters() {
+            const panel = document.getElementById("filter-panel");
+            const tab = document.getElementById("floating-filter-tab");
+            const backdrop = document.getElementById("filter-drawer-backdrop");
+            const heading = document.getElementById("filter-drawer-heading");
+            if (!panel || !tab || !backdrop) return;
+            panel.classList.toggle("filters-drawer-open", filtersManuallyOpen);
+            tab.classList.toggle("is-visible", !initialFiltersVisible || filtersManuallyOpen);
+            tab.classList.toggle("is-open", filtersManuallyOpen);
+            backdrop.classList.toggle("is-visible", filtersManuallyOpen);
+            if (heading) heading.classList.toggle("hidden", !filtersManuallyOpen);
+            if (heading) heading.classList.toggle("flex", filtersManuallyOpen);
+            tab.setAttribute("aria-expanded", String(filtersManuallyOpen));
+            tab.setAttribute("aria-label", filtersManuallyOpen ? "Fechar filtros" : "Abrir filtros");
+            document.body.style.overflow = filtersManuallyOpen ? "hidden" : "";
+        }
+        function toggleFloatingFilters() {
+            if (filtersManuallyOpen) closeFloatingFilters();
+            else {
+                filtersManuallyOpen = true;
+                updateFloatingFilters();
+            }
+        }
+        function closeFloatingFilters() {
+            filtersManuallyOpen = false;
+            updateFloatingFilters();
+        }
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && filtersManuallyOpen) closeFloatingFilters();
+        });
+        if (filterPanel && "IntersectionObserver" in window) {
+            const filterVisibilityObserver = new IntersectionObserver((entries) => {
+                if (filtersManuallyOpen) return;
+                initialFiltersVisible = entries[0].isIntersecting;
+                updateFloatingFilters();
+            }, { threshold: 0 });
+            filterVisibilityObserver.observe(filterPanel);
+        } else {
+            window.addEventListener("scroll", () => {
+                if (!filterPanel || filtersManuallyOpen) return;
+                const rect = filterPanel.getBoundingClientRect();
+                initialFiltersVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+                updateFloatingFilters();
+            }, { passive: true });
+        }
+        window.addEventListener("resize", updateFloatingFilters);
+        updateFloatingFilters();
+
+</script>
 </body>
 </html>
