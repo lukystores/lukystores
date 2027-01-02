@@ -6,44 +6,7 @@
     <title>LukyStore | Catálogo Oficial</title>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com">
-        // Filtros laterais: recolhe ao sair da área inicial e pode ser reaberto pela aba lateral.
-        let filtersManuallyOpen = false;
-        let filterPanelDocumentBottom = 0;
-        function updateFloatingFilters() {
-            const panel = document.getElementById("filter-panel");
-            const tab = document.getElementById("floating-filter-tab");
-            const backdrop = document.getElementById("filter-drawer-backdrop");
-            const heading = document.getElementById("filter-drawer-heading");
-            if (!panel || !tab || !backdrop) return;
-            const cartOpen = !document.getElementById("cart-backdrop")?.classList.contains("hidden");
-            if (cartOpen && filtersManuallyOpen) filtersManuallyOpen = false;
-            const shouldCollapse = window.scrollY >= filterPanelDocumentBottom && !filtersManuallyOpen;
-            panel.classList.toggle("filters-collapsed", shouldCollapse);
-            panel.classList.toggle("filters-drawer-open", filtersManuallyOpen && !cartOpen);
-            tab.classList.toggle("is-visible", !cartOpen && (shouldCollapse || filtersManuallyOpen));
-            tab.classList.toggle("is-open", filtersManuallyOpen && !cartOpen);
-            backdrop.classList.toggle("is-visible", filtersManuallyOpen && !cartOpen);
-            if (heading) { heading.classList.toggle("hidden", !filtersManuallyOpen || cartOpen); heading.classList.toggle("flex", filtersManuallyOpen && !cartOpen); }
-            tab.setAttribute("aria-expanded", String(filtersManuallyOpen && !cartOpen));
-            tab.setAttribute("aria-label", filtersManuallyOpen ? "Fechar filtros" : "Abrir filtros");
-        }
-        function toggleFloatingFilters() {
-            if (document.body.classList.contains("cart-is-open")) return;
-            filtersManuallyOpen = !filtersManuallyOpen;
-            updateFloatingFilters();
-        }
-        function closeFloatingFilters() { filtersManuallyOpen = false; updateFloatingFilters(); }
-        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && filtersManuallyOpen) closeFloatingFilters(); });
-        window.addEventListener("scroll", updateFloatingFilters, { passive: true });
-        window.addEventListener("resize", updateFloatingFilters);
-        document.addEventListener("DOMContentLoaded", () => {
-            const panel = document.getElementById("filter-panel");
-            filterPanelDocumentBottom = panel ? panel.getBoundingClientRect().bottom + window.scrollY : 0;
-            updateFloatingFilters();
-        });
-
-</script>
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,44 +39,7 @@
                 }
             }
         }
-    
-        // Filtros laterais: recolhe ao sair da área inicial e pode ser reaberto pela aba lateral.
-        let filtersManuallyOpen = false;
-        let filterPanelDocumentBottom = 0;
-        function updateFloatingFilters() {
-            const panel = document.getElementById("filter-panel");
-            const tab = document.getElementById("floating-filter-tab");
-            const backdrop = document.getElementById("filter-drawer-backdrop");
-            const heading = document.getElementById("filter-drawer-heading");
-            if (!panel || !tab || !backdrop) return;
-            const cartOpen = !document.getElementById("cart-backdrop")?.classList.contains("hidden");
-            if (cartOpen && filtersManuallyOpen) filtersManuallyOpen = false;
-            const shouldCollapse = window.scrollY >= filterPanelDocumentBottom && !filtersManuallyOpen;
-            panel.classList.toggle("filters-collapsed", shouldCollapse);
-            panel.classList.toggle("filters-drawer-open", filtersManuallyOpen && !cartOpen);
-            tab.classList.toggle("is-visible", !cartOpen && (shouldCollapse || filtersManuallyOpen));
-            tab.classList.toggle("is-open", filtersManuallyOpen && !cartOpen);
-            backdrop.classList.toggle("is-visible", filtersManuallyOpen && !cartOpen);
-            if (heading) { heading.classList.toggle("hidden", !filtersManuallyOpen || cartOpen); heading.classList.toggle("flex", filtersManuallyOpen && !cartOpen); }
-            tab.setAttribute("aria-expanded", String(filtersManuallyOpen && !cartOpen));
-            tab.setAttribute("aria-label", filtersManuallyOpen ? "Fechar filtros" : "Abrir filtros");
-        }
-        function toggleFloatingFilters() {
-            if (document.body.classList.contains("cart-is-open")) return;
-            filtersManuallyOpen = !filtersManuallyOpen;
-            updateFloatingFilters();
-        }
-        function closeFloatingFilters() { filtersManuallyOpen = false; updateFloatingFilters(); }
-        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && filtersManuallyOpen) closeFloatingFilters(); });
-        window.addEventListener("scroll", updateFloatingFilters, { passive: true });
-        window.addEventListener("resize", updateFloatingFilters);
-        document.addEventListener("DOMContentLoaded", () => {
-            const panel = document.getElementById("filter-panel");
-            filterPanelDocumentBottom = panel ? panel.getBoundingClientRect().bottom + window.scrollY : 0;
-            updateFloatingFilters();
-        });
-
-</script>
+    </script>
 
     <style>
         html, body {
@@ -136,19 +62,18 @@
         ::-webkit-scrollbar-thumb { background: #262626; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #00e676; }
     
-        /* Filtros retráteis: painel desliza para fora da tela ao rolar */
-        #filter-panel { position: relative; transition: transform .48s cubic-bezier(.22,.8,.25,1), opacity .35s ease, margin .48s ease; will-change: transform; }
-        #filter-panel.filters-collapsed { transform: translateX(calc(-100% - 32px)); opacity: 0; pointer-events: none; margin-bottom: -230px; }
-        #filter-panel.filters-drawer-open { position: fixed; z-index: 61; top: 0; bottom: 0; left: 0; width: min(440px, calc(100vw - 42px)); height: 100dvh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; transform: translateX(0); opacity: 1; pointer-events: auto; margin: 0; border-radius: 0 24px 24px 0; box-shadow: 20px 0 70px rgba(0,0,0,.65); padding: 22px 18px max(22px, env(safe-area-inset-bottom)); }
-        #filter-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+        /* O filtro original permanece estático; somente o painel lateral é animado. */
+        #filter-panel { position: relative; }
+        #filter-panel.filters-drawer-open { position: fixed; z-index: 61; top: 0; bottom: 0; left: 0; width: min(440px, calc(100vw - 42px)); height: 100dvh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; opacity: 1; pointer-events: auto; margin: 0; border-radius: 0 24px 24px 0; box-shadow: 20px 0 70px rgba(0,0,0,.65); padding: 22px 18px max(22px, env(safe-area-inset-bottom)); }
+        #filter-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
         #filter-drawer-backdrop.is-visible { opacity: 1; visibility: visible; }
         #floating-filter-tab { z-index: 70; }
         #floating-filter-tab.is-visible { transform: translateX(0) translateY(-50%); opacity: 1; pointer-events: auto; }
         #floating-filter-tab.is-open { transform: translateX(0) translateY(-50%); }
-
-        body.cart-is-open #floating-filter-tab,
-        body.cart-is-open #filter-drawer-backdrop { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-        body.cart-is-open #filter-panel { pointer-events: none !important; }
+        #catalog-grid article { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+        #catalog-grid article:hover { transform: translateY(-4px); }
+        @media (max-width: 640px) { #filter-panel.filters-drawer-open { width: min(390px, calc(100vw - 34px)); } }
+        @media (prefers-reduced-motion: reduce) { #filter-panel, #floating-filter-tab, #filter-drawer-backdrop, #catalog-grid article { transition: none !important; } }
 </style>
 </head>
 <body class="bg-luky-bg text-white font-sans antialiased selection:bg-luky-neon selection:text-black overflow-x-hidden">
@@ -192,7 +117,7 @@
                         type="text"
                         id="header-search-input"
                         oninput="syncSearchInputs(this.value)"
-                        placeholder="Buscar código (#01 a #39), nome ou marca..."
+                        placeholder="Buscar produto por nome ou marca..."
                         class="w-full bg-luky-card border border-luky-border focus:border-luky-neon rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-luky-muted focus:outline-none transition-colors"
                     >
                 </div>
@@ -345,7 +270,7 @@
         </div>
     </section>
 
-    <button id="floating-filter-tab" type="button" aria-label="Abrir filtros" aria-expanded="false" onclick="toggleFloatingFilters()" class="fixed left-0 top-1/2 -translate-y-1/2 z-40 -translate-x-full opacity-0 pointer-events-none bg-luky-neon text-black font-black text-[11px] tracking-widest px-3 py-5 rounded-r-xl shadow-xl transition-all duration-500 [writing-mode:vertical-rl] rotate-180">
+    <button id="floating-filter-tab" type="button" aria-label="Abrir filtros" aria-expanded="false" onclick="toggleFloatingFilters()" class="fixed left-0 top-1/2 -translate-y-1/2 z-40 -translate-x-full opacity-0 pointer-events-none bg-luky-neon text-black font-black text-[11px] tracking-widest px-3 py-5 rounded-r-xl shadow-xl transition-all duration-300 ease-out [writing-mode:vertical-rl]">
         <i class="fa-solid fa-sliders mb-2"></i> FILTROS
     </button>
     <div id="filter-drawer-backdrop" aria-hidden="true" onclick="closeFloatingFilters()"></div>
@@ -442,16 +367,16 @@
             <div class="w-16 h-16 rounded-2xl bg-luky-bg border border-luky-border flex items-center justify-center mx-auto mb-4 text-luky-neon text-2xl">
                 <i class="fa-solid fa-shirt"></i>
             </div>
-            <h3 class="font-display text-2xl font-bold uppercase text-white">Nenhum código encontrado</h3>
+            <h3 class="font-display text-2xl font-bold uppercase text-white">Nenhum produto encontrado</h3>
             <p class="text-luky-muted text-sm mt-1 max-w-md mx-auto">
-                Não encontramos códigos com essa combinação de filtros no momento.
+                Não encontramos produtos com essa combinação de filtros no momento.
             </p>
             <button
                 type="button"
                 onclick="resetAllFilters()"
                 class="mt-5 bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-2xl transition-colors cursor-pointer"
             >
-                Ver Todos os 37 Códigos
+                Ver Todos os 37 Produtos
             </button>
         </div>
     </main>
@@ -567,7 +492,7 @@
 
                     <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-3 text-xs text-zinc-200 leading-relaxed">
                         <p>
-                            <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Compra 100% Segura:</strong> O único valor pago antecipadamente é a <strong class="text-white">taxa de deslocamento do motoboy</strong>. O valor dos códigos você paga <strong class="text-luky-neon">somente na entrega, quando estiver com o pedido em mãos</strong>.
+                            <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Compra 100% Segura:</strong> O único valor pago antecipadamente é a <strong class="text-white">taxa de deslocamento do motoboy</strong>. O valor dos produtos você paga <strong class="text-luky-neon">somente na entrega, quando estiver com o pedido em mãos</strong>.
                         </p>
                     </div>
                 </div>
@@ -581,7 +506,7 @@
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">FORMAS DE PAGAMENTO</h3>
                     </div>
                     <p class="text-sm text-zinc-300 leading-relaxed">
-                        <strong class="text-luky-neon">Compra sem risco:</strong> O valor dos códigos é pago <strong class="text-white">somente no ato da entrega ou retirada, com o produto em mãos</strong>. Para entregas via motoboy, cobramos antecipadamente apenas a <strong class="text-luky-neon">taxa de deslocamento</strong>:
+                        <strong class="text-luky-neon">Compra sem risco:</strong> O valor dos produtos é pago <strong class="text-white">somente no ato da entrega ou retirada, com o produto em mãos</strong>. Para entregas via motoboy, cobramos antecipadamente apenas a <strong class="text-luky-neon">taxa de deslocamento</strong>:
                     </p>
                     <div class="space-y-2 pt-2 border-t border-luky-border/70 text-sm">
                         <p class="text-white">
@@ -613,7 +538,7 @@
                         </p>
                     </div>
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed bg-luky-card border border-luky-neon/40 rounded-xl p-3.5">
-                        <strong class="text-luky-neon">ATENÇÃO: NÃO REMOVA AS ETIQUETAS!</strong> Para a realização de trocas ou devoluções, os códigos devem estar com todas as etiquetas conforme enviadas.
+                        <strong class="text-luky-neon">ATENÇÃO: NÃO REMOVA AS ETIQUETAS!</strong> Para a realização de trocas ou devoluções, os produtos devem estar com todas as etiquetas conforme enviadas.
                     </p>
                 </div>
 
@@ -714,9 +639,9 @@
                     </div>
                     <div>
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white leading-tight">
-                            Código Adicionado!
+                            Produto Adicionado!
                         </h3>
-                        <p class="text-[11px] text-luky-neon font-bold">Código reservado na sua sacola</p>
+                        <p class="text-[11px] text-luky-neon font-bold">Produto reservado na sua sacola</p>
                     </div>
                 </div>
                 <button
@@ -1163,7 +1088,7 @@
             <div id="cart-checkout-footer" class="p-4 sm:p-5 bg-luky-bg border-t border-luky-border space-y-3 shrink-0">
                 <div class="space-y-1 text-xs">
                     <div class="flex justify-between text-luky-muted">
-                        <span>Subtotal (<span id="cart-total-items">0</span> códigos)</span>
+                        <span>Subtotal (<span id="cart-total-items">0</span> produtos)</span>
                         <span id="cart-subtotal-val">R$ 0,00</span>
                     </div>
                     <div id="cart-shipping-row" class="flex justify-between text-luky-muted">
@@ -1181,7 +1106,7 @@
                 </div>
 
                 <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-2.5 text-[11px] text-zinc-200 leading-snug">
-                    <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento Seguro:</strong> O único valor cobrado antes é o <strong class="text-white">deslocamento do motoboy</strong>. Você paga pelos códigos <strong class="text-luky-neon">somente quando estiver com eles em mãos</strong>.
+                    <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento Seguro:</strong> O único valor cobrado antes é o <strong class="text-white">deslocamento do motoboy</strong>. Você paga pelos produtos <strong class="text-luky-neon">somente quando estiver com eles em mãos</strong>.
                 </div>
 
                 <button
@@ -1189,13 +1114,11 @@
                     onclick="sendOrderToWhatsApp()"
                     class="w-full py-3.5 px-5 rounded-2xl bg-luky-neon hover:bg-luky-neonHover text-black font-black text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-luky-neon/25 transition-all cursor-pointer active:scale-95"
                 >
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
                     <span>Finalizar Pedido</span>
                 </button>
             </div>
         </aside>
     </div>
-
 
     <!-- ==================== MODAL PIX LUKYSTORE ==================== -->
     <div id="pix-payment-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="if(event.target===this) closePixPaymentModal()">
@@ -1318,6 +1241,12 @@
             { code: "38", name: "Short Diesel Industry Bege", brand: "Diesel", category: "Shorts", size: "GG", price: 25.90, image: "./lukystorecamisetas3/IMG_1007.jpg" },
             { code: "39", name: "Short Boss Preto", brand: "Hugo Boss", category: "Shorts", size: "M", price: 25.90, image: "./lukystorecamisetas3/IMG_1005.jpg" }
         ];
+
+        // Mantém os códigos sempre sequenciais após qualquer remoção no catálogo.
+        // A ordem dos produtos define os códigos: 1, 2, 3...
+        CATALOG.forEach((product, index) => {
+            product.code = String(index + 1);
+        });
 
         // Estado Global
         let activeCategory = "Todos";
@@ -1494,7 +1423,6 @@
                 const matchSize = activeSize === "Todos" || item.size === activeSize;
                 const matchPromo = activePriceSort !== "promo" || Boolean(item.promo);
                 const matchSearch = !query ||
-                    item.code.includes(query) ||
                     item.name.toLowerCase().includes(query) ||
                     item.brand.toLowerCase().includes(query) ||
                     item.category.toLowerCase().includes(query);
@@ -1550,9 +1478,9 @@
                     if (emptyDesc) emptyDesc.textContent = "No momento não temos produtos em promoção. Fique de olho no nosso Instagram @luky.stores para as próximas novidades!";
                     if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Produtos";
                 } else {
-                    if (emptyTitle) emptyTitle.textContent = "Nenhum código encontrado";
-                    if (emptyDesc) emptyDesc.textContent = "Não encontramos códigos com essa combinação de filtros no momento.";
-                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Códigos";
+                    if (emptyTitle) emptyTitle.textContent = "Nenhum produto encontrado";
+                    if (emptyDesc) emptyDesc.textContent = "Não encontramos produtos com essa combinação de filtros no momento.";
+                    if (emptyBtn) emptyBtn.textContent = "Ver Todos os 37 Produtos";
                 }
                 emptyBox.classList.remove("hidden");
                 return;
@@ -1650,7 +1578,7 @@
             if (!product) return;
 
             if (cartCodes.includes(code)) {
-                showToast(`Código #${code} já está reservado na sua sacola!`);
+                showToast(`${product.name} já está na sua sacola!`);
                 openPostAddModal(product);
                 return;
             }
@@ -1659,7 +1587,7 @@
             persistCart();
             applyFilters();
             renderCart();
-            showToast(`#${code} ${product.name} adicionado à sacola!`);
+            showToast(`${product.name} adicionado à sacola!`);
             openPostAddModal(product);
         }
 
@@ -1681,10 +1609,7 @@
                 >
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <span class="bg-luky-neon/15 text-luky-neon text-[10px] font-black px-2 py-0.5 rounded-md">
-                            #${product.code}
-                        </span>
-                        <span class="text-[11px] font-bold text-luky-muted">Tam: ${product.size}</span>
+                        <span class="text-[11px] font-bold text-luky-muted">Tamanho: ${product.size}</span>
                     </div>
                     <h4 class="text-sm font-bold text-white truncate mt-1">${product.name}</h4>
                     <p class="text-[11px] text-luky-muted">${product.brand} • ${product.category}</p>
@@ -2273,18 +2198,17 @@
         }
 
         function toggleCartDrawer(open) {
+            if (open && typeof closeFloatingFilters === "function") closeFloatingFilters();
             const backdrop = document.getElementById("cart-backdrop");
             const panel = document.getElementById("cart-panel");
 
             if (open) {
-                closeFloatingFilters();
-                document.body.classList.add("cart-is-open");
                 renderCart();
                 backdrop.classList.remove("hidden");
                 setTimeout(() => panel.classList.remove("translate-x-full"), 10);
             } else {
                 panel.classList.add("translate-x-full");
-                setTimeout(() => { backdrop.classList.add("hidden"); document.body.classList.remove("cart-is-open"); updateFloatingFilters(); }, 300);
+                setTimeout(() => backdrop.classList.add("hidden"), 300);
             }
         }
 
@@ -3271,41 +3195,64 @@
             setupInteractiveImageZoom();
         });
     
-        // Filtros laterais: recolhe ao sair da área inicial e pode ser reaberto pela aba lateral.
+        // Filtros flutuantes: recolhe ao sair da área inicial e permite reabrir a qualquer momento.
         let filtersManuallyOpen = false;
-        let filterPanelDocumentBottom = 0;
+        let initialFiltersVisible = true;
+        const filterPanel = document.getElementById("filter-panel");
         function updateFloatingFilters() {
             const panel = document.getElementById("filter-panel");
             const tab = document.getElementById("floating-filter-tab");
             const backdrop = document.getElementById("filter-drawer-backdrop");
             const heading = document.getElementById("filter-drawer-heading");
             if (!panel || !tab || !backdrop) return;
-            const cartOpen = !document.getElementById("cart-backdrop")?.classList.contains("hidden");
-            if (cartOpen && filtersManuallyOpen) filtersManuallyOpen = false;
-            const shouldCollapse = window.scrollY >= filterPanelDocumentBottom && !filtersManuallyOpen;
-            panel.classList.toggle("filters-collapsed", shouldCollapse);
-            panel.classList.toggle("filters-drawer-open", filtersManuallyOpen && !cartOpen);
-            tab.classList.toggle("is-visible", !cartOpen && (shouldCollapse || filtersManuallyOpen));
-            tab.classList.toggle("is-open", filtersManuallyOpen && !cartOpen);
-            backdrop.classList.toggle("is-visible", filtersManuallyOpen && !cartOpen);
-            if (heading) { heading.classList.toggle("hidden", !filtersManuallyOpen || cartOpen); heading.classList.toggle("flex", filtersManuallyOpen && !cartOpen); }
-            tab.setAttribute("aria-expanded", String(filtersManuallyOpen && !cartOpen));
+            const cartBackdrop = document.getElementById("cart-backdrop");
+            const cartIsOpen = !!cartBackdrop && !cartBackdrop.classList.contains("hidden");
+            if (cartIsOpen && filtersManuallyOpen) filtersManuallyOpen = false;
+            panel.classList.toggle("filters-drawer-open", filtersManuallyOpen);
+            // O botão flutuante some enquanto o painel está expandido para não
+            // cobrir textos, principalmente em telas pequenas. O X do painel fecha-o.
+            tab.classList.toggle("hidden", cartIsOpen || filtersManuallyOpen);
+            backdrop.classList.toggle("hidden", cartIsOpen);
+            tab.classList.toggle("is-visible", !initialFiltersVisible || filtersManuallyOpen);
+            tab.classList.toggle("is-open", filtersManuallyOpen);
+            backdrop.classList.toggle("is-visible", filtersManuallyOpen);
+            if (heading) heading.classList.toggle("hidden", !filtersManuallyOpen);
+            if (heading) heading.classList.toggle("flex", filtersManuallyOpen);
+            tab.setAttribute("aria-expanded", String(filtersManuallyOpen));
             tab.setAttribute("aria-label", filtersManuallyOpen ? "Fechar filtros" : "Abrir filtros");
+            document.body.style.overflow = filtersManuallyOpen ? "hidden" : "";
         }
         function toggleFloatingFilters() {
-            if (document.body.classList.contains("cart-is-open")) return;
-            filtersManuallyOpen = !filtersManuallyOpen;
+            if (filtersManuallyOpen) closeFloatingFilters();
+            else {
+                filtersManuallyOpen = true;
+                updateFloatingFilters();
+            }
+        }
+        function closeFloatingFilters() {
+            filtersManuallyOpen = false;
             updateFloatingFilters();
         }
-        function closeFloatingFilters() { filtersManuallyOpen = false; updateFloatingFilters(); }
-        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && filtersManuallyOpen) closeFloatingFilters(); });
-        window.addEventListener("scroll", updateFloatingFilters, { passive: true });
-        window.addEventListener("resize", updateFloatingFilters);
-        document.addEventListener("DOMContentLoaded", () => {
-            const panel = document.getElementById("filter-panel");
-            filterPanelDocumentBottom = panel ? panel.getBoundingClientRect().bottom + window.scrollY : 0;
-            updateFloatingFilters();
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && filtersManuallyOpen) closeFloatingFilters();
         });
+        if (filterPanel && "IntersectionObserver" in window) {
+            const filterVisibilityObserver = new IntersectionObserver((entries) => {
+                if (filtersManuallyOpen) return;
+                initialFiltersVisible = entries[0].isIntersecting;
+                updateFloatingFilters();
+            }, { threshold: 0 });
+            filterVisibilityObserver.observe(filterPanel);
+        } else {
+            window.addEventListener("scroll", () => {
+                if (!filterPanel || filtersManuallyOpen) return;
+                const rect = filterPanel.getBoundingClientRect();
+                initialFiltersVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+                updateFloatingFilters();
+            }, { passive: true });
+        }
+        window.addEventListener("resize", updateFloatingFilters);
+        updateFloatingFilters();
 
 </script>
 </body>
