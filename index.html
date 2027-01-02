@@ -67,11 +67,34 @@
         #filter-panel.filters-drawer-open { position: fixed; z-index: 61; top: 0; bottom: 0; left: 0; width: min(440px, calc(100vw - 42px)); height: 100dvh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; opacity: 1; pointer-events: auto; margin: 0; border-radius: 0 24px 24px 0; box-shadow: 20px 0 70px rgba(0,0,0,.65); padding: 22px 18px max(22px, env(safe-area-inset-bottom)); }
         #filter-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
         #filter-drawer-backdrop.is-visible { opacity: 1; visibility: visible; }
+        /* Sacola: impede o scroll de atravessar para o catálogo em celulares. */
+        #cart-backdrop { overscroll-behavior: none; touch-action: none; }
+        #cart-panel { height: 100dvh; max-height: 100dvh; min-height: 0; overscroll-behavior: contain; }
+        #cart-scroll-area { min-height: 0; flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; touch-action: pan-y; }
         #floating-filter-tab { z-index: 70; }
         #floating-filter-tab.is-visible { transform: translateX(0) translateY(-50%); opacity: 1; pointer-events: auto; }
         #floating-filter-tab.is-open { transform: translateX(0) translateY(-50%); }
         #catalog-grid article { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
         #catalog-grid article:hover { transform: translateY(-4px); }
+
+        /* Somente a Sacola permanece visível durante a rolagem. */
+        #catalog-cart-button.is-floating-action {
+            position: fixed !important;
+            top: 18px !important;
+            left: auto !important;
+            right: var(--cart-fixed-right, 16px) !important;
+            z-index: 99999 !important;
+        }
+        #catalog-cart-button-placeholder { display: none; }
+        .catalog-header-action { min-height: 42px; }
+        .catalog-header-action:focus-visible { outline: 2px solid #00e676; outline-offset: 3px; }
+        .catalog-intro {
+            background: radial-gradient(ellipse at 12% 0%, rgba(0,230,118,.12), transparent 48%), #141414;
+        }
+        @media (max-width: 640px) {
+            .catalog-header-action { min-height: 40px; padding-left: 10px; padding-right: 10px; }
+            #catalog-grid { scroll-margin-top: 88px; }
+        }
         @media (max-width: 640px) { #filter-panel.filters-drawer-open { width: min(390px, calc(100vw - 34px)); } }
         @media (prefers-reduced-motion: reduce) { #filter-panel, #floating-filter-tab, #filter-drawer-backdrop, #catalog-grid article { transition: none !important; } }
 </style>
@@ -84,7 +107,7 @@
     </div>
 
     <!-- ==================== CABEÇALHO STICKY ==================== -->
-    <header class="sticky top-0 z-40 w-full bg-luky-bg/95 backdrop-blur-md border-b border-luky-border">
+    <header id="catalog-sticky-header" class="relative z-40 w-full bg-luky-bg/95 backdrop-blur-md border-b border-luky-border transition-shadow duration-200">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 min-w-0">
 
             <!-- Logo + Título LUKYSTORE -->
@@ -123,30 +146,27 @@
                 </div>
             </div>
 
-            <!-- Botões: Informações & Sacola -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-
-                <a
-                    href="#informacoes"
-                    aria-label="Informações da Loja"
-                    title="Informações da Loja"
-                    class="flex items-center justify-center gap-2 h-10 sm:h-11 w-10 sm:w-auto sm:px-4 rounded-xl sm:rounded-2xl bg-luky-card hover:bg-luky-elevated border border-luky-border hover:border-luky-neon text-luky-muted hover:text-luky-neon transition-colors shrink-0"
-                >
-                    <i class="fa-solid fa-circle-info text-sm sm:text-base text-luky-neon"></i>
-                    <span class="hidden lg:inline text-xs font-bold uppercase tracking-wider">Informações</span>
-                </a>
-
+            <!-- Ações do cabeçalho: Info permanece aqui; somente Sacola flutua na rolagem -->
+            <div id="catalog-header-actions" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <button
+                    type="button"
+                    onclick="document.getElementById('informacoes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+                    aria-label="Ver informações da loja"
+                    class="catalog-header-action relative flex items-center justify-center gap-1.5 sm:gap-2 bg-luky-card hover:border-luky-neon border border-luky-border text-white font-extrabold h-10 sm:h-11 px-2.5 sm:px-4 rounded-xl sm:rounded-2xl transition-all duration-200 active:scale-95 cursor-pointer shrink-0"
+                >
+                    <i class="fa-solid fa-circle-info text-luky-neon text-sm sm:text-base"></i>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider">Info</span>
+                </button>
+                <button
+                    id="catalog-cart-button"
                     type="button"
                     onclick="toggleCartDrawer(true)"
                     aria-label="Abrir Sacola"
-                    class="relative flex items-center justify-center gap-1.5 sm:gap-2 bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold h-10 sm:h-11 px-2.5 sm:px-5 rounded-xl sm:rounded-2xl transition-all duration-200 shadow-lg shadow-luky-neon/20 active:scale-95 cursor-pointer shrink-0"
+                    class="catalog-header-action relative flex items-center justify-center gap-1.5 sm:gap-2 bg-luky-neon hover:bg-luky-neonHover text-black font-extrabold h-10 sm:h-11 px-2.5 sm:px-5 rounded-xl sm:rounded-2xl transition-all duration-200 shadow-lg shadow-luky-neon/20 active:scale-95 cursor-pointer shrink-0"
                 >
                     <i class="fa-solid fa-bag-shopping text-sm sm:text-lg"></i>
-                    <span class="hidden sm:inline text-xs uppercase tracking-wider">Sacola</span>
-                    <span id="header-cart-count" class="bg-black text-luky-neon text-[11px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-full min-w-[20px] sm:min-w-[24px] text-center">
-                        0
-                    </span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider">Sacola</span>
+                    <span id="header-cart-count" class="bg-black text-luky-neon text-[11px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-full min-w-[20px] sm:min-w-[24px] text-center">0</span>
                 </button>
             </div>
         </div>
@@ -267,6 +287,22 @@
                 <button type="button" onclick="event.stopPropagation(); setSlide(2)" class="carousel-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Slide 3"></button>
                 <button type="button" onclick="event.stopPropagation(); setSlide(3)" class="carousel-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer" aria-label="Slide 4"></button>
             </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTRODUÇÃO COMPACTA DO CATÁLOGO ==================== -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
+        <div class="catalog-intro rounded-2xl border border-luky-border px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <p class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[.18em] text-luky-neon">LukyStore • Catálogo</p>
+                <h2 class="font-display text-base sm:text-xl font-extrabold uppercase text-white leading-tight mt-0.5">Encontre seu estilo</h2>
+                <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">Escolha seus favoritos e adicione à sacola.</p>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-luky-neon shadow-[0_0_10px_rgba(0,230,118,.7)]"></span>
+                Estilo • Personalidade
+            </div>
+            <i class="fa-solid fa-arrow-down-long text-luky-neon text-lg sm:hidden shrink-0"></i>
         </div>
     </section>
 
@@ -402,13 +438,13 @@
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">QUEM SOU?</h3>
                     </div>
                     <p class="text-sm text-zinc-300 leading-relaxed">
-                        Olá! Sou <strong class="text-white">Lukas Henrique</strong>, tenho <strong class="text-white">20 anos</strong>, natural e morador de <strong class="text-white">Limeira-SP</strong>.
+                        Olá! Sou <strong class="text-white">Lukas Henrique</strong>, tenho <strong class="text-white">20 anos</strong>, sou técnico em Administração pelo <strong class="text-white">SENAI</strong> e nasci e moro em <strong class="text-white">Limeira–SP</strong>.
                     </p>
                     <p class="text-sm text-zinc-300 leading-relaxed">
-                        Em <strong class="text-luky-neon">2023</strong> fundei a <strong class="text-luky-neon">LukyStore</strong> — uma loja independente que nasceu dentro de um quarto com o propósito de alcançar todos através de <strong class="text-white">roupas e acessórios</strong> com identidade própria.
+                        Em <strong class="text-luky-neon">2023</strong>, fundei a <strong class="text-luky-neon">LukyStore</strong>, uma loja independente que nasceu dentro de um quarto, a partir de um sonho e da paixão por roupas e acessórios. Desde o início, meu propósito é levar estilo, personalidade e identidade própria a cada pessoa.
                     </p>
                     <p class="text-sm text-white font-semibold leading-relaxed">
-                        Suas escolhas formam quem você é: <span class="text-luky-neon font-extrabold">Moda = Personalidade</span>. Fecha comigo e vamos encontrar o seu estilo! ⚡
+                        Acredito que nossas escolhas refletem quem somos. Afinal, <span class="text-luky-neon font-extrabold">MODA É PERSONALIDADE!</span> Feche comigo e vamos encontrar o seu estilo! ⚡
                     </p>
                 </div>
 
@@ -492,7 +528,7 @@
 
                     <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-3 text-xs text-zinc-200 leading-relaxed">
                         <p>
-                            <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Compra 100% Segura:</strong> O único valor pago antecipadamente é a <strong class="text-white">taxa de deslocamento do motoboy</strong>. O valor dos produtos você paga <strong class="text-luky-neon">somente na entrega, quando estiver com o pedido em mãos</strong>.
+                            <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento:</strong> Você pode pagar pelos produtos antecipadamente ou ao recebê-los/retirá-los. Nas entregas, a taxa de deslocamento é paga antecipadamente.
                         </p>
                     </div>
                 </div>
@@ -506,17 +542,19 @@
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">FORMAS DE PAGAMENTO</h3>
                     </div>
                     <p class="text-sm text-zinc-300 leading-relaxed">
-                        <strong class="text-luky-neon">Compra sem risco:</strong> O valor dos produtos é pago <strong class="text-white">somente no ato da entrega ou retirada, com o produto em mãos</strong>. Para entregas via motoboy, cobramos antecipadamente apenas a <strong class="text-luky-neon">taxa de deslocamento</strong>:
+                        Você pode pagar pelos produtos <strong class="text-white">antecipadamente ou no ato da entrega/retirada, com os produtos em mãos</strong>. Nas entregas por motoboy, cobramos antecipadamente somente a <strong class="text-luky-neon">taxa de deslocamento</strong>.
                     </p>
                     <div class="space-y-2 pt-2 border-t border-luky-border/70 text-sm">
                         <p class="text-white">
-                            <strong class="text-luky-neon">• Pix ou Dinheiro:</strong> Valor normal da vitrine (sem acréscimo).
+                            <strong class="text-luky-neon">• Pix ou dinheiro:</strong> sem acréscimo.
                         </p>
                         <p class="text-white">
-                            <strong class="text-luky-neon">• Cartão de Crédito ou Débito:</strong> Acréscimo de 8% sobre o total, com parcelamento em até <strong class="text-white">3x</strong>.
+                            <strong class="text-luky-neon">• Cartão de crédito ou débito:</strong> acréscimo de <strong class="text-white">8% somente sobre o valor dos produtos</strong> (o frete não recebe acréscimo), com parcelamento em até <strong class="text-white">3x</strong>.
                         </p>
-                    </div>
-                </div>
+                        <p class="text-white">
+                            Para pagar com cartão antes da entrega ou retirada, <strong class="text-luky-neon">entre em contato pelo WhatsApp</strong> para gerarmos um link de pagamento.
+                        </p>
+                    </div>               </div>
 
                 <!-- 4. TROCAS E DEVOLUÇÕES -->
                 <div class="bg-luky-bg border border-luky-border rounded-2xl p-4 sm:p-6 space-y-3 min-w-0">
@@ -527,18 +565,21 @@
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white">TROCAS E DEVOLUÇÕES</h3>
                     </div>
                     <p class="text-sm text-zinc-300 leading-relaxed">
-                        As solicitações de troca ou devolução serão aceitas somente se os produtos estiverem em perfeito estado, sem sinais de uso, odores ou danos, preservando as mesmas condições em que foram entregues.
+                        Queremos que sua experiência com a LukyStore seja a melhor possível. Confira abaixo os prazos e as condições para trocas e devoluções.
                     </p>
-                    <div class="space-y-1.5 text-xs sm:text-sm text-zinc-300 bg-luky-card border border-luky-border rounded-xl p-3.5 leading-relaxed">
+                    <div class="space-y-2.5 text-xs sm:text-sm text-zinc-300 bg-luky-card border border-luky-border rounded-xl p-3.5 leading-relaxed">
                         <p>
-                            <strong class="text-white">• Custos de Envio:</strong> Em caso de troca ou devolução, os custos de frete/deslocamento são de responsabilidade do cliente.
+                            <strong class="text-luky-neon">• Troca por preferência:</strong> Para solicitar a troca por tamanho, cor, modelo ou preferência pessoal, entre em contato em até <strong class="text-white">7 dias corridos após o recebimento</strong>. O produto deverá estar sem sinais de uso, odores ou danos e com todas as etiquetas originais.
                         </p>
                         <p>
-                            <strong class="text-white">• Reembolso:</strong> O reembolso será feito <strong class="text-luky-neon">somente sobre o valor do produto</strong> (valores pagos referentes ao frete não estão inclusos).
+                            <strong class="text-luky-neon">• Custos de envio na troca por preferência:</strong> Nesses casos, os custos de deslocamento ou envio ficam por conta do cliente. Essa condição não se aplica às devoluções feitas no exercício do direito legal de arrependimento nem às situações em que a legislação atribua os custos à loja.
+                        </p>
+                        <p>
+                            <strong class="text-luky-neon">• Arrependimento em compras on-line:</strong> Você pode desistir da compra em até <strong class="text-white">7 dias corridos após o recebimento</strong>, sem precisar apresentar justificativa. Nessa situação, será realizado o reembolso integral dos valores pagos, incluindo o frete e eventuais acréscimos do pagamento, sem descontos de taxas, e a devolução será orientada sem custo para o cliente.
                         </p>
                     </div>
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed bg-luky-card border border-luky-neon/40 rounded-xl p-3.5">
-                        <strong class="text-luky-neon">ATENÇÃO: NÃO REMOVA AS ETIQUETAS!</strong> Para a realização de trocas ou devoluções, os produtos devem estar com todas as etiquetas conforme enviadas.
+                        <strong class="text-luky-neon">ATENÇÃO ÀS ETIQUETAS:</strong> Para trocas por preferência, mantenha todas as etiquetas originais e preserve o produto. 
                     </p>
                 </div>
 
@@ -641,7 +682,7 @@
                         <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white leading-tight">
                             Produto Adicionado!
                         </h3>
-                        <p class="text-[11px] text-luky-neon font-bold">Produto reservado na sua sacola</p>
+                        
                     </div>
                 </div>
                 <button
@@ -783,7 +824,7 @@
         <aside
             id="cart-panel"
             onclick="event.stopPropagation()"
-            class="fixed top-0 right-0 h-full w-full max-w-md bg-luky-card border-l border-luky-border shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300"
+            class="fixed top-0 right-0 h-[100dvh] min-h-0 w-full max-w-md bg-luky-card border-l border-luky-border shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300"
         >
             <div class="p-4 sm:p-5 bg-luky-bg border-b border-luky-border flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -814,10 +855,10 @@
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+            <div id="cart-scroll-area" class="p-4 sm:p-5 space-y-4">
                 <div id="cart-list" class="space-y-3"></div>
 
-                <div id="cart-checkout-form" class="space-y-4 pt-3 border-t border-luky-border">
+                <div id="cart-checkout-form" class="space-y-4 pt-1">
 
                     <!-- Cupom de Desconto -->
                     <div class="space-y-1.5 bg-luky-bg border border-luky-border rounded-2xl p-3.5">
@@ -1049,7 +1090,7 @@
                             >
                                 <option value="pix">Pix — Sem acréscimo</option>
                                 <option value="dinheiro">Dinheiro — Sem acréscimo</option>
-                                <option value="cartao">Cartão de Crédito/Débito — +8% acréscimo (até 3x)</option>
+                                <option value="cartao">Cartão de Crédito/Débito — +8% nos produtos (até 3x)</option>
                             </select>
                             <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-luky-muted text-[10px] pointer-events-none"></i>
                         </div>
@@ -1068,7 +1109,7 @@
 
                         <div id="installments-wrapper" class="hidden pt-1 space-y-1">
                             <label for="input-installments" class="text-[11px] font-extrabold uppercase tracking-wider text-luky-neon block">
-                                Parcelamento no Cartão (+8%):
+                                Parcelamento no cartão (8% sobre os produtos):
                             </label>
                             <div class="relative">
                                 <select
@@ -1085,8 +1126,12 @@
             </div>
 
             <!-- Rodapé Fixo com Resumo Financeiro e Botão WhatsApp -->
-            <div id="cart-checkout-footer" class="p-4 sm:p-5 bg-luky-bg border-t border-luky-border space-y-3 shrink-0">
-                <div class="space-y-1 text-xs">
+            <div id="cart-checkout-footer" class="p-3 sm:p-4 bg-luky-bg border-t border-luky-border space-y-2 shrink-0">
+                <button id="cart-summary-toggle" type="button" aria-expanded="false" onclick="toggleCartSummary()" class="w-full flex items-center justify-between gap-3 rounded-xl border border-luky-border bg-luky-card px-3 py-2 text-left hover:border-luky-neon transition-colors">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wide text-luky-muted"><i class="fa-solid fa-receipt text-luky-neon mr-1.5"></i>Ver resumo do pedido</span>
+                    <i id="cart-summary-chevron" class="fa-solid fa-chevron-down text-luky-neon text-xs transition-transform"></i>
+                </button>
+                <div id="cart-summary-details" class="hidden space-y-1 text-xs">
                     <div class="flex justify-between text-luky-muted">
                         <span>Subtotal (<span id="cart-total-items">0</span> produtos)</span>
                         <span id="cart-subtotal-val">R$ 0,00</span>
@@ -1096,7 +1141,7 @@
                         <span id="cart-shipping-val" class="font-bold text-luky-neon">GRÁTIS</span>
                     </div>
                     <div id="cart-surcharge-row" class="hidden flex justify-between text-amber-400 font-semibold">
-                        <span>Acréscimo Cartão (+8%)</span>
+                        <span>Acréscimo do cartão (8% sobre produtos)</span>
                         <span id="cart-surcharge-val">+ R$ 0,00</span>
                     </div>
                     <div class="flex justify-between items-baseline text-base font-black text-white pt-1.5 border-t border-luky-border/60">
@@ -1106,9 +1151,10 @@
                 </div>
 
                 <div class="bg-luky-neon/10 border border-luky-neon/40 rounded-xl p-2.5 text-[11px] text-zinc-200 leading-snug">
-                    <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento Seguro:</strong> O único valor cobrado antes é o <strong class="text-white">deslocamento do motoboy</strong>. Você paga pelos produtos <strong class="text-luky-neon">somente quando estiver com eles em mãos</strong>.
+                    <strong class="text-luky-neon"><i class="fa-solid fa-shield-halved mr-1"></i>Pagamento:</strong> Pague pelos produtos antecipadamente ou quando recebê-los/retirá-los. Nas entregas por motoboy, a taxa de deslocamento é paga antecipadamente.
                 </div>
 
+                </div>
                 <button
                     type="button"
                     onclick="sendOrderToWhatsApp()"
@@ -1500,7 +1546,7 @@
                     : "bg-luky-elevated hover:bg-luky-neon text-white hover:text-black border border-luky-border hover:border-luky-neon font-extrabold cursor-pointer active:scale-95";
 
                 const btnContent = isInCart
-                    ? `<i class="fa-solid fa-check"></i><span>Na Sacola ✓</span>`
+                    ? `<i class="fa-solid fa-xmark"></i><span>Remover da Sacola</span>`
                     : `<i class="fa-solid fa-bag-shopping"></i><span>Adicionar à Sacola</span>`;
 
                 return `
@@ -1578,8 +1624,11 @@
             if (!product) return;
 
             if (cartCodes.includes(code)) {
-                showToast(`${product.name} já está na sua sacola!`);
-                openPostAddModal(product);
+                cartCodes = cartCodes.filter(cartCode => cartCode !== code);
+                persistCart();
+                applyFilters();
+                renderCart();
+                showToast(`${product.name} removido da sacola.`);
                 return;
             }
 
@@ -2197,6 +2246,57 @@
             }
         }
 
+        let cartSavedScrollY = 0;
+        let cartBodyLocked = false;
+
+        function toggleCartSummary(forceOpen) {
+            const details = document.getElementById("cart-summary-details");
+            const button = document.getElementById("cart-summary-toggle");
+            const chevron = document.getElementById("cart-summary-chevron");
+            if (!details || !button) return;
+            const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : details.classList.contains("hidden");
+            details.classList.toggle("hidden", !shouldOpen);
+            button.setAttribute("aria-expanded", String(shouldOpen));
+            const label = button.querySelector("span");
+            if (label) label.innerHTML = `<i class="fa-solid fa-receipt text-luky-neon mr-1.5"></i>${shouldOpen ? "Ocultar resumo do pedido" : "Ver resumo do pedido"}`;
+            if (chevron) chevron.style.transform = shouldOpen ? "rotate(180deg)" : "rotate(0deg)";
+        }
+
+        function toggleCartDetails(forceOpen) {
+            const form = document.getElementById("cart-checkout-form");
+            const button = document.getElementById("cart-details-toggle");
+            const chevron = document.getElementById("cart-details-chevron");
+            if (!form || !button) return;
+            const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : form.classList.contains("hidden");
+            form.classList.toggle("hidden", !shouldOpen);
+            button.setAttribute("aria-expanded", String(shouldOpen));
+            if (chevron) chevron.style.transform = shouldOpen ? "rotate(180deg)" : "rotate(0deg)";
+        }
+
+        function lockPageForCart() {
+            if (cartBodyLocked) return;
+            cartSavedScrollY = window.scrollY || window.pageYOffset || 0;
+            document.body.style.position = "fixed";
+            document.body.style.top = `-${cartSavedScrollY}px`;
+            document.body.style.left = "0";
+            document.body.style.right = "0";
+            document.body.style.width = "100%";
+            document.body.style.overflow = "hidden";
+            cartBodyLocked = true;
+        }
+
+        function unlockPageForCart() {
+            if (!cartBodyLocked) return;
+            document.body.style.position = "";
+            document.body.style.top = "";
+            document.body.style.left = "";
+            document.body.style.right = "";
+            document.body.style.width = "";
+            document.body.style.overflow = "";
+            cartBodyLocked = false;
+            window.scrollTo(0, cartSavedScrollY);
+        }
+
         function toggleCartDrawer(open) {
             if (open && typeof closeFloatingFilters === "function") closeFloatingFilters();
             const backdrop = document.getElementById("cart-backdrop");
@@ -2204,10 +2304,12 @@
 
             if (open) {
                 renderCart();
+                lockPageForCart();
                 backdrop.classList.remove("hidden");
                 setTimeout(() => panel.classList.remove("translate-x-full"), 10);
             } else {
                 panel.classList.add("translate-x-full");
+                unlockPageForCart();
                 setTimeout(() => backdrop.classList.add("hidden"), 300);
             }
         }
@@ -2250,10 +2352,10 @@
                 shippingCost = getRegionShippingCost(subtotal, selectedCity);
             }
 
-            const baseTotal = +(subtotal + shippingCost).toFixed(2);
             const isCard = paymentMode === "cartao";
-            const cardSurcharge = isCard ? +(baseTotal * CARD_SURCHARGE_RATE).toFixed(2) : 0;
-            const grandTotal = +(baseTotal + cardSurcharge).toFixed(2);
+            // O acréscimo do cartão incide somente sobre os produtos, nunca sobre o frete.
+            const cardSurcharge = isCard ? +(subtotal * CARD_SURCHARGE_RATE).toFixed(2) : 0;
+            const grandTotal = +(subtotal + shippingCost + cardSurcharge).toFixed(2);
 
             return {
                 subtotal,
@@ -2669,7 +2771,7 @@
 `;
             }
             if (totals.isCard) {
-                msg += `*Acréscimo Cartão (+8%):* ${formatMoney(totals.cardSurcharge)}
+                msg += `*Acréscimo Cartão (8% somente sobre os produtos):* ${formatMoney(totals.cardSurcharge)}
 `;
             }
             msg += `*TOTAL FINAL:* *${formatMoney(totals.grandTotal)}*`;
@@ -3254,6 +3356,72 @@
         window.addEventListener("resize", updateFloatingFilters);
         updateFloatingFilters();
 
+</script>
+
+<script>
+(() => {
+    const cartButton = document.getElementById('catalog-cart-button');
+    if (!cartButton || cartButton.dataset.pinReady === 'true') return;
+    cartButton.dataset.pinReady = 'true';
+
+    const originalParent = cartButton.parentNode;
+    const originalNext = cartButton.nextSibling;
+    const placeholder = document.createElement('div');
+    placeholder.id = 'catalog-cart-button-placeholder';
+    let floating = false;
+    let originalTop = cartButton.getBoundingClientRect().top + window.scrollY;
+
+    const syncCartRightOffset = () => {
+        const target = placeholder.parentNode ? placeholder : cartButton;
+        const rect = target.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        const alignedRight = Math.max(0, Math.round(viewportWidth - rect.right));
+        cartButton.style.setProperty('--cart-fixed-right', alignedRight + 'px');
+    };
+
+    const floatCart = () => {
+        if (floating) return;
+        const rect = cartButton.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        const alignedRight = Math.max(0, Math.round(viewportWidth - rect.right));
+        placeholder.style.display = 'block';
+        placeholder.style.width = rect.width + 'px';
+        placeholder.style.height = rect.height + 'px';
+        originalParent.insertBefore(placeholder, cartButton);
+        document.body.appendChild(cartButton);
+        cartButton.style.setProperty('--cart-fixed-right', alignedRight + 'px');
+        cartButton.classList.add('is-floating-action');
+        floating = true;
+    };
+
+    const restoreCart = () => {
+        if (!floating) return;
+        cartButton.classList.remove('is-floating-action');
+        cartButton.style.removeProperty('--cart-fixed-right');
+        if (originalNext && originalNext.parentNode === originalParent) originalParent.insertBefore(cartButton, originalNext);
+        else originalParent.appendChild(cartButton);
+        placeholder.remove();
+        floating = false;
+        originalTop = cartButton.getBoundingClientRect().top + window.scrollY;
+    };
+
+    const updateCartPosition = () => {
+        if (window.scrollY > originalTop + 8) {
+            floatCart();
+            syncCartRightOffset();
+        } else {
+            restoreCart();
+        }
+    };
+
+    window.addEventListener('scroll', updateCartPosition, { passive: true });
+    window.addEventListener('resize', () => {
+        if (!floating) originalTop = cartButton.getBoundingClientRect().top + window.scrollY;
+        else syncCartRightOffset();
+        updateCartPosition();
+    }, { passive: true });
+    updateCartPosition();
+})();
 </script>
 </body>
 </html>
